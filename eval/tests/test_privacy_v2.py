@@ -201,13 +201,10 @@ def test_subsamples_are_fixed_nested_and_proportional():
         inner = ids
 
 
-def test_reading_list_covers_the_chosen_rows_and_every_rule():
+def test_reading_list_is_the_chosen_random_rows_only():
     hc = V2 / "hand_check"
     sheet, todo = xlsx.read(hc / "sheet.xlsx"), xlsx.read(hc / "reading_list.xlsx")
-    s, sub = json.loads((hc / "sample.json").read_text()), json.loads((hc / "subsample.json").read_text())
-    assert sub["chosen"] == RA.CHOSEN == 200
-    assert [sheet.email_id[int(n) - 2] for n in todo.sheet_row] == list(todo.email_id) and todo.email_id.is_unique
-    why = todo.groupby("why").email_id.agg(set)
-    assert why["random sample"] == set(sub["200"])
-    must = sheet[(sheet.spot_check == "True") | ((sheet.priority == "A") & sheet.email_id.isin(s["flagged"]))]
-    assert set(must.email_id) | set(sub["200"]) == set(todo.email_id) - why["extra, not in any rate"]
+    sub = json.loads((hc / "subsample.json").read_text())
+    assert sub["chosen"] == RA.CHOSEN == 200 == len(todo)
+    assert [sheet.email_id[int(n) - 2] for n in todo.sheet_row] == list(todo.email_id)
+    assert set(todo.email_id) == set(sub["200"])
