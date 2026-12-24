@@ -1,4 +1,4 @@
-"""Two aids for the hand check. Neither one changes a label, sheet.xlsx or summary.json.
+"""Three aids for the hand check. Neither one changes a label, sheet.xlsx or summary.json.
 
   python data/v2/build/reading_aid.py
 
@@ -7,7 +7,10 @@ sheet_with_flags.xlsx  a copy of sheet.csv for reading, with ai_doubt and ai_rea
                        hand_check.py never reads them, so no reported number uses them.
 subsample.json         which rows of the random 10% to read if fewer than all of them are read: drawn with a fixed seed
                        before any row was read, from the kinds in proportion, each size inside the next larger one, and
-                       the second reviewer's rows in all of them
+                       the second reviewer's rows in all of them. "chosen" is the size in use: the label error rate is
+                       estimated on those rows only
+reading_list.xlsx      which rows of sheet.xlsx to read with that size: the chosen rows, every other priority A email that
+                       the screen flagged, the spot checks of B and C, and the rows with a high ai_doubt
 """
 import json
 
@@ -18,6 +21,7 @@ import hand_check as hc
 import xlsx
 
 SIZES = (100, 150, 200)
+CHOSEN = 200                       # decided before any row was read
 DOUBT = ["high", "low", "none"]
 
 
@@ -44,17 +48,33 @@ def draw(sample, second, sizes, seed):
     return out
 
 
+def reading_list(sheet, flags, chosen, flagged):
+    """Row number in sheet.xlsx (the header is row 1), id, priority and why the row has to be read, in sheet order."""
+    def why(r, doubt):
+        if r.email_id in chosen: return "random sample"
+        if r.priority == "A" and r.email_id in flagged: return "flagged by the screen"
+        if r.spot_check == "True": return "spot check"
+        return "extra, not in any rate" if doubt == "high" else ""
+    out = pd.DataFrame(dict(sheet_row=[str(n + 2) for n in range(len(sheet))], email_id=sheet.email_id.to_numpy(), priority=sheet.priority.to_numpy(),
+                            why=[why(r, d) for r, d in zip(sheet.itertuples(), flags.ai_doubt)]))
+    return out[out.why != ""].reset_index(drop=True)
+
+
 def main():
     read = lambda name: pd.read_csv(hc.OUT / name, keep_default_na=False, dtype=str, encoding="utf-8-sig")
     sheet = read("sheet.csv")
     copy = hc.OUT / "sheet_with_flags.xlsx"
     if copy.exists() and xlsx.read(copy).label_ok.ne("").any():
         raise SystemExit(f"{copy} is already being filled in; move it away first")
-    xlsx.write(copy, flag_sheet(sheet, read("ai_flags.csv")), dict(hc.WIDTHS, ai_doubt=10, ai_reason=50), hc.YES_NO)
+    flags = read("ai_flags.csv")
+    xlsx.write(copy, flag_sheet(sheet, flags), dict(hc.WIDTHS, ai_doubt=10, ai_reason=50), hc.YES_NO)
     s = json.loads((hc.OUT / "sample.json").read_text())
     rows = sheet[sheet.email_id.isin(s["sample"])]
     subsets = draw(rows, set(s["second_reviewer"]), SIZES, hc.SEED)
-    (hc.OUT / "subsample.json").write_text(json.dumps(dict(seed=hc.SEED, **{str(n): ids for n, ids in subsets.items()}), indent=1) + "\n")
+    (hc.OUT / "subsample.json").write_text(json.dumps(dict(seed=hc.SEED, chosen=CHOSEN, **{str(n): ids for n, ids in subsets.items()}), indent=1) + "\n")
+    todo = reading_list(sheet, flags, set(subsets[CHOSEN]), set(s["flagged"]))
+    xlsx.write(hc.OUT / "reading_list.xlsx", todo, dict(sheet_row=11, email_id=14, priority=10, why=26), {})
+    print(len(todo), "rows to read:", todo.why.value_counts().to_dict())
 
 
 if __name__ == "__main__":
