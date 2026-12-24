@@ -64,6 +64,8 @@ def main():
     df, ext = (pd.read_csv(DATA / f, keep_default_na=False, dtype=str) for f in ("dlp_v2.csv", "external_pii.csv"))
     scenarios = df[df.scenario_id != ""].drop_duplicates("scenario_id")
     fixes = pd.Series([f["action"] for f in PRIV.load().values()]).value_counts()
+    drawn, picked = (json.loads((DATA / "hand_check" / f).read_text()) for f in ("sample.json", "subsample.json"))
+    unread = set(drawn["flagged"]) - set(picked[str(RA.CHOSEN)])
     manifest = dict(
         build_commit=git("log", "-1", "--format=%H", "--", *BUILD),
         seeds=dict(folds_and_sampling=R.SEED, hand_check=HC.SEED, external=X.SEED),
@@ -71,7 +73,8 @@ def main():
                     sensitive_scenarios={k: int(v) for k, v in scenarios[scenarios.kind == "sensitive"].primary_category.value_counts().sort_index().items()},
                     privacy_fixes=dict(emails_masked=int(fixes["mask"]), emails_replaced=int(fixes["replace"]))),
         external_pii=counts(ext),
-        hand_check=dict(status="done" if (df.hand_checked == "True").any() else "in progress", random_rows_read=RA.CHOSEN),
+        hand_check=dict(status="done" if (df.hand_checked == "True").any() else "in progress", random_rows_read=RA.CHOSEN,
+                        flagged=len(drawn["flagged"]), flagged_not_read=len(unread)),
         sha256={f: digest(DATA / f) for f in OUTPUTS},
         sources=sources())
     OUT.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

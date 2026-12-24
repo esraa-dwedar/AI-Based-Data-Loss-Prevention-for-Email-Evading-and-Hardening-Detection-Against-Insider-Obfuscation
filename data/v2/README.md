@@ -27,17 +27,27 @@ checksums and seeds are in `MANIFEST.json`.
   0.53 (median 0.15, TF-IDF cosine on characters). Each text is inserted into 3 different real emails with new fictional
   values. The text and its emails always stay in one fold.
 - **Real negatives.** 1,500 Enron emails from 125 mailboxes and 300 CEAS emails, sampled without removing the ones that look
-  sensitive. Those were given a proposed label and go to the hand check.
+  sensitive. Those were given a proposed label, but most of them are not checked by hand (see below).
 - **Private details.** Where we found a real person's private details in a real email, we replaced the values with fictional
   ones (36 emails, now labelled sensitive) or used another email (8). Names and office contact details in the real emails
   stay as they are. We add nothing about those people.
 
 ## Hand check
 
-In progress. One person reads a random 200 emails, in proportion to each kind, and a second person reads 60 of them. The
-label error rate will come from those 200 only. Emails flagged by the screen are checked as well: every one with an unclear
-or sensitive proposed label, and a random quarter of the rest. An AI pre-screen was used to order the rows and to
-add 3 more to read, which count in no error rate. Every label judgement is made by a person.
+In progress. **Only a random 200 emails are checked by hand**, drawn with a fixed seed before any was read and in
+proportion to each kind. One person reads all 200 and a second person reads 60 of them. The label error rate comes from
+these 200 and is an estimate for the whole set. No other label is checked in this step.
+
+A search with detectors and keywords, and the review for private details, flagged 344 emails. Their proposed labels were
+made with an AI assistant. 15 of them are in the random 200. The other 329 were left out of the hand check, and so were
+the spot checks first planned for some of them:
+
+- 36 emails with masked private details, now labelled as containing sensitive data.
+- 12 emails labelled NON_SENSITIVE although their proposed label is BUSINESS_CONFIDENTIAL. Some of these labels may be wrong.
+- 281 emails with the proposed label NON_SENSITIVE, which is also their label in the data.
+
+An AI pre-screen was used only to order the rows in a separate reading copy. It chose none of the 200 and is in no
+reported number. Every label judgement in the hand check is made by a person.
 
 ## What the external set covers
 
