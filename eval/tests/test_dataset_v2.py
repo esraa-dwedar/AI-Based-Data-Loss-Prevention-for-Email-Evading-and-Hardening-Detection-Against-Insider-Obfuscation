@@ -225,5 +225,6 @@ def test_readme_gives_the_numbers_of_the_manifest():
     for part in (f"{v2['rows']:,} emails in {v2['clusters']} clusters", f"{v2['source']['enron_injected']:,} are real Enron emails",
                  f"{m['external_pii']['rows']:,} synthetic documents", f"{v2['scenarios']['total']} short texts",
                  f"({fixes['emails_masked']} emails", f"another email ({fixes['emails_replaced']})", f"random {m['hand_check']['random_rows_read']} emails",
-                 f"flagged {m['hand_check']['flagged']} emails", f"The other {m['hand_check']['flagged_not_read']} were left out"):
+                 f"flagged {m['hand_check']['flagged']} emails", f"The other {m['hand_check']['flagged_not_read']} were left out",
+                 f"{m['hand_check']['disputed_rows_read']} more emails"):
         assert part in text, part

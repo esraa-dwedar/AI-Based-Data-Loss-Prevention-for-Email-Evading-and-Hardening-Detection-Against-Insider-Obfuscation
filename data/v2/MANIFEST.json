@@ -1,5 +1,5 @@
 {
- "build_commit": "6b5a6e4cce0c7a90942856cbbd23c44c9fc49292",
+ "build_commit": "7f0fe397171b80b1da648e5344d32163fd19f96c",
  "seeds": {
   "folds_and_sampling": 0,
   "hand_check": 0,
@@ -108,8 +108,9 @@
  "hand_check": {
   "status": "in progress",
   "random_rows_read": 200,
+  "disputed_rows_read": 12,
   "flagged": 344,
-  "flagged_not_read": 329
+  "flagged_not_read": 317
  },
  "sha256": {
   "dlp_v2.csv": "315c94f3ab8b0285ae1a5a93ee0b5fea70e7ff6b34c16b4101d885dcd86f2570",

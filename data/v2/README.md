@@ -34,16 +34,16 @@ checksums and seeds are in `MANIFEST.json`.
 
 ## Hand check
 
-In progress. **Only a random 200 emails are checked by hand**, drawn with a fixed seed before any was read and in
-proportion to each kind. One person reads all 200 and a second person reads 60 of them. The label error rate comes from
-these 200 and is an estimate for the whole set. No other label is checked in this step.
+In progress. **Only a random 200 emails and 12 more emails with a disputed label are checked by hand.** The 200 were drawn
+with a fixed seed before any was read and in proportion to each kind. One person reads all of them and a second person
+reads 60 of the 200. The label error rate comes from the 200 only and is an estimate for the whole set.
 
 A search with detectors and keywords, and the review for private details, flagged 344 emails. Their proposed labels were
-made with an AI assistant. 15 of them are in the random 200. The other 329 were left out of the hand check, and so were
-the spot checks first planned for some of them:
+made with an AI assistant. 15 of them are in the random 200. The 12 disputed ones are labelled NON_SENSITIVE although their
+proposed label is BUSINESS_CONFIDENTIAL. The first person decides their label, and they count in no error rate.
+The other 317 were left out of the hand check, and so were the spot checks first planned for some of them:
 
 - 36 emails with masked private details, now labelled as containing sensitive data.
-- 12 emails labelled NON_SENSITIVE although their proposed label is BUSINESS_CONFIDENTIAL. Some of these labels may be wrong.
 - 281 emails with the proposed label NON_SENSITIVE, which is also their label in the data.
 
 An AI pre-screen was used only to order the rows in a separate reading copy. It chose none of the 200 and is in no
