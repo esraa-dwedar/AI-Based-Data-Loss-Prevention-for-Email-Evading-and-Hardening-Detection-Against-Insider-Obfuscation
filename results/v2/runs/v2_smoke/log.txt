@@ -1,0 +1,65 @@
+2026-12-24 19:53:15 INFO run v2_smoke: 3507 emails, 888 clusters | pipelines ['regex', 'tfidf'] | defences ['none', 'norm'] | 4 attacks, 0 adaptive | seeds [42]
+2026-12-24 19:53:15 INFO detectors: eval/builtin.py
+2026-12-24 19:53:15 INFO defences: eval/builtin.py
+2026-12-24 19:53:15 INFO attacks: eval/builtin.py
+2026-12-24 19:53:16 INFO fold 0: 2500 training, 305 inner validation, 702 test, 1242 attacked emails
+2026-12-24 19:53:16 INFO   built regex [none] in 0 s
+2026-12-24 19:53:17 INFO fold 0 seed 42 regex [none]: 1944 records, 5 parts computed, 0 from cache, 1 s
+2026-12-24 19:53:36 INFO tfidf: 2805 rows, C=32, thresholds {'CREDENTIAL': 0.14, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.2, 'BUSINESS_CONFIDENTIAL': 0.1}
+2026-12-24 19:53:36 INFO   built tfidf [none] in 19 s
+2026-12-24 19:53:38 INFO fold 0 seed 42 tfidf [none]: 1944 records, 5 parts computed, 0 from cache, 21 s
+2026-12-24 19:53:38 INFO   built regex [norm] in 0 s
+2026-12-24 19:53:40 INFO fold 0 seed 42 regex [norm]: 1944 records, 5 parts computed, 0 from cache, 2 s
+2026-12-24 19:53:40 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:53:43 INFO fold 0 seed 42 tfidf [norm]: 1944 records, 5 parts computed, 0 from cache, 3 s
+2026-12-24 19:53:43 INFO fold 1: 2431 training, 374 inner validation, 702 test, 1278 attacked emails
+2026-12-24 19:53:43 INFO   built regex [none] in 0 s
+2026-12-24 19:53:44 INFO fold 1 seed 42 regex [none]: 1980 records, 5 parts computed, 0 from cache, 1 s
+2026-12-24 19:54:02 INFO tfidf: 2805 rows, C=32, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.22, 'PERSONAL_ID': 0.22, 'BUSINESS_CONFIDENTIAL': 0.12}
+2026-12-24 19:54:02 INFO   built tfidf [none] in 18 s
+2026-12-24 19:54:05 INFO fold 1 seed 42 tfidf [none]: 1980 records, 5 parts computed, 0 from cache, 21 s
+2026-12-24 19:54:05 INFO   built regex [norm] in 0 s
+2026-12-24 19:54:07 INFO fold 1 seed 42 regex [norm]: 1980 records, 5 parts computed, 0 from cache, 2 s
+2026-12-24 19:54:07 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:54:10 INFO fold 1 seed 42 tfidf [norm]: 1980 records, 5 parts computed, 0 from cache, 3 s
+2026-12-24 19:54:10 INFO fold 2: 2369 training, 436 inner validation, 702 test, 1214 attacked emails
+2026-12-24 19:54:10 INFO   built regex [none] in 0 s
+2026-12-24 19:54:11 INFO fold 2 seed 42 regex [none]: 1916 records, 5 parts computed, 0 from cache, 1 s
+2026-12-24 19:54:29 INFO tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.22, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-24 19:54:29 INFO   built tfidf [none] in 18 s
+2026-12-24 19:54:31 INFO fold 2 seed 42 tfidf [none]: 1916 records, 5 parts computed, 0 from cache, 21 s
+2026-12-24 19:54:32 INFO   built regex [norm] in 0 s
+2026-12-24 19:54:33 INFO fold 2 seed 42 regex [norm]: 1916 records, 5 parts computed, 0 from cache, 2 s
+2026-12-24 19:54:33 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:54:36 INFO fold 2 seed 42 tfidf [norm]: 1916 records, 5 parts computed, 0 from cache, 3 s
+2026-12-24 19:54:36 INFO fold 3: 2324 training, 481 inner validation, 702 test, 1255 attacked emails
+2026-12-24 19:54:36 INFO   built regex [none] in 0 s
+2026-12-24 19:54:37 INFO fold 3 seed 42 regex [none]: 1957 records, 5 parts computed, 0 from cache, 1 s
+2026-12-24 19:54:56 INFO tfidf: 2805 rows, C=8, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.34, 'PERSONAL_ID': 0.28, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-24 19:54:56 INFO   built tfidf [none] in 19 s
+2026-12-24 19:54:59 INFO fold 3 seed 42 tfidf [none]: 1957 records, 5 parts computed, 0 from cache, 22 s
+2026-12-24 19:54:59 INFO   built regex [norm] in 0 s
+2026-12-24 19:55:01 INFO fold 3 seed 42 regex [norm]: 1957 records, 5 parts computed, 0 from cache, 2 s
+2026-12-24 19:55:01 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:55:05 INFO fold 3 seed 42 tfidf [norm]: 1957 records, 5 parts computed, 0 from cache, 4 s
+2026-12-24 19:55:05 INFO fold 4: 2396 training, 412 inner validation, 699 test, 1252 attacked emails
+2026-12-24 19:55:05 INFO   built regex [none] in 0 s
+2026-12-24 19:55:06 INFO fold 4 seed 42 regex [none]: 1951 records, 5 parts computed, 0 from cache, 1 s
+2026-12-24 19:55:26 INFO tfidf: 2808 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.14}
+2026-12-24 19:55:26 INFO   built tfidf [none] in 20 s
+2026-12-24 19:55:28 INFO fold 4 seed 42 tfidf [none]: 1951 records, 5 parts computed, 0 from cache, 22 s
+2026-12-24 19:55:28 INFO   built regex [norm] in 0 s
+2026-12-24 19:55:30 INFO fold 4 seed 42 regex [norm]: 1951 records, 5 parts computed, 0 from cache, 2 s
+2026-12-24 19:55:30 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:55:33 INFO fold 4 seed 42 tfidf [norm]: 1951 records, 5 parts computed, 0 from cache, 3 s
+2026-12-24 19:55:33 INFO external: 3003 training, 504 inner validation, 2000 test, 0 attacked emails
+2026-12-24 19:55:33 INFO   built regex [none] in 0 s
+2026-12-24 19:55:35 INFO external seed 42 regex [none]: 2000 records, 1 parts computed, 0 from cache, 2 s
+2026-12-24 19:55:58 INFO tfidf: 3507 rows, C=16, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-24 19:55:58 INFO   built tfidf [none] in 23 s
+2026-12-24 19:56:01 INFO external seed 42 tfidf [none]: 2000 records, 1 parts computed, 0 from cache, 26 s
+2026-12-24 19:56:01 INFO   built regex [norm] in 0 s
+2026-12-24 19:56:05 INFO external seed 42 regex [norm]: 2000 records, 1 parts computed, 0 from cache, 4 s
+2026-12-24 19:56:05 INFO   built tfidf [norm] in 0 s
+2026-12-24 19:56:10 INFO external seed 42 tfidf [norm]: 2000 records, 1 parts computed, 0 from cache, 5 s
+2026-12-24 19:56:10 INFO done: python eval/metrics.py results/v2/runs/v2_smoke
