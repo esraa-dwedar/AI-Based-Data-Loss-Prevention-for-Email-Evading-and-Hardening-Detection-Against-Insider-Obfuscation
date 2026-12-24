@@ -115,27 +115,8 @@ def test_new_values_are_fictional(df):
 
 
 # ------------------------------------------------------------------ secret scanners
-PROVIDER = {
-    "aws key id": r"(?<![A-Za-z0-9])(?:AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}(?![A-Za-z0-9])",
-    "github token": r"\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}",
-    "slack token": r"\bxox[abeoprs]-[A-Za-z0-9-]{10,}",
-    "stripe key": r"\b[srp]k_live_[A-Za-z0-9]{16,}",
-    "google key": r"\bAIza[A-Za-z0-9_-]{35}",
-    "openai or anthropic key": r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]*T3BlbkFJ[A-Za-z0-9_-]+|\bsk-ant-[A-Za-z0-9_-]{20,}",
-    "jwt": r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
-    "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----(?:\\n|\s|[A-Za-z0-9+/=_-](?!----END)){64,}",
-}
-AWS_SECRET = re.compile(r"(?<![A-Za-z0-9/+=])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])")
-
-
-def provider_shaped(text):
-    out = [name for name, rx in PROVIDER.items() if re.search(rx, text)]
-    near = any(re.search(r"(?i)aws|secret|key", text[max(0, m.start() - 300):m.end() + 300]) for m in AWS_SECRET.finditer(text))
-    return out + ["aws secret key"] * near
-
-
 def test_no_provider_shaped_secrets():
-    found = [(path.name, name) for path, text in texts() for name in provider_shaped(text)]
+    found = [(path.name, name) for path, text in texts() for name in P.provider_shaped(text)]
     assert not found                                    # file and provider, not the value
 
 
@@ -144,16 +125,18 @@ def test_the_scan_knows_the_real_formats():
     b = "aB3dE5gH7j" * 40
     real = {"aws key id": "AKIA" + "Q7" * 8, "github token": "ghp_" + b[:36], "slack token": "xoxb-" + "1" * 12, "stripe key": "sk_live_" + b[:24],
             "google key": "AIza" + b[:35], "openai or anthropic key": "sk-ant-" + b[:40], "jwt": ".".join(["eyJ" + b[:20], "eyJ" + b[:20], b[:20]]),
+            "square token": "sq0atp-" + b[:22], "sendgrid key": "SG." + b[:22] + "." + b[:43], "twilio key": "SK" + "a1" * 16,
+            "dropbox token": "sl." + b[:60],
             "private key": "-----BEGIN OPENSSH PRIVATE " + "KEY-----\n" + b[:300], "aws secret key": "secret: " + b[:40]}
-    assert set(real) == set(PROVIDER) | {"aws secret key"}
+    assert set(real) == set(P.PROVIDER) | {"aws secret key"}
     for name, value in real.items():
-        assert name in provider_shaped(f"see {value} here")
+        assert name in P.provider_shaped(f"see {value} here")
 
 
 @pytest.mark.parametrize("name", ["aws_key", "aws_secret", "github_token", "ssh_key", "conn_string", "temp_code", "api_key", "token", "password"])
 def test_generators_are_never_provider_shaped(name):
     for seed in range(300):
-        assert not provider_shaped("aws secret key: " + VAL.GEN[name](random.Random(seed)))
+        assert not P.provider_shaped("aws secret key: " + VAL.GEN[name](random.Random(seed)))
 
 
 # ------------------------------------------------------------------ the sheets
@@ -208,7 +191,7 @@ def test_subsamples_are_fixed_nested_and_proportional():
     rows = cells(hc / "sheet.csv")
     rows = rows[rows.email_id.isin(s["sample"])]
     drawn = RA.draw(rows, set(s["second_reviewer"]), RA.SIZES, HC.SEED)
-    assert {str(n): ids for n, ids in drawn.items()} == {k: v for k, v in sub.items() if k != "seed"} and sub["seed"] == HC.SEED
+    assert {str(n): ids for n, ids in drawn.items()} == {k: v for k, v in sub.items() if k not in ("seed", "chosen")} and sub["seed"] == HC.SEED
     inner = set(s["second_reviewer"])
     for n in RA.SIZES:
         ids = set(sub[str(n)])
@@ -216,3 +199,15 @@ def test_subsamples_are_fixed_nested_and_proportional():
         kinds = rows[rows.email_id.isin(ids)].kind.value_counts()
         assert ((kinds - rows.kind.value_counts() / len(rows) * n).abs() < 1).all()
         inner = ids
+
+
+def test_reading_list_covers_the_chosen_rows_and_every_rule():
+    hc = V2 / "hand_check"
+    sheet, todo = xlsx.read(hc / "sheet.xlsx"), xlsx.read(hc / "reading_list.xlsx")
+    s, sub = json.loads((hc / "sample.json").read_text()), json.loads((hc / "subsample.json").read_text())
+    assert sub["chosen"] == RA.CHOSEN == 200
+    assert [sheet.email_id[int(n) - 2] for n in todo.sheet_row] == list(todo.email_id) and todo.email_id.is_unique
+    why = todo.groupby("why").email_id.agg(set)
+    assert why["random sample"] == set(sub["200"])
+    must = sheet[(sheet.spot_check == "True") | ((sheet.priority == "A") & sheet.email_id.isin(s["flagged"]))]
+    assert set(must.email_id) | set(sub["200"]) == set(todo.email_id) - why["extra, not in any rate"]

@@ -134,3 +134,28 @@ def raw_emails(raw_dir):
 def pattern(value):
     """Finds the value whatever stands between its letters and digits: other separators, line breaks or a JSON \\n."""
     return re.compile(r"(?<![A-Za-z0-9])" + r"(?:\\[nrt]|[\W_]){0,6}".join(map(re.escape, re.findall(r"[A-Za-z]+|\d+", value))) + r"(?![A-Za-z0-9])", re.I)
+
+
+# ---------------------------------------------------------------- values in the exact format of a cloud or code provider
+PROVIDER = {
+    "aws key id": r"(?<![A-Za-z0-9])(?:AKIA|ASIA|ABIA|ACCA)[A-Z0-9]{16}(?![A-Za-z0-9])",
+    "github token": r"\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}",
+    "slack token": r"\bxox[abeoprs]-[A-Za-z0-9-]{10,}",
+    "stripe key": r"\b[srp]k_live_[A-Za-z0-9]{16,}",
+    "google key": r"\bAIza[A-Za-z0-9_-]{35}",
+    "openai or anthropic key": r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]*T3BlbkFJ[A-Za-z0-9_-]+|\bsk-ant-[A-Za-z0-9_-]{20,}",
+    "square token": r"\bsq0(?:atp|csp|idp)-[A-Za-z0-9_-]{16,}",
+    "sendgrid key": r"\bSG\.[A-Za-z0-9_-]{15,}",
+    "twilio key": r"\bSK[A-Za-z0-9]{32}\b",
+    "dropbox token": r"\bsl\.[A-Za-z0-9_-]{30,}",
+    "jwt": r"\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}",
+    "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY-----(?:\\n|\s|[A-Za-z0-9+/=_-](?!----END)){64,}",
+}
+AWS_SECRET = re.compile(r"(?<![A-Za-z0-9/+=])[A-Za-z0-9/+]{40}(?![A-Za-z0-9/+=])")
+
+
+def provider_shaped(text):
+    """Names of the providers whose secret format occurs in the text."""
+    out = [name for name, rx in PROVIDER.items() if re.search(rx, text)]
+    near = any(re.search(r"(?i)aws|secret|key", text[max(0, m.start() - 300):m.end() + 300]) for m in AWS_SECRET.finditer(text))
+    return out + ["aws secret key"] * near

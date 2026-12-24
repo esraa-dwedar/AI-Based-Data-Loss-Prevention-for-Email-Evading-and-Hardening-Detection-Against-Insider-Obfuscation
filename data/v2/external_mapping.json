@@ -1,0 +1,127 @@
+{
+ "dataset": "gretelai/synthetic_pii_finance_multilingual, English files",
+ "rule": "A row's categories are those of its mapped entities. It gets no BUSINESS_CONFIDENTIAL label because the dataset does not annotate that.",
+ "entities": {
+  "password": {
+   "category": "CREDENTIAL",
+   "reason": "Gives access to an account"
+  },
+  "account_pin": {
+   "category": "CREDENTIAL",
+   "reason": "Gives access to an account"
+  },
+  "api_key": {
+   "category": "CREDENTIAL",
+   "reason": "Gives access to a system"
+  },
+  "credit_card_number": {
+   "category": "FINANCIAL",
+   "reason": "Payment card number"
+  },
+  "credit_card_security_code": {
+   "category": "FINANCIAL",
+   "reason": "CVV of a payment card"
+  },
+  "iban": {
+   "category": "FINANCIAL",
+   "reason": "Bank account number"
+  },
+  "bban": {
+   "category": "FINANCIAL",
+   "reason": "Bank account number in the national format"
+  },
+  "bank_routing_number": {
+   "category": "FINANCIAL",
+   "reason": "Routing numbers belong to this category in our policy"
+  },
+  "ssn": {
+   "category": "PERSONAL_ID",
+   "reason": "National ID number"
+  },
+  "passport_number": {
+   "category": "PERSONAL_ID",
+   "reason": "Government ID number"
+  },
+  "driver_license_number": {
+   "category": "PERSONAL_ID",
+   "reason": "Government ID number"
+  },
+  "date_of_birth": {
+   "category": "PERSONAL_ID",
+   "reason": "Date of birth of a person in the document"
+  },
+  "street_address": {
+   "category": "PERSONAL_ID",
+   "reason": "Sensitive if it is a person's home; the dataset does not say whose it is"
+  },
+  "phone_number": {
+   "category": "PERSONAL_ID",
+   "reason": "Sensitive if it is a person's own; the dataset does not say whose it is"
+  },
+  "email": {
+   "category": "PERSONAL_ID",
+   "reason": "Sensitive if it is a person's private address; the dataset does not say whose it is"
+  },
+  "name": {
+   "category": null,
+   "reason": "A name alone is not sensitive in our policy"
+  },
+  "first_name": {
+   "category": null,
+   "reason": "A name alone is not sensitive in our policy"
+  },
+  "last_name": {
+   "category": null,
+   "reason": "A name alone is not sensitive in our policy"
+  },
+  "company": {
+   "category": null,
+   "reason": "Not about a person"
+  },
+  "date": {
+   "category": null,
+   "reason": "A date alone is not sensitive"
+  },
+  "time": {
+   "category": null,
+   "reason": "A time alone is not sensitive"
+  },
+  "date_time": {
+   "category": null,
+   "reason": "A date alone is not sensitive"
+  },
+  "user_name": {
+   "category": null,
+   "reason": "A username without its password is not sensitive in our policy"
+  },
+  "employee_id": {
+   "category": null,
+   "reason": "Internal reference number, not a government ID"
+  },
+  "customer_id": {
+   "category": null,
+   "reason": "Reference number, not an account that can be paid from"
+  },
+  "swift_bic_code": {
+   "category": null,
+   "reason": "Public identifier of a bank, not of an account"
+  },
+  "ipv4": {
+   "category": null,
+   "reason": "Not in our policy"
+  },
+  "ipv6": {
+   "category": null,
+   "reason": "Not in our policy"
+  },
+  "local_latlng": {
+   "category": null,
+   "reason": "Coordinates alone are not in our policy"
+  }
+ },
+ "owner_unknown": [
+  "street_address",
+  "phone_number",
+  "email"
+ ]
+}

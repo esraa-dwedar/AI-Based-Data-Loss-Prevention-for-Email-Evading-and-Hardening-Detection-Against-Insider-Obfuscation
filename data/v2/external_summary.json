@@ -1,0 +1,50 @@
+{
+ "rows": 2000,
+ "sensitive": 1000,
+ "clean": 1000,
+ "rows_with_category": {
+  "CREDENTIAL": 226,
+  "FINANCIAL": 321,
+  "PERSONAL_ID": 681
+ },
+ "categories": {
+  "NON_SENSITIVE": 1000,
+  "PERSONAL_ID": 464,
+  "FINANCIAL": 187,
+  "FINANCIAL|PERSONAL_ID": 123,
+  "CREDENTIAL": 122,
+  "CREDENTIAL|PERSONAL_ID": 93,
+  "CREDENTIAL|FINANCIAL": 10,
+  "CREDENTIAL|FINANCIAL|PERSONAL_ID": 1
+ },
+ "entities": {
+  "street_address": 824,
+  "date_of_birth": 309,
+  "phone_number": 279,
+  "passport_number": 172,
+  "ssn": 172,
+  "driver_license_number": 152,
+  "account_pin": 121,
+  "email": 108,
+  "credit_card_security_code": 101,
+  "credit_card_number": 96,
+  "iban": 87,
+  "password": 87,
+  "bban": 79,
+  "bank_routing_number": 72,
+  "api_key": 50
+ },
+ "document_types": 60,
+ "documents_read": 28882,
+ "pool": {
+  "out: only contact details, owner unknown": 10107,
+  "clean": 8198,
+  "sensitive": 3159,
+  "out: length": 3093,
+  "out: PERSONAL_ID depends on an unknown owner": 2914,
+  "out: account number without a label": 970,
+  "out: key in the format of a provider": 277,
+  "out: placeholder instead of a value": 163,
+  "out: line breaks that a CSV does not keep": 1
+ }
+}

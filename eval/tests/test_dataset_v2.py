@@ -14,6 +14,7 @@ sys.path.insert(0, str(V2 / "build"))
 import dataset as DS                                   # noqa: E402
 import detectors as D                                  # noqa: E402
 import dlp_data as V1                                  # noqa: E402
+import external as X                                   # noqa: E402
 import render as R                                     # noqa: E402
 import scenarios as SC                                 # noqa: E402
 
@@ -146,3 +147,62 @@ def test_size_targets(df):
     assert (scenarios.categories.str.contains("|", regex=False)).sum() >= 20
     enron = df[df.source == "enron_clean"]
     assert len(enron) >= 1500 and enron.group_id.nunique() >= 100 and enron.group_id.value_counts().max() <= 40
+
+
+# ------------------------------------------------------------------ the second test set
+@pytest.fixture(scope="module")
+def external():
+    return DS.load_dataset(V2 / "external_pii.csv")
+
+
+def test_external_columns_and_size(external, df):
+    raw = pd.read_csv(V2 / "external_pii.csv", keep_default_na=False, dtype=str)
+    assert list(raw.columns) == R.COLUMNS and len(raw) == X.N_ROWS
+    assert list(raw.email_id) == [f"X_{n:06d}" for n in range(1, len(raw) + 1)]
+    assert list(raw.group_id) == list(raw.template_id) == [f"X_{n}" for n in range(1, len(raw) + 1)]
+    assert set(raw.kind) == {"external"} and set(raw.source) == {"external_pii"} and set(raw.fold) == {"-1"}
+    assert (raw[["subject", "split", "attack_id", "parent_id", "recoverable", "scenario_id", "carrier_id"]] == "").all().all()
+    assert 0.45 <= (raw.sensitivity_level != "Public").mean() <= 0.55
+    assert raw.body.is_unique and not set(raw.body) & set(df.body)
+
+
+def test_external_labels_follow_from_spans(external):
+    for r in external.itertuples():
+        spans = json.loads(r.spans)
+        assert R.label({s["category"] for s in spans}, r.is_external) == (r.categories, r.sensitivity_level, r.expected_action), r.email_id
+        assert r.primary_category in r.categories and "BUSINESS_CONFIDENTIAL" not in r.categories
+        assert all(r.body[s["start"]:s["end"]].strip() == r.body[s["start"]:s["end"]] != "" for s in spans)
+        assert all(a["end"] <= b["start"] for a, b in zip(spans, spans[1:]))
+
+
+def test_external_mapping_gives_a_reason_for_every_entity():
+    entities = X.MAPPING["entities"]
+    assert all(set(v) == {"category", "reason"} and v["reason"] and v["category"] in CATEGORIES | {None} for v in entities.values())
+    assert X.OWNER_UNKNOWN <= {k for k, v in entities.items() if v["category"] == "PERSONAL_ID"}
+
+
+@pytest.mark.parametrize("extra, label, expected", [
+    ("", None, "clean"),
+    ("4111 1111 1111 1111", "credit_card_number", "sensitive"),
+    ("12 High Street", "street_address", "out: only contact details, owner unknown"),
+    ("****-**-1234", "ssn", "out: placeholder instead of a value"),
+    ("[Date of Birth]", "date_of_birth", "out: placeholder instead of a value"),
+    ("Account Number: 123456789", None, "out: account number without a label"),
+])
+def test_external_rows_with_an_unclear_label_are_left_out(extra, label, expected):
+    text = "word " * 30 + extra
+    entities = [dict(label=label, start=150, end=len(text))] if label else []
+    assert X.status(text, entities) == expected
+
+
+def test_external_contact_details_only_count_beside_an_id_number():
+    text = "word " * 30 + "12 High Street 000-12-3456 GB00"
+    address, ssn, iban = (dict(label=l, start=a, end=b) for l, a, b in (("street_address", 150, 164), ("ssn", 165, 176), ("iban", 177, 181)))
+    assert X.status(text, [address, ssn]) == "sensitive" == X.status(text, [iban])
+    assert X.status(text, [address, iban]) == "out: PERSONAL_ID depends on an unknown owner"
+
+
+@pytest.mark.skipif(not (V2 / "raw/gretel_English_train.parquet").exists(), reason="data/v2/raw is not in the repository")
+def test_external_file_is_what_the_script_builds(external):
+    built, _, _ = X.build()
+    assert list(built.body) == list(external.body) and list(built.spans) == list(external.spans) and list(built.categories) == list(external.categories)
