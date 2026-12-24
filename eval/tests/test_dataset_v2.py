@@ -15,6 +15,7 @@ import dataset as DS                                   # noqa: E402
 import detectors as D                                  # noqa: E402
 import dlp_data as V1                                  # noqa: E402
 import external as X                                   # noqa: E402
+import manifest as MF                                  # noqa: E402
 import render as R                                     # noqa: E402
 import scenarios as SC                                 # noqa: E402
 
@@ -206,3 +207,22 @@ def test_external_contact_details_only_count_beside_an_id_number():
 def test_external_file_is_what_the_script_builds(external):
     built, _, _ = X.build()
     assert list(built.body) == list(external.body) and list(built.spans) == list(external.spans) and list(built.categories) == list(external.categories)
+
+
+# ------------------------------------------------------------------ manifest
+def test_manifest_describes_the_files_that_are_here():
+    m = json.loads((V2 / "MANIFEST.json").read_text(encoding="utf-8"))
+    assert m["sha256"] == {f: MF.digest(V2 / f) for f in MF.OUTPUTS}
+    for part, file in (("dlp_v2", "dlp_v2.csv"), ("external_pii", "external_pii.csv")):
+        now = MF.counts(pd.read_csv(V2 / file, keep_default_na=False, dtype=str))
+        assert {k: m[part][k] for k in now} == now
+    assert re.fullmatch(r"[0-9a-f]{40}", m["build_commit"])
+
+
+def test_readme_gives_the_numbers_of_the_manifest():
+    text, m = (V2 / "README.md").read_text(encoding="utf-8"), json.loads((V2 / "MANIFEST.json").read_text(encoding="utf-8"))
+    v2, fixes = m["dlp_v2"], m["dlp_v2"]["privacy_fixes"]
+    for part in (f"{v2['rows']:,} emails in {v2['clusters']} clusters", f"{v2['source']['enron_injected']:,} are real Enron emails",
+                 f"{m['external_pii']['rows']:,} synthetic documents", f"{v2['scenarios']['total']} short texts",
+                 f"({fixes['emails_masked']} emails", f"another email ({fixes['emails_replaced']})", f"random {m['hand_check']['random_rows_read']} emails"):
+        assert part in text, part
