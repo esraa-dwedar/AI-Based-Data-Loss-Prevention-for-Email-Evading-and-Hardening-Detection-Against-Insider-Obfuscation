@@ -201,10 +201,14 @@ def test_subsamples_are_fixed_nested_and_proportional():
         inner = ids
 
 
-def test_reading_list_is_the_chosen_random_rows_only():
+def test_reading_list_is_the_chosen_random_rows_and_the_disputed_labels():
     hc = V2 / "hand_check"
     sheet, todo = xlsx.read(hc / "sheet.xlsx"), xlsx.read(hc / "reading_list.xlsx")
     sub = json.loads((hc / "subsample.json").read_text())
-    assert sub["chosen"] == RA.CHOSEN == 200 == len(todo)
-    assert [sheet.email_id[int(n) - 2] for n in todo.sheet_row] == list(todo.email_id)
-    assert set(todo.email_id) == set(sub["200"])
+    assert sub["chosen"] == RA.CHOSEN == 200
+    assert [sheet.email_id[int(n) - 2] for n in todo.sheet_row] == list(todo.email_id) and todo.email_id.is_unique
+    why = todo.groupby("why").email_id.agg(set)
+    extra = why["disputed label, not in the error rate"]
+    assert set(why.index) == {"random sample", "disputed label, not in the error rate"} and why["random sample"] == set(sub["200"])
+    rows = sheet[sheet.email_id.isin(extra)]
+    assert len(extra) == 12 and set(rows.categories) == {"NON_SENSITIVE"} and set(rows.proposed_label) == {"BUSINESS_CONFIDENTIAL"}

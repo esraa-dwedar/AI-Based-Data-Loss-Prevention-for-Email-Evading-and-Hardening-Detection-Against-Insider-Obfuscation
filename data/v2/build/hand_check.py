@@ -12,8 +12,8 @@ sheet            a random 10% of every kind, plus every real email that the scre
 sheet_reviewer2  60 rows of that 10%, for the second reviewer
 sample.json      which rows are in the 10% (the error rate is estimated on these only) and which were flagged
 
-These priorities were the plan. It was later cut to 200 of the random 10% (reading_aid.py, subsample.json): the other
-rows, the spot checks included, are not read, so nothing is confirmed in bulk.
+These priorities were the plan. It was later cut to 200 of the random 10% and the emails with a disputed label
+(reading_aid.py): the other rows, the spot checks included, are not read, so nothing is confirmed in bulk.
 """
 import json
 import math

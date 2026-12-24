@@ -9,7 +9,8 @@ subsample.json         which rows of the random 10% to read if fewer than all of
                        before any row was read, from the kinds in proportion, each size inside the next larger one, and
                        the second reviewer's rows in all of them. "chosen" is the size in use: the label error rate is
                        estimated on those rows only
-reading_list.xlsx      where the chosen rows are in sheet.xlsx. Only these are read; the other flagged emails are not
+reading_list.xlsx      where the rows to read are in sheet.xlsx: the chosen rows, and the flagged emails whose proposed label is
+                       sensitive but which the data calls NON_SENSITIVE. Those count in no error rate; no others are read
 """
 import json
 
@@ -47,10 +48,18 @@ def draw(sample, second, sizes, seed):
     return out
 
 
+def disputed(sheet, chosen):
+    """Ids outside the chosen rows that the data calls NON_SENSITIVE against a sensitive proposed label."""
+    other = ~sheet.proposed_label.isin(["", "NON_SENSITIVE"]) & (sheet.categories == "NON_SENSITIVE")
+    return set(sheet.email_id[other]) - set(chosen)
+
+
 def reading_list(sheet, chosen):
-    """Row number in sheet.xlsx (the header is row 1), id and priority of the chosen rows, in sheet order."""
-    out = pd.DataFrame(dict(sheet_row=[str(n + 2) for n in range(len(sheet))], email_id=sheet.email_id.to_numpy(), priority=sheet.priority.to_numpy()))
-    return out[out.email_id.isin(chosen)].reset_index(drop=True)
+    """Row number in sheet.xlsx (the header is row 1), id, priority and why the row is read, in sheet order."""
+    why = {**dict.fromkeys(disputed(sheet, chosen), "disputed label, not in the error rate"), **dict.fromkeys(chosen, "random sample")}
+    out = pd.DataFrame(dict(sheet_row=[str(n + 2) for n in range(len(sheet))], email_id=sheet.email_id.to_numpy(), priority=sheet.priority.to_numpy(),
+                            why=[why.get(e, "") for e in sheet.email_id]))
+    return out[out.why != ""].reset_index(drop=True)
 
 
 def main():
@@ -66,8 +75,8 @@ def main():
     subsets = draw(rows, set(s["second_reviewer"]), SIZES, hc.SEED)
     (hc.OUT / "subsample.json").write_text(json.dumps(dict(seed=hc.SEED, chosen=CHOSEN, **{str(n): ids for n, ids in subsets.items()}), indent=1) + "\n")
     todo = reading_list(sheet, set(subsets[CHOSEN]))
-    xlsx.write(hc.OUT / "reading_list.xlsx", todo, dict(sheet_row=11, email_id=14, priority=10), {})
-    print(len(todo), "rows to read")
+    xlsx.write(hc.OUT / "reading_list.xlsx", todo, dict(sheet_row=11, email_id=14, priority=10, why=38), {})
+    print(len(todo), "rows to read:", todo.why.value_counts().to_dict())
 
 
 if __name__ == "__main__":
