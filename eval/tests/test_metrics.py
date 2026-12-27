@@ -199,6 +199,18 @@ def test_all_tables_of_a_run(run_folder):
     assert {p.name for p in (run_folder / "figures").iterdir()} == {"roc.png", "operating_points.png", "attacked_detection.png", "precision_prevalence.png"}
 
 
+def test_adaptive_attack_on_one_seed_only(run_folder):
+    """The GPU part may run it on one seed: a seed without adaptive records is left out, not counted as a failed attack."""
+    import predict as P
+    both = X.main(run_folder, B=50, n_perm=20, figures=False, say=lambda s: None)["adaptive"]
+    for f in (run_folder / "predictions").glob("*__s13__*"):
+        d = P.read_records(f)
+        P.write_records(d[d.budget.isna()], f)
+    one = X.main(run_folder, B=50, n_perm=20, figures=False, say=lambda s: None)["adaptive"]
+    assert (both.n_seeds == 2).all() and (one.n_seeds == 1).all()
+    assert list(one.success) == list(both.success) and list(one.n_attacked) == list(both.n_attacked)       # the seeds are equal here
+
+
 def test_incomplete_folds_are_refused(run_folder):
     (run_folder / "predictions/learned__adv__s13__f2.parquet").unlink()
     with pytest.raises(ValueError, match="every fold is needed"):

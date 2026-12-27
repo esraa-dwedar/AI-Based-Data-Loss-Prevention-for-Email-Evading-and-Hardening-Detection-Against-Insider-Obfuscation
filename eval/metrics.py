@@ -354,8 +354,9 @@ def adaptive_rows(m, W, parents):
     predictions; it counts as a failed attack, so the denominator does not depend on the attacker."""
     out = []
     for (attack, budget), g in m.adaptive.groupby(["attack_id", "budget"]):
+        seeds = [s for s in m.seeds if (g["seed"] == s).any()]        # it may have run on some of the seeds only
         point, draws, queries, lost, detected = [], [], [], 0, []
-        for s in m.seeds:
+        for s in seeds:
             flagged = m.clean[s].loc[parents, "hit"].to_numpy(float)
             x = g[g["seed"] == s].set_index("parent_id")
             public = (x["pred_level"] == "Public").reindex(parents, fill_value=False).to_numpy(float)
@@ -368,10 +369,10 @@ def adaptive_rows(m, W, parents):
             lost += int(tried.sum() - len(queries[-1]))
         used = pd.concat(queries)
         low, high = ST.percentile_ci(np.mean(draws, axis=0))
-        out.append(dict(dataset=m.dataset, pipeline=m.pipeline, defence=m.defence, attack_id=attack, budget=int(budget), n_seeds=len(m.seeds),
-                        n_attacked=float(np.mean([m.clean[s].loc[parents, "hit"].sum() for s in m.seeds])), success=float(np.mean(point)),
+        out.append(dict(dataset=m.dataset, pipeline=m.pipeline, defence=m.defence, attack_id=attack, budget=int(budget), n_seeds=len(seeds),
+                        n_attacked=float(np.mean([m.clean[s].loc[parents, "hit"].sum() for s in seeds])), success=float(np.mean(point)),
                         success_low=low, success_high=high, detection_after_attack=float(np.mean(detected)), mean_queries=used.mean(),
-                        median_queries=used.median(), n_secret_lost=lost / len(m.seeds)))
+                        median_queries=used.median(), n_secret_lost=lost / len(seeds)))
     return out
 
 
