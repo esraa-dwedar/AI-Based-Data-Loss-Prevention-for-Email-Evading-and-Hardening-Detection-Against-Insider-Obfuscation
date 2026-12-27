@@ -29,12 +29,10 @@ sys.path.insert(0, str(HERE))
 import docx_tables as DOCX  # noqa: E402
 import stats as ST  # noqa: E402
 from dataset import sha256_file  # noqa: E402
-from figures import NAMES  # noqa: E402
+from figures import NAMES, ORDER  # noqa: E402
 from interfaces import ROOT  # noqa: E402
 
 DASH = "–"
-ORDER = ["regex", "decode+regex", "presidio", "decode+presidio", "regex+presidio", "detect_secrets", "trufflehog", "gliner_pii", "tfidf",
-         "tagger", "regex+tagger", "regex+tagger+tfidf", "llm_zero_shot", "llm_few_shot"]
 DEFENCES = ["none", "norm", "adv", "norm+adv"]
 FAMILIES = ["Character", "Encoding", "Structural", "Semantic", "Hybrid", "RedTeam"]
 CATEGORIES = ["CREDENTIAL", "FINANCIAL", "PERSONAL_ID", "BUSINESS_CONFIDENTIAL", "NON_SENSITIVE"]

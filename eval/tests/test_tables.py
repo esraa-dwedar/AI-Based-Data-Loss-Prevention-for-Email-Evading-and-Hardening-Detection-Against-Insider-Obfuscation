@@ -191,6 +191,14 @@ def test_number_check_finds_typed_and_unknown_numbers(tmp_path):
     assert N.check(**quiet) == {"a.md": ["3507"]}
 
 
+def test_grid_edge_counts_can_be_looked_up(run, tmp_path):
+    """They come from the log, not from a table, so the section filler must write them down."""
+    T.main(run, hand_file=hand(tmp_path), say=lambda s: None)
+    S.main(run, preview=True, out=tmp_path / "s", say=lambda s: None)
+    names = pd.read_csv(tmp_path / "s/fixed_values.csv").Name.tolist()
+    assert "tfidf.fits" in names and "tfidf.fits_at_edge" in names
+
+
 def test_the_sections_pass_the_number_check(tmp_path):
     out = tmp_path / "sections"
     S.main(out=out, say=lambda s: None)

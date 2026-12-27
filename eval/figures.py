@@ -18,6 +18,8 @@ from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 
 # as in the tables; an unknown pipeline keeps its id
+ORDER = ["regex", "decode+regex", "presidio", "decode+presidio", "regex+presidio", "detect_secrets", "trufflehog", "gliner_pii", "tfidf",
+         "tagger", "regex+tagger", "regex+tagger+tfidf", "llm_zero_shot", "llm_few_shot"]
 NAMES = {"regex": "Regex", "presidio": "Presidio", "tfidf": "TF-IDF", "tagger": "RoBERTa tagger", "regex+presidio": "Regex + Presidio",
          "regex+tagger": "Regex + tagger", "regex+tagger+tfidf": "Regex + tagger + TF-IDF", "decode+regex": "Decoding + Regex",
          "decode+presidio": "Decoding + Presidio", "detect_secrets": "detect-secrets", "trufflehog": "TruffleHog", "gliner_pii": "GLiNER",
@@ -46,7 +48,8 @@ def _panels(n, size=(2.9, 2.8), columns=4):
 
 
 def _pipelines(table):
-    return list(dict.fromkeys(table["pipeline"]))
+    """Pipelines in the order of the report tables."""
+    return sorted(dict.fromkeys(table["pipeline"]), key=lambda p: ORDER.index(p) if p in ORDER else len(ORDER))
 
 
 def _legend(fig, defences, **line):
@@ -93,7 +96,8 @@ def operating_points(table):
     axes[0].set_xlim(left=0)
     _legend(fig, defences, ls="")
     fig.supxlabel("False-alarm rate, action-based (% of normal emails), with 95% CI", color=SOFT)
-    fig.supylabel("Sensitive emails detected (%)", color=SOFT)
+    for ax in axes[::4]:
+        ax.set_ylabel("Detected (%)", color=SOFT)
     return fig
 
 

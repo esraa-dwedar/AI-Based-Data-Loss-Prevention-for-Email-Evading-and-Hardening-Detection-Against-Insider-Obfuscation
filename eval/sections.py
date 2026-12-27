@@ -121,7 +121,8 @@ def main(run=None, preview=False, out=None, say=print):
         (out / source.name).write_text("".join(f"**{n}**\n\n" for n in notes) + text, encoding="utf-8")
         missing[source.name] = open_
         say(f"{source.name}: {'complete' if not open_ else f'{len(open_)} to fill: ' + ', '.join(open_)}")
-    table = pd.DataFrame(sorted(fixed_values().items()), columns=["Name", "Value"])
+    fits = {k: v for k, v in values.items() if k.startswith("tfidf.")}      # from the run's log; no table shows them
+    table = pd.DataFrame(sorted({**fixed_values(), **fits}.items()), columns=["Name", "Value"])
     table.to_csv(out / "fixed_values.csv", index=False)          # the generated table that check_numbers.py looks these up in
     return missing
 

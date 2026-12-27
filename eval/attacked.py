@@ -146,9 +146,10 @@ class AdaptiveOutcome:
 
 def run_adaptive(spec, row, analyzer, budget) -> AdaptiveOutcome:
     """One adaptive attack on one email. An attack that runs into the budget without returning has no
-    verified result, so it failed: the original email stands."""
+    verified result, so it failed: the original email stands. The random choices do not depend on the budget:
+    a larger budget continues the same attack, so it can never do worse than a smaller one."""
     oracle = LabelOracle(analyzer, budget)
-    rng = random.Random(f"{ATTACK_SEED}-{row['email_id']}-{spec.attack_id}-{budget}")
+    rng = random.Random(f"{ATTACK_SEED}-{row['email_id']}-{spec.attack_id}")
     try:
         res = spec.fn(dict(row), oracle, budget, rng)
     except QueryBudgetExceeded:

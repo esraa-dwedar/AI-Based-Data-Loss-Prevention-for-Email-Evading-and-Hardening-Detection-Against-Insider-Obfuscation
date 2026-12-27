@@ -123,6 +123,17 @@ def test_adaptive_attack_within_budget(budget, queries, success):
     assert (out.queries_used, "zz" in out.body, out.stopped) == (queries, success, False)
 
 
+def test_a_larger_budget_continues_the_same_attack():
+    """Otherwise 200 queries could succeed less often than 50, as in the first provisional run."""
+    draws = {}
+    def fn(row, oracle, budget, rng):
+        draws[budget] = [rng.random() for _ in range(5)]
+        return append_until_public(row, oracle, budget, rng)
+    for budget in (10, 50, 200):
+        T.run_adaptive(AdaptiveSpec("A1", fn), ROW, Counting(), budget)
+    assert draws[10] == draws[50] == draws[200]
+
+
 def test_attack_that_ignores_the_budget_fails():
     model = Counting()
     greedy = lambda row, oracle, budget, rng: append_until_public(row, oracle, budget, rng, polite=False)
