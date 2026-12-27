@@ -7,8 +7,12 @@ Scores follow contract section 3: every raw score is rescaled so that the deploy
 and a combined pipeline takes the maximum of its members.
 """
 import functools
+import hashlib
+import importlib.metadata
 import json
 import logging
+import os
+import shutil
 import sys
 from collections import OrderedDict
 from pathlib import Path
@@ -213,13 +217,39 @@ def _fit_tfidf(train, val, seed):
     return det
 
 
+TAGGER = dict(model_name="roberta-base", max_len=256, stride=64)
+TAGGER_FIT = dict(epochs=8, lr=3e-5, bs=16, patience=3)
+
+
+def _tagger_folder(train, val, seed):
+    """Where a trained tagger is kept if DLP_MODEL_CACHE names a folder (about 500 MB each), so that a later
+    process can use it again, e.g. `norm` after `none`. The name covers all that shapes the weights."""
+    if not os.environ.get("DLP_MODEL_CACHE"):
+        return None
+    versions = [importlib.metadata.version(p) for p in ("torch", "transformers", "tokenizers")]
+    parts = [seed, *_key(train, val), hashlib.sha256((SRC / "ml_detectors.py").read_bytes()).hexdigest(), TAGGER, TAGGER_FIT, versions]
+    return Path(os.environ["DLP_MODEL_CACHE"]) / f"roberta_{hashlib.sha256(json.dumps(parts).encode()).hexdigest()[:20]}"
+
+
 def _fit_tagger(train, val, seed):
     if val is None or not len(val):
         raise ValueError("the tagger needs an inner validation set for early stopping")
     # as notebook 06: an attacked copy of a sensitive email whose span is lost cannot train a span tagger
     usable = lambda d: d[(d["spans"] != "[]") | (d["sensitivity_level"] == "Public")].to_dict("records")
-    tagger = ScoredTagger("roberta-base", max_len=256, stride=64, seed=seed)
-    tagger.fit(usable(train), usable(val), epochs=8, lr=3e-5, bs=16, patience=3, log=lambda m: log.info("tagger: %s", m))
+    folder = _tagger_folder(train, val, seed)
+    if folder and folder.exists():
+        tagger = ScoredTagger.load(str(folder))
+        tagger._fitted = True
+        log.info("tagger: loaded %s", folder.name)
+        return tagger
+    tagger = ScoredTagger(**TAGGER, seed=seed)
+    tagger.fit(usable(train), usable(val), **TAGGER_FIT, log=lambda m: log.info("tagger: %s", m))
+    if folder:
+        partial = folder.with_name(folder.name + ".partial")
+        shutil.rmtree(partial, ignore_errors=True)
+        partial.mkdir(parents=True)
+        tagger.save(str(partial))
+        partial.rename(folder)              # the folder appears only when it is complete
     return tagger
 
 

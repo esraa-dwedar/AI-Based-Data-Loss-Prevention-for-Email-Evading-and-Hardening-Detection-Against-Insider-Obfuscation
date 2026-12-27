@@ -170,3 +170,29 @@ def test_registry_entries():
     assert {a for a, s in B.ATTACKS.items() if not s.human_decodable} == {"E1", "E2", "H2"}
     assert {a for a, s in B.ATTACKS.items() if s.fn is None and s.file} == {"M1", "M2"}
     assert set(H.TRAIN_ATTACKS) == {a for a, s in B.ATTACKS.items() if s.split == "train" and s.fn is not None}
+
+
+def test_trained_taggers_are_kept_on_disk(small, tmp_path, monkeypatch):
+    """DLP_MODEL_CACHE: a second process loads the tagger of the same rows and seed instead of training it."""
+    fits = []
+
+    class FakeTagger:
+        def __init__(self, seed=0, **settings): self.seed = seed
+        def fit(self, train, val, **kw): fits.append(self.seed)
+        def save(self, path): (B.Path(path) / "weights").write_text(str(self.seed))
+        @classmethod
+        def load(cls, path): return cls(int((B.Path(path) / "weights").read_text()))
+
+    monkeypatch.setattr(B, "ScoredTagger", FakeTagger)
+    monkeypatch.setattr(B.importlib.metadata, "version", lambda name: "1")
+    train, val = small.iloc[:100], small.iloc[100:150]
+    monkeypatch.delenv("DLP_MODEL_CACHE", raising=False)
+    B._fit_tagger(train, val, 42)
+    assert fits == [42] and not list(tmp_path.iterdir())
+    monkeypatch.setenv("DLP_MODEL_CACHE", str(tmp_path))
+    B._fit_tagger(train, val, 42)
+    again = B._fit_tagger(train, val, 42)
+    assert fits == [42, 42] and again.seed == 42 and again._fitted
+    B._fit_tagger(train, val, 13)
+    B._fit_tagger(train.iloc[1:], val, 42)
+    assert fits == [42, 42, 13, 42] and len(list(tmp_path.iterdir())) == 3

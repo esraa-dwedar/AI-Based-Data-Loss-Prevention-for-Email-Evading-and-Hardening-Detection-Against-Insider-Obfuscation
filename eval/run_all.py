@@ -6,7 +6,8 @@
 
 For every fold, seed, defence and pipeline: train on the other folds, predict the fold's clean emails and
 the attacked copies of its sensitive emails, and write the records to <out>/predictions/. Metrics are
-computed from that folder by eval/metrics.py.
+computed from that folder by eval/metrics.py. <out>/training_ids/ lists the emails each fold's models were
+trained, validated and tested on; <out>/labels.csv has the expected action of every clean email.
 
 Every finished part (clean emails, or one attack) is cached under results/cache/predictions/ by the data,
 the training and test rows, the pipeline, defence, fold and seed, and the code and package versions that
@@ -41,10 +42,10 @@ CACHE = ROOT / "results/cache"
 FREEZE_TAG = "defences-frozen"
 FROZEN_PATHS = ["defences", "src/normalize.py", "src/harden.py"]
 PACKAGES = ["numpy", "pandas", "scipy", "scikit-learn", "torch", "transformers", "tokenizers", "spacy",
-            "presidio-analyzer", "en-core-web-sm", "en-core-web-lg", "pyarrow", "joblib"]
+            "presidio-analyzer", "en-core-web-sm", "en-core-web-lg", "detect-secrets", "pyarrow", "joblib"]
 # a new version of one of these can change a prediction, so they are part of the cache key
 MODEL_PACKAGES = ["numpy", "scikit-learn", "torch", "transformers", "tokenizers", "spacy", "presidio-analyzer",
-                  "en-core-web-sm", "en-core-web-lg"]
+                  "en-core-web-sm", "en-core-web-lg", "detect-secrets"]
 # src/ files that cannot change a prediction
 NOT_MODEL_CODE = {"dlp_data.py", "dlp_eval.py", "evasion.py"}
 EXTERNAL_FOLD = -1
@@ -282,6 +283,10 @@ class Run:
         train, val = DS.inner_split(train_all, seed=max(fold, 0))
         if set(test["template_id"]) & set(train_all["template_id"]):
             raise AssertionError(f"{name}: a cluster is in both the training and the test rows")
+        ids = self.out / "training_ids" / f"{'external' if fold == EXTERNAL_FOLD else f'f{fold}'}.json"
+        ids.parent.mkdir(exist_ok=True)
+        ids.write_text(json.dumps(dict(dataset=dataset, fold=fold, **{k: list(d["email_id"]) for k, d in
+                                       dict(train=train, val=val, test=test).items()})) + "\n")
         log.info("%s: %d training, %d inner validation, %d test, %d attacked emails",
                  name, len(train), len(val), len(test), len(attacked))
         for seed in self.seeds:
@@ -330,6 +335,10 @@ class Run:
 
         data["fold"] = DS.assign_folds(data)
         data[["email_id", "group_id", "kind", "fold"]].to_csv(self.out / "folds.csv", index=False)
+        pd.concat([d.assign(dataset=Path(p).stem)[["dataset", "email_id", "expected_action"]]
+                   for d, p in ((data, self.args.data), (external, self.args.external))
+                   if d is not None and "expected_action" in d]
+                  or [pd.DataFrame(columns=["dataset", "email_id", "expected_action"])]).to_csv(self.out / "labels.csv", index=False)
         missing = set(self.folds) - set(data["fold"])
         if missing:
             raise SystemExit(f"--folds: the data has no fold {sorted(missing)}")

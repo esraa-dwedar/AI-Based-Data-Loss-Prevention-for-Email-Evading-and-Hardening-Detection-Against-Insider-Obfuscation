@@ -92,6 +92,19 @@ def test_training_never_sees_the_test_fold(world, small):
         assert test | b["train"] | b["val"] == set(small.template_id)
 
 
+def test_training_ids_are_logged(world, small):
+    out = world("--no-gpu", "--attacks", "none", "--adaptive", "none")
+    template = small.set_index("email_id")["template_id"]
+    folds = pd.read_csv(out / "folds.csv").set_index("email_id")["fold"]
+    for k in range(5):
+        ids = json.loads((out / f"training_ids/f{k}.json").read_text())
+        assert set(ids["test"]) == set(folds.index[folds == k]) and len(ids["train"] + ids["val"] + ids["test"]) == len(small)
+        for b in (b for b in world.built if b["fold"] == k):
+            assert b["train"] == set(template[ids["train"]]) and b["val"] == set(template[ids["val"]])
+    labels = pd.read_csv(out / "labels.csv").set_index("email_id")["expected_action"]
+    assert labels.to_dict() == small.set_index("email_id")["expected_action"].to_dict()
+
+
 def test_untrainable_pipelines_run_once_and_report_every_seed(world):
     out = world("--no-gpu", "--folds", "0")
     assert [b["seed"] for b in world.built if b["name"] == "fixed"] == [42]
