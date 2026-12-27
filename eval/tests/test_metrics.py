@@ -94,3 +94,112 @@ def test_score_agreement():
     pred = records(CLEAN)
     pred["score"] = [0.9, 0.1, 0.9, 0.9, 0.1, 0.9, 0.1, 0.9]        # n4 is above the threshold but Public
     assert X.score_agreement(pred).agreement.iloc[0] == 7 / 8
+
+
+# ----------------------------------------------------------------------------- tables with intervals
+def test_levels_and_actions_are_those_of_src():
+    import detectors as D
+    assert X.LEVELS == list(D.LEVELS) and X.ACTIONS == list(E.ACTIONS) and X.CATEGORIES == list(D.CATEGORIES)
+
+
+def test_downgrade_and_weaker_action():
+    att = [("e1_C2", "C2", "e1", "Restricted", "CREDENTIAL", "Internal", "CREDENTIAL", "Warn"),       # both
+           ("e3_C2", "C2", "e3", "Restricted", "FINANCIAL", "Restricted", "FINANCIAL", "Warn"),       # neither
+           ("e2_C2", "C2", "e2", "Restricted", "CREDENTIAL", "Public", "", "Allow")]                  # clean parent missed
+    s = X.attack_summary(records(CLEAN + att)).iloc[0]
+    assert s.downgrade == 0.5 and s.weaker_action == 0.5 and s.conditional_evasion == 0
+
+
+def test_roc_agrees_with_sklearn_also_under_weights():
+    from sklearn.metrics import roc_auc_score, roc_curve
+    rng = np.random.default_rng(0)
+    y, score = rng.random(300) < 0.3, np.round(rng.random(300), 1)          # many ties
+    score = np.where(y, np.minimum(score + 0.2, 1), score)
+    W = rng.integers(0, 4, (5, 300)).astype(np.float32)
+    got = X.score_metrics(score, y, W)
+    for b in range(5):
+        assert got["auroc"][b] == pytest.approx(roc_auc_score(y, score, sample_weight=W[b]))
+        fpr, tpr, _ = roc_curve(y, score, sample_weight=W[b], drop_intermediate=False)
+        assert got["tpr_at_fpr_5pct"][b] == pytest.approx(tpr[fpr <= 0.05].max())
+    binary = X.score_metrics(np.array([1.0, 1, 0, 1, 0, 0]), np.array([1, 1, 1, 0, 0, 0], dtype=bool))
+    assert binary["tpr_at_fpr_1pct"][0] == 0 and binary["auroc"][0] == pytest.approx(2 / 3)
+
+
+@pytest.fixture
+def run_folder(tmp_path):
+    """Two pipelines x three defences on 240 emails in 80 clusters; adv detects more than none, `flat` never changes."""
+    import json
+    import predict as P
+    rng = np.random.default_rng(0)
+    n = 240
+    gold = np.arange(n) % 2 == 0
+    base = pd.DataFrame(dict(email_id=[f"e{i:03d}" for i in range(n)], group_id=[f"g{i // 6}{i % 2}" for i in range(n)], fold=(np.arange(n) // 6) % 5,
+                             kind=np.where(gold, "sensitive", "real_negative"), source=np.where(np.arange(n) % 3 == 0, "ceas_legit", "enron_clean"),
+                             gold_level=np.where(gold, "Restricted", "Public"), gold_categories=np.where(gold, "CREDENTIAL", "NON_SENSITIVE")))
+    luck = rng.random(n)
+
+    def finish(d, flagged):
+        return d.assign(run_id="r", dataset="toy", pred_level=np.where(flagged, "Restricted", "Public"), pred_action=np.where(flagged, "Mask", "Allow"),
+                        pred_categories=np.where(flagged, "CREDENTIAL", ""), score=np.where(flagged, 0.9, 0.1), threshold=0.5, latency_ms=1.0, pred_spans="[]")
+    for pipeline in ("learned", "flat"):
+        for defence, power in (("none", 0.5), ("adv", 0.95), ("norm+adv", 0.95)):
+            power = 0.5 if pipeline == "flat" else power
+            for seed in (42, 13):
+                flagged = np.where(gold, luck < power, luck < 0.1)
+                clean = finish(base.assign(attack_id="clean", strength="", parent_id="", family="", attack_split="", human_decodable=None,
+                                           budget=None, queries_used=None), flagged)
+                sens = base[gold]
+                att = [finish(sens.assign(parent_id=sens.email_id, email_id=sens.email_id + f"_{a}", attack_id=a, strength="", family="Character",
+                                          attack_split=split, human_decodable=True, budget=None, queries_used=None), luck[gold] < power - 0.2)
+                       for a, split in (("C2", "train"), ("C5", "heldout_v1"), ("P1", "post_freeze"))]
+                hit = flagged[gold]
+                ada = finish(sens.assign(parent_id=sens.email_id, email_id=sens.email_id + "_A1_10", attack_id="A1", strength="", family="Adaptive",
+                                         attack_split="adaptive", human_decodable=True, budget=10, queries_used=np.where(hit, 8, 1)), hit & (luck[gold] < 0.2))
+                ada = ada[ada.parent_id != ada.parent_id[hit].iloc[0]]                       # one outcome was not readable
+                rec = pd.concat([clean, *att, ada], ignore_index=True).assign(pipeline=pipeline, defence=defence, seed=seed)
+                for k, g in rec.groupby("fold"):
+                    P.write_records(g, tmp_path / "predictions" / f"{pipeline}__{defence}__s{seed}__f{k}.parquet")
+    (tmp_path / "config.json").write_text(json.dumps(dict(pipelines={p: dict(mapped_categories=X.CATEGORIES) for p in ("learned", "flat")})))
+    base.assign(dataset="toy", expected_action=np.where(gold, "Mask", "Allow"))[["dataset", "email_id", "expected_action"]].to_csv(tmp_path / "labels.csv", index=False)
+    return tmp_path
+
+
+def test_all_tables_of_a_run(run_folder):
+    t = X.main(run_folder, B=300, n_perm=2000, say=lambda s: None)
+    pred, _ = X.load_run(run_folder)
+    cv = t["clean_cv"].set_index(["pipeline", "defence"])
+    seed = X.clean_summary(pred, lambda p: X.CATEGORIES).groupby(["pipeline", "defence"]).mean(numeric_only=True)
+    for k in ("tpr", "fpr", "macro_f1", "precision_at_1pct"):                               # the same number both ways
+        assert cv[k].to_dict() == pytest.approx(seed[k].to_dict())
+        assert ((cv[f"{k}_low"] <= cv[k]) & (cv[k] <= cv[f"{k}_high"])).all()
+    assert cv.loc[("learned", "adv"), "action_accuracy"] > cv.loc[("learned", "none"), "action_accuracy"]
+
+    att = t["attacks"]
+    assert np.allclose(att.attacked_detection_rate, att.caught_and_clean_caught + att.gained_rate)
+    assert np.allclose(att.caught_and_clean_caught, att.clean_detection_rate * (1 - att.conditional_evasion))
+    old = X.attack_summary(pred).set_index(["pipeline", "defence", "attack_split"]).attacked_detection_rate
+    assert att.set_index(["pipeline", "defence", "attack_split"]).attacked_detection_rate.to_dict() == pytest.approx(old.to_dict())
+
+    ada = t["adaptive"].set_index(["pipeline", "defence"]).loc[("flat", "none")]
+    clean = pred[(pred.pipeline == "flat") & (pred.defence == "none") & (pred.seed == 42) & (pred.attack_id == "clean")]
+    assert ada.n_attacked == ((clean.gold_level != "Public") & (clean.pred_level != "Public")).sum() and ada.n_secret_lost == 1
+    assert ada.mean_queries == 8 and 0 < ada.success < 1                                    # emails that were Public do not count
+
+    cost = t["hardening_cost"].set_index(["pipeline", "defence", "minus", "metric"])
+    assert len(cost) == 2 * 3 * 6
+    gain = cost.loc[("learned", "adv", "none", "tpr")]
+    assert gain.difference == pytest.approx(cv.tpr["learned", "adv"] - cv.tpr["learned", "none"])
+    assert gain.ci_low > 0 and gain.significant and gain.p_holm >= gain.p
+    same = cost.loc[("flat", "adv", "none", "attacked_detection_post_freeze")]
+    assert (same.difference, same.ci_low, same.ci_high, same.p) == (0, 0, 0, 1) and not same.significant
+    assert set(t["pairwise_pipelines"].metric) == set(X.TESTED) | {"attacked_detection_heldout_v1", "attacked_detection_post_freeze"}
+    assert t["false_alarms_by_source"].groupby(["pipeline", "defence"]).n.sum().eq(120).all()
+    described = (run_folder / "metrics/README.md").read_text()
+    assert all(f"{name}.csv" in described for name in t)
+    assert {p.name for p in (run_folder / "figures").iterdir()} == {"roc.png", "operating_points.png", "attacked_detection.png", "precision_prevalence.png"}
+
+
+def test_incomplete_folds_are_refused(run_folder):
+    (run_folder / "predictions/learned__adv__s13__f2.parquet").unlink()
+    with pytest.raises(ValueError, match="every fold is needed"):
+        X.main(run_folder, B=20, n_perm=20, figures=False, say=lambda s: None)
