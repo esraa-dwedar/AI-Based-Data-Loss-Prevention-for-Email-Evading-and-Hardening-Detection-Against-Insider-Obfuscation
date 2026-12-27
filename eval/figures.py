@@ -17,17 +17,24 @@ import numpy as np                  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
 
+# as in the tables; an unknown pipeline keeps its id
+NAMES = {"regex": "Regex", "presidio": "Presidio", "tfidf": "TF-IDF", "tagger": "RoBERTa tagger", "regex+presidio": "Regex + Presidio",
+         "regex+tagger": "Regex + tagger", "regex+tagger+tfidf": "Regex + tagger + TF-IDF", "decode+regex": "Decoding + Regex",
+         "decode+presidio": "Decoding + Presidio", "detect_secrets": "detect-secrets", "trufflehog": "TruffleHog", "gliner_pii": "GLiNER",
+         "llm_zero_shot": "LLM, zero-shot", "llm_few_shot": "LLM, few-shot"}
 INK, SOFT, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 BLUE = "#257de0"
 DEFENCE = {"none": (INK, "o"), "norm": (BLUE, "s"), "adv": ("#f47230", "^"), "norm+adv": ("#00b894", "D")}
 BLUES = LinearSegmentedColormap.from_list("blues", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"])
 STYLE = {"font.size": 11, "axes.titlesize": 11, "figure.labelsize": 11, "axes.edgecolor": AXIS, "axes.labelcolor": SOFT, "text.color": INK, "xtick.color": SOFT,
          "ytick.color": SOFT, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.8, "axes.spines.top": False,
-         "axes.spines.right": False, "axes.axisbelow": True, "legend.frameon": False, "savefig.dpi": 180, "savefig.bbox": "tight"}
+         "axes.spines.right": False, "axes.axisbelow": True, "legend.frameon": False, "savefig.dpi": 300}
+WIDTH = 11.6            # inches, the same for every figure, so that text has the same size in the report
 
 
 def _panels(n, size=(2.9, 2.8), columns=4):
     columns = min(n, columns)
+    size = (WIDTH / columns, size[1])
     rows = math.ceil(n / columns)
     fig, axes = plt.subplots(rows, columns, figsize=(size[0] * columns, size[1] * rows), sharex=True, sharey=True, squeeze=False,
                              layout="constrained")
@@ -61,7 +68,7 @@ def roc(table, keep):
         ax.plot(100 * curves[p][0][0], 100 * curves[p][1][0], color=BLUE, lw=2)
         x = keep[p, "none"]["point"]
         ax.plot(100 * x["fpr_level"], 100 * x["tpr"], "o", color=INK, ms=6, mec="white", mew=1.5)
-        ax.set_title(f"{p}: AUROC {float(np.ravel(x['auroc'])[0]):.2f}", loc="left")
+        ax.set_title(f"{NAMES.get(p, p)}: AUROC {float(np.ravel(x['auroc'])[0]):.2f}", loc="left")
         ax.set(xlim=(-2, 102), ylim=(-2, 102))
     fig.supxlabel("False-alarm rate, level-based (% of normal emails)", color=SOFT)
     fig.supylabel("Sensitive emails detected (%)", color=SOFT)
@@ -81,7 +88,7 @@ def operating_points(table):
             ax.errorbar(100 * r.fpr, 100 * r.tpr, xerr=[[100 * max(r.fpr - r.fpr_low, 0)], [100 * max(r.fpr_high - r.fpr, 0)]],
                         yerr=[[100 * max(r.tpr - r.tpr_low, 0)], [100 * max(r.tpr_high - r.tpr, 0)]], fmt=marker, color=c, ms=8, mec="white",
                         mew=1.2, elinewidth=1.4)
-        ax.set_title(p, loc="left")
+        ax.set_title(NAMES.get(p, p), loc="left")
         ax.set_ylim(0, 102)
     axes[0].set_xlim(left=0)
     _legend(fig, defences, ls="")
@@ -97,7 +104,7 @@ def attacked_detection(by_id):
     ids, names = list(order["attack_id"]), _pipelines(by_id)
     shown = [d for d in ("none", "norm+adv") if d in set(by_id["defence"])]
     has = {d: [p for p in names if len(by_id[(by_id.pipeline == p) & (by_id.defence == d)])] for d in shown}
-    fig, axes = plt.subplots(len(shown), 1, figsize=(max(9, 0.55 * len(ids) + 2.5), 1.5 + 0.42 * sum(map(len, has.values())) + 0.9 * len(shown)),
+    fig, axes = plt.subplots(len(shown), 1, figsize=(WIDTH, 1.5 + 0.42 * sum(map(len, has.values())) + 0.9 * len(shown)),
                              gridspec_kw=dict(height_ratios=[len(has[d]) + 0.01 for d in shown]), squeeze=False, layout="constrained")
     image = None
     for ax, d in zip(axes[:, 0], shown):
@@ -106,7 +113,7 @@ def attacked_detection(by_id):
         for (i, j), v in np.ndenumerate(100 * g.to_numpy(float)):
             if np.isfinite(v):
                 ax.text(j + 0.5, i + 0.5, f"{v:.0f}", ha="center", va="center", fontsize=9, color="white" if v > 55 else INK)
-        ax.set_yticks(np.arange(len(has[d])) + 0.5, has[d]); ax.invert_yaxis(); ax.grid(False)
+        ax.set_yticks(np.arange(len(has[d])) + 0.5, [NAMES.get(p, p) for p in has[d]]); ax.invert_yaxis(); ax.grid(False)
         ax.set_xticks(np.arange(len(ids)) + 0.5, ids); ax.tick_params(length=0)
         for s in ax.spines.values():
             s.set_visible(False)
@@ -140,7 +147,7 @@ def precision_prevalence(table, keep):
             ax.fill_between(100 * pi, 100 * low, 100 * high, color=c, alpha=0.15, lw=0)
             ax.plot(100 * pi, 100 * at(float(np.ravel(k["point"]["tpr"])[0]), float(np.ravel(k["point"]["fpr"])[0])), color=c, lw=2,
                     ls="-" if d == "none" else "--")
-        ax.set_title(p, loc="left")
+        ax.set_title(NAMES.get(p, p), loc="left")
         ax.set(xscale="log", ylim=(0, 102))
         ax.set_xticks([0.1, 1, 10, 50], ["0.1", "1", "10", "50"]); ax.minorticks_off()
     if len(defences) > 1:
@@ -149,6 +156,36 @@ def precision_prevalence(table, keep):
     fig.supxlabel("Share of all email that is sensitive (%, log scale)", color=SOFT)
     fig.supylabel("Alarms that are real (%, 95% CI)", color=SOFT)
     return fig
+
+
+def v1_v2(table):
+    """v1's published clean results and v2's, with their intervals: one panel per metric, one row per pipeline."""
+    metrics, order = list(dict.fromkeys(table["metric"])), list(dict.fromkeys(table["pipeline"]))
+    with plt.rc_context(STYLE):
+        fig, axes = plt.subplots(1, len(metrics), figsize=(WIDTH, 1.3 + 0.55 * len(order)), sharey=True, squeeze=False, layout="constrained")
+        for ax, m in zip(axes[0], metrics):
+            for r in table[table["metric"] == m].itertuples():
+                y = order.index(r.pipeline)
+                for v, dy, c, marker in (("v1", -0.15, SOFT, "o"), ("v2", 0.15, BLUE, "s")):
+                    x, low, high = (getattr(r, v + s) for s in ("", "_low", "_high"))
+                    ax.plot([low, high], [y + dy] * 2, color=c, lw=2, solid_capstyle="butt")
+                    ax.plot(x, y + dy, marker, color=c, ms=6)
+                    for end in (low, high):         # end marks, so that a narrow interval still shows beside the point
+                        ax.plot([end, end], [y + dy - 0.11, y + dy + 0.11], color=c, lw=1.5)
+            ax.set_title(m, loc="left")
+            ax.set_xlim(-0.02, 1.02)
+            ax.grid(axis="y", visible=False)
+        axes[0, 0].set_yticks(range(len(order)), [NAMES.get(p, p) for p in order])
+        axes[0, 0].set_ylim(len(order) - 0.5, -0.5)
+        fig.legend(handles=[plt.Line2D([], [], color=c, marker=k, lw=2, ms=6, label=l) for c, k, l in
+                            ((SOFT, "o", "v1, one test split"), (BLUE, "s", "v2, cross-validation"))], loc="outside upper left", ncols=2)
+    return fig
+
+
+def save(fig, path):
+    with plt.rc_context(STYLE):
+        fig.savefig(path)
+    plt.close(fig)
 
 
 def draw(run, tables, keep):

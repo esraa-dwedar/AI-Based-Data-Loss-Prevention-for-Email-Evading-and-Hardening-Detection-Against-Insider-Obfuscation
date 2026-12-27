@@ -1,20 +1,14 @@
 """Statistics against textbook values and on simulated clustered data."""
+import json
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 import pytest
 
+import coverage as C
 import stats as S
-
-RATE = lambda s: s["num"] / s["den"]
-
-
-def clustered(rng, n_clusters, size, p, icc):
-    """Binary data with mean p and intra-cluster correlation icc (beta-binomial)."""
-    k = (1 - icc) / icc
-    rates = rng.beta(p * k, (1 - p) * k, n_clusters)
-    group = np.repeat(np.arange(n_clusters), size)
-    return pd.DataFrame(dict(group_id=group, num=(rng.random(len(group)) < rates[group]).astype(int), den=1))
-
+from coverage import RATE, clustered
 
 def test_wilson():
     assert S.wilson_ci(15, 148) == pytest.approx((0.0624, 0.1605), abs=1e-4)        # Newcombe 1998, table I
@@ -65,27 +59,19 @@ def test_same_plan_gives_paired_differences():
         S.cluster_bootstrap(d.head(10), RATE, plan=plan)
 
 
-def coverage(n_clusters, size, two_stage, sims=200, B=800, p=0.3, icc=0.3):
-    rng, inside = np.random.default_rng(0), 0
-    for i in range(sims):
-        d = clustered(rng, n_clusters, size, p, icc)
-        _, lo, hi, _ = S.cluster_bootstrap(d, RATE, B=B, seed=i, two_stage=two_stage)
-        inside += lo <= p <= hi
-    return inside / sims
+RECORDED = json.loads((Path(C.__file__).parent / "coverage.json").read_text())      # the numbers the report quotes
 
 
 def test_two_stage_interval_covers_the_true_rate_with_300_clusters():
-    share = coverage(300, 8, two_stage=True)
-    print(f"coverage, 300 clusters, two-stage: {share:.3f}")
-    assert 0.90 <= share <= 0.98
+    share = C.coverage(**C.CASES["v2"])
+    assert 0.90 <= share <= 0.98 and share == pytest.approx(RECORDED["v2"]["coverage"], abs=0.02)
 
 
 def test_eight_clusters_as_in_v1_cover_too_rarely():
-    """v1 had 8 held-out attack-test templates of 18 near-copies: a 95% interval from 8 clusters misses the true
+    """v1's test split had 8 sensitive templates of 18 near-copies: a 95% interval from 8 clusters misses the true
     rate far more often than 5% of the time, which is why v2 has several hundred clusters."""
-    share = coverage(8, 18, two_stage=False)
-    print(f"coverage, 8 clusters, one-stage as v1: {share:.3f}")
-    assert share < 0.92
+    share = C.coverage(**C.CASES["v1"])
+    assert share < 0.92 and share == pytest.approx(RECORDED["v1"]["coverage"], abs=0.02)
 
 
 def two_models(rng, effect):
