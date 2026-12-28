@@ -3,8 +3,8 @@
 **Point 1, the evidence base is too small.** The review asked for hundreds of independently written, human-checked scenarios
 in real emails, a second test set, and cross-validation as the main result. We built a new dataset of 3,507 emails
 from 569 new scenarios and real Enron and CEAS emails. It has 888 clusters, of which
-440 contain sensitive emails; the v1 test split had 8 sensitive templates. A
-check of **[TO FILL: hand_check.sample]** random emails gave a label error rate of **[TO FILL: hand_check.error_rate]**. **[TO FILL: hand_check.agreement]** All
+447 contain sensitive emails; the v1 test split had 8 sensitive templates. A
+check of 200 random emails gave a label error rate of 0.000 [0.00, 0.02]. There was one reviewer, so we cannot report agreement between reviewers. All
 main results now come from 5-fold cross-validation, and 2,000 documents by other authors form a second
 test set. For Regex + tagger without a defence, the detection rate is **[TO FILL: clean.regex+tagger.none.tpr]** on the main set and
 **[TO FILL: external.regex+tagger.none.tpr]** on the second set. The width of the first interval was **[TO FILL: v1.regex+tagger.tpr.width]** in v1

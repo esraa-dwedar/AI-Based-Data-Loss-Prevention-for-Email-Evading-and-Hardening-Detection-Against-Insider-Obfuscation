@@ -1,5 +1,5 @@
 {
- "build_commit": "7f0fe397171b80b1da648e5344d32163fd19f96c",
+ "build_commit": "484b56fc3a791ee7e49f33d3cda994c8f3fdec7d",
  "seeds": {
   "folds_and_sampling": 0,
   "hand_check": 0,
@@ -12,8 +12,8 @@
    "hard_negative": 276,
    "lookalike": 207,
    "partial": 121,
-   "real_negative": 1764,
-   "sensitive": 1139
+   "real_negative": 1752,
+   "sensitive": 1151
   },
   "source": {
    "ceas_legit": 300,
@@ -21,7 +21,7 @@
    "enron_injected": 1707
   },
   "categories": {
-   "BUSINESS_CONFIDENTIAL": 250,
+   "BUSINESS_CONFIDENTIAL": 262,
    "BUSINESS_CONFIDENTIAL|CREDENTIAL": 24,
    "BUSINESS_CONFIDENTIAL|FINANCIAL": 9,
    "BUSINESS_CONFIDENTIAL|PERSONAL_ID": 24,
@@ -30,21 +30,21 @@
    "CREDENTIAL|PERSONAL_ID": 30,
    "FINANCIAL": 289,
    "FINANCIAL|PERSONAL_ID": 46,
-   "NON_SENSITIVE": 2247,
+   "NON_SENSITIVE": 2235,
    "PERSONAL_ID": 319
   },
   "sensitivity_level": {
-   "Confidential": 509,
+   "Confidential": 521,
    "Internal": 121,
-   "Public": 2247,
+   "Public": 2235,
    "Restricted": 630
   },
   "expected_action": {
-   "Allow": 2247,
+   "Allow": 2235,
    "Allow (logged)": 88,
    "Block": 252,
-   "Mask": 584,
-   "Warn": 336
+   "Mask": 587,
+   "Warn": 345
   },
   "fold": {
    "0": 702,
@@ -106,14 +106,14 @@
   }
  },
  "hand_check": {
-  "status": "in progress",
+  "status": "done",
   "random_rows_read": 200,
   "disputed_rows_read": 12,
   "flagged": 344,
   "flagged_not_read": 317
  },
  "sha256": {
-  "dlp_v2.csv": "315c94f3ab8b0285ae1a5a93ee0b5fea70e7ff6b34c16b4101d885dcd86f2570",
+  "dlp_v2.csv": "dc0f9ce2cfc96545f77cdd89398157c079f230ba50da14c12fa88e2a5c201950",
   "external_pii.csv": "428bb44ba16b40cb956a9abd65412633f4c6cfe4fc484c4d4a5413939f3cbd25",
   "external_mapping.json": "efd4dc7fd22c939156f14b6c27729497ea7e8912d470ab39f4532ec1e7b54dce",
   "external_summary.json": "74d635fa5149bb22e2309a66d38d593beb17d3ed8499c472d871d0e56c34d37f",

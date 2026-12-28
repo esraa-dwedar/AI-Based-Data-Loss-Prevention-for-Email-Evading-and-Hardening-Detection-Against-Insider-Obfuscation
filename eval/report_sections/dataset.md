@@ -1,7 +1,7 @@
 # Dataset
 
-Our second dataset (v2) has 3,507 emails in 888 clusters; 1,260 are sensitive and
-2,247 are normal. The first one (v1) had 1,524 emails, and its synthetic part came from only
+Our second dataset (v2) has 3,507 emails in 888 clusters; 1,272 are sensitive and
+2,235 are normal. The first one (v1) had 1,524 emails, and its synthetic part came from only
 68 templates. Table R7 gives all counts.
 
 **Sources.** The base is the Enron email corpus (CMU version of May 2015). No licence is stated; CMU offers it to researchers
@@ -34,11 +34,13 @@ other batches. We compared texts by the cosine similarity of their character TF-
 scenario to a v1 template was 0.53 (median 0.15), and the highest between two
 scenarios was 0.42.
 
-**Hand check.** We drew **[TO FILL: hand_check.sample]** emails at random, in proportion to the kinds and before any was read.
-**[TO FILL: hand_check.agreement]** The number of wrong labels was **[TO FILL: hand_check.errors]**, an estimated label error rate of
-**[TO FILL: hand_check.error_rate]** (Wilson 95% interval). A further **[TO FILL: hand_check.disputed]** emails with a disputed label were also read,
-but they do not count in this rate because they were not drawn at random. In total, **[TO FILL: hand_check.labels_changed]** labels were
-changed. Of the **[TO FILL: hand_check.flagged]** emails marked by our searches, **[TO FILL: hand_check.flagged_not_read]** kept their label
+**Hand check.** We drew 200 emails at random, in proportion to the kinds and before any was read.
+There was one reviewer, so we cannot report agreement between reviewers. The number of wrong labels was 0, an estimated label error rate of
+0.000 [0.00, 0.02] (Wilson 95% interval). A further 12 emails with a disputed label were also read,
+but they do not count in this rate because they were not drawn at random. In total, 12 labels were
+changed; these emails are now sensitive but have no marked passage, so we did not attack them. In
+18 of the 99 random emails with inserted text, the reviewer found that
+the text did not fit the rest of the email. Of the 344 emails marked by our searches, 317 kept their label
 without being read in this check. An AI pre-screen was used only to order the rows of a reading copy; a person made every
 judgement.
 

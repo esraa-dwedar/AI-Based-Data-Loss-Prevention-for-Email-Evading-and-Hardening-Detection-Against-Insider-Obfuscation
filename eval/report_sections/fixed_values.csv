@@ -17,14 +17,14 @@ data.injected,"1,707"
 data.lookalike.enron_injected,207
 data.mailboxes,125
 data.masked,36
-data.normal,"2,247"
+data.normal,"2,235"
 data.partial,121
 data.partial.ceas_legit,1
 data.partial.enron_clean,0
 data.partial.enron_injected,120
 data.real_negative.ceas_legit,291
-data.real_negative.enron_clean,"1,473"
-data.real_sensitive,36
+data.real_negative.enron_clean,"1,461"
+data.real_sensitive,48
 data.replaced,8
 data.scenarios,569
 data.scenarios.BUSINESS_CONFIDENTIAL,96
@@ -37,12 +37,12 @@ data.scenarios.lookalike,69
 data.scenarios.partial,40
 data.scenarios.sensitive,368
 data.scenarios.several,52
-data.sensitive,"1,260"
+data.sensitive,"1,272"
 data.sensitive.ceas_legit,8
-data.sensitive.enron_clean,27
+data.sensitive.enron_clean,39
 data.sensitive.enron_injected,"1,104"
-data.sensitive_clusters,440
-data.sensitive_share,0.359
+data.sensitive_clusters,447
+data.sensitive_share,0.363
 data.similarity_new_max,0.42
 data.similarity_v1_max,0.53
 data.similarity_v1_median,0.15
@@ -54,6 +54,18 @@ data.v1_test_templates,8
 date.attacks,24 December 2026
 date.frozen,25 December 2026
 date.normaliser,28 November 2026
+hand_check.agreement,"There was one reviewer, so we cannot report agreement between reviewers."
+hand_check.disputed,12
+hand_check.error_rate,"0.000 [0.00, 0.02]"
+hand_check.errors,0
+hand_check.flagged,344
+hand_check.flagged_not_read,317
+hand_check.inserted,99
+hand_check.inserted_not_fitting,18
+hand_check.kappa,"not available, one reviewer"
+hand_check.labels_changed,12
+hand_check.reviewers,1
+hand_check.sample,200
 set.C_high,"4,096"
 set.C_low,0.016
 set.C_steps,19

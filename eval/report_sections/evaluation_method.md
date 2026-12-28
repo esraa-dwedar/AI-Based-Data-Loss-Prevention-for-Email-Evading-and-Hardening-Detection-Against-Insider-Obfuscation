@@ -16,7 +16,8 @@ TF-IDF training is deterministic. The attacked training copies are the same for 
 **Defences and attacks.** We compared no defence, input normalisation (`norm`), adversarial training (`adv`), and both
 (`norm+adv`). We report attacks by family in three groups: those that adversarial training may use, those held out from it
 since v1, and new ones (P1 to P4, group `post_freeze`). Attacks that a person cannot read without a tool, such as Base64, have
-their own table. An attacked email counts only if a program confirmed that the secret can still be read. The paraphrase attacks
+their own table. An attacked email counts only if a program confirmed that the secret can still be read; sensitive
+emails without a marked passage were therefore not attacked. The paraphrase attacks
 M1 and M2 need a judge instead. No judged copies existed for v2, so they are not scored. The adaptive attacker sees only the
 predicted level and may query the detector 10, 50 or 200 times per email.
 
