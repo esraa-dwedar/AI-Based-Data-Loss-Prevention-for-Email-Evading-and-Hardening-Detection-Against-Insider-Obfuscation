@@ -42,7 +42,7 @@ KINDS = {("sensitive", "enron_injected"): "Sensitive, inserted text", ("partial"
          ("hard_negative", "enron_injected"): "Hard negative, inserted text", ("lookalike", "enron_injected"): "Look-alike, inserted text",
          ("real_negative", "enron_clean"): "Normal, real Enron email", ("real_negative", "ceas_legit"): "Normal, real CEAS email"}
 NEEDED = ["clean_cv", "false_alarms_by_source"]
-OPTIONAL = ["attacks", "attacks_by_id", "adaptive", "hardening_cost", "hardening_cost_untrained", "external"]
+OPTIONAL = ["attacks", "attacks_by_id", "adaptive", "hardening_cost", "hardening_cost_untrained", "pairwise_pipelines", "external"]
 
 
 # ----------------------------------------------------------------------------- cells
@@ -170,6 +170,30 @@ def r1(t):
     return out
 
 
+def pairs(t):
+    """pairwise_pipelines.csv with the later pipeline of the report order first, so that a pair always reads the same way."""
+    d = t["pairwise_pipelines"].copy()
+    rank = {p: i for i, p in enumerate(ORDER)}
+    turn = d.pipeline.map(rank) < d.minus.map(rank)
+    d.loc[turn, ["pipeline", "minus", "first", "second"]] = d.loc[turn, ["minus", "pipeline", "second", "first"]].to_numpy()
+    d.loc[turn, ["difference", "ci_low", "ci_high"]] = -d.loc[turn, ["difference", "ci_high", "ci_low"]].to_numpy()
+    return d.sort_values(["pipeline", "minus"], key=lambda s: s.map(rank), kind="stable")
+
+
+def r1c(t):
+    if "pairwise_pipelines" not in t:
+        return []
+    rows = []
+    for (p, m), g in pairs(t).groupby(["pipeline", "minus"], sort=False):
+        at = g.set_index("metric", drop=False)
+        row = {"Difference": f"{NAMES.get(p, p)} − {NAMES.get(m, m)}"}
+        for k, label in COSTS.items():
+            if k in at.index:
+                row[label], row[f"p, {label[0].lower()}{label[1:]}"] = change(at.loc[k]), p_text(at.loc[k, "p_holm"])
+        rows.append(row)
+    return [Table("R1c", "Differences between pipelines without a defence", rows, [PAIRED])]
+
+
 def r2(t):
     fa, cv = t["false_alarms_by_source"], t["clean_cv"].set_index(["pipeline", "defence"])
     cells = [k for k in KINDS if ((fa.kind == k[0]) & (fa.source == k[1])).any()]
@@ -238,6 +262,23 @@ COSTS = {"tpr": "Detection rate", "fpr": "False-alarm rate", "macro_f1": "Macro-
          "attacked_detection_heldout_v1": "Attacked detection, held out", "attacked_detection_post_freeze": "Attacked detection, post_freeze"}
 
 
+def r3e(t):
+    """The values behind the differences of R5 and R5b: attacked detection over all readable attacks of a group."""
+    held, late = "attacked_detection_heldout_v1", "attacked_detection_post_freeze"
+    have = {}
+    for r in pd.concat([t[s] for s in ("hardening_cost", "hardening_cost_untrained") if s in t] or [pd.DataFrame()]).itertuples():
+        have[r.pipeline, r.defence, r.metric], have[r.pipeline, r.minus, r.metric] = r.first, r.second
+    models = pd.DataFrame(sorted({k[:2] for k in have if k[2] in (held, late)}), columns=["pipeline", "defence"])
+    text = lambda m, k: f"{have[(m.pipeline, m.defence, k)]:.3f}" if np.isfinite(have.get((m.pipeline, m.defence, k), np.nan)) else DASH
+    rows = [{**model_cells(m), "Attacks held out": text(m, held), "Attacks post_freeze": text(m, late)} for _, m in ordered(models).iterrows()] if len(models) else []
+    return [Table("R3e", "Attacked detection rate over all readable attacks of a group", rows,
+                  ["The differences between the rows, with intervals and tests, are in Tables R1c, R5 and R5b."], sampled=False)] if rows else []
+
+
+PAIRED = ("Paired differences, first minus second. p: permutation test that swaps whole clusters, two-sided, with Holm's correction over all rows "
+          "and metrics of this table. * p < 0.05.")
+
+
 def r5(t):
     out = []
     for name, source, title in (("R5", "hardening_cost", "Cost and gain of hardening, trained pipelines"),
@@ -252,8 +293,7 @@ def r5(t):
                 if k in at.index:
                     row[label], row[f"p, {label[0].lower()}{label[1:]}"] = change(at.loc[k]), p_text(at.loc[k, "p_holm"])
             rows.append(row)
-        out.append(Table(name, title, rows, ["Paired differences, first minus second. p: permutation test that swaps whole clusters, two-sided, with "
-                                             "Holm's correction over all rows and metrics of this table. * p < 0.05."]))
+        out.append(Table(name, title, rows, [PAIRED]))
     return out
 
 
@@ -396,11 +436,13 @@ def values(t):
             put(f"attacked.{r.pipeline}.{r.defence}.{block}.{r.family}.{k}", r, k, round(r.n_attacked if k.startswith("att") else r.n_clean_detected))
     for _, r in t.get("adaptive", pd.DataFrame()).iterrows():
         put(f"adaptive.{r.pipeline}.{r.defence}.{r.attack_id}.{r.budget}", r, "success", round(r.n_attacked))
-    for source in ("hardening_cost", "hardening_cost_untrained"):
-        for _, r in t.get(source, pd.DataFrame()).iterrows():
+        out[f"adaptive.{r.pipeline}.{r.defence}.{r.attack_id}.{r.budget}.after"] = f"{r.detection_after_attack:.3f}"
+    for source in ("hardening_cost", "hardening_cost_untrained", "pairwise_pipelines"):
+        for _, r in (pairs(t) if source == "pairwise_pipelines" and source in t else t.get(source, pd.DataFrame())).iterrows():
             if not np.isfinite(r.difference):
                 continue
-            name, p = f"cost.{r.pipeline}.{r.defence}-{r.minus}.{r.metric}", p_text(r.p_holm)
+            pair = f"pair.{r.pipeline}-{r.minus}" if source == "pairwise_pipelines" else f"cost.{r.pipeline}.{r.defence}-{r.minus}"
+            name, p = f"{pair}.{r.metric}", p_text(r.p_holm)
             out[name] = "{} [{}, {}], corrected p {}{}".format(signed(r.difference), *bounds(r.ci_low, r.ci_high, signed=True), "" if p.startswith("<") else "= ", p)
             out[f"{name}.verdict"] = "significant" if r.significant else "not significant"
             out[f"{name}.first"], out[f"{name}.second"] = f"{r['first']:.3f}", f"{r['second']:.3f}"
@@ -557,7 +599,7 @@ def main(run, out=None, hand_file=ROOT / "data/v2/hand_check/summary.json", say=
     data, external = load_data(config["data"]), load_data(config.get("external"))
     hand = hand_check_values(json.loads(Path(hand_file).read_text())) if Path(hand_file).exists() else {}
     comparison = v1_rows(t)
-    tables = [*r1(t), *r2(t), *r3(t), *r4(t), *r5(t), *r6(t), *r7(data, external, hand), v1_table(comparison)]
+    tables = [*r1(t), *r1c(t), *r2(t), *r3(t), *r3e(t), *r4(t), *r5(t), *r6(t), *r7(data, external, hand), v1_table(comparison)]
     sensitive = data[data.sensitivity_level != "Public"].group_id.nunique()
     for x in tables:
         n = f"cluster (scenario, mailbox or sender domain), {data.group_id.nunique():,} clusters"

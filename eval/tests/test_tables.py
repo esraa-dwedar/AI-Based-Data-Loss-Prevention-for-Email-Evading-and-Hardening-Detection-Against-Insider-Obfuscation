@@ -78,7 +78,7 @@ def test_bold_needs_a_gap_to_the_second_best():
 def test_tables_say_what_the_metrics_say(run, tmp_path):
     tables, named = T.main(run, hand_file=hand(tmp_path), say=lambda s: None)
     by = {t.name: t for t in tables}
-    assert list(by) == ["R1", "R1b", "R2", "R3a", "R3b", "R3c", "R4", "R5", "R7", "R7b", "R8"]
+    assert list(by) == ["R1", "R1b", "R1c", "R2", "R3a", "R3b", "R3c", "R3e", "R4", "R5", "R7", "R7b", "R8"]
     cv = pd.read_csv(run / "metrics/clean_cv.csv").set_index(["pipeline", "defence"])
     folder = run / "export/report_tables"
     r1 = pd.read_csv(folder / "R1.csv").set_index("Pipeline")
@@ -89,6 +89,13 @@ def test_tables_say_what_the_metrics_say(run, tmp_path):
     r5 = pd.read_csv(folder / "R5.csv").set_index(["Pipeline", "Difference"]).loc[("TF-IDF", "adv − none")]
     assert r5["Detection rate"].startswith(f"+{cost.difference:.3f}") and r5["Detection rate"].endswith("*") == cost.significant
     assert named["cost.tfidf.adv-none.tpr.verdict"] == ("significant" if cost.significant else "not significant")
+    pair = pd.read_csv(run / "metrics/pairwise_pipelines.csv").query("metric == 'tpr'").iloc[0]             # Regex minus TF-IDF; the table turns it round
+    assert (pair.pipeline, pair.minus) == ("regex", "tfidf") and by["R1c"].rows[0]["Difference"] == "TF-IDF − Regex"
+    assert by["R1c"].rows[0]["Detection rate"].startswith(f"{T.signed(-pair.difference)} [{T.bounds(-pair.ci_high, -pair.ci_low, signed=True)[0]}")
+    assert named["pair.tfidf-regex.tpr.first"] == named["clean.tfidf.none.tpr.point"]
+    r3e = pd.read_csv(folder / "R3e.csv", dtype=str).set_index(["Pipeline", "Defence"])["Attacks held out"]
+    assert r3e["TF-IDF", "none"] == named["pair.tfidf-regex.attacked_detection_heldout_v1.first"] and r3e["Regex", "none"] == named["pair.tfidf-regex.attacked_detection_heldout_v1.second"]
+    assert r3e["TF-IDF", "adv"] == named["cost.tfidf.adv-none.attacked_detection_heldout_v1.first"]
     r7 = pd.read_csv(folder / "R7.csv", keep_default_na=False)
     assert r7.loc[0, "Emails"] == 240 or r7.loc[0, "Emails"] == "240"
     assert (r7.Group == "Level").sum() == 4 and "80 clusters" in by["R1"].caption and "40 of them" in by["R3a"].caption
@@ -179,8 +186,11 @@ def test_written_sections_are_up_to_date(tmp_path):
 def test_placeholders_have_names_that_a_full_run_gives():
     """A typing mistake in a name would otherwise show only after the final run."""
     p, d = "(regex|presidio|tfidf|tagger|regex\\+tagger|regex\\+tagger\\+tfidf)", "(none|norm|adv|norm\\+adv)"
-    allowed = [rf"(clean|external)\.{p}\.{d}\.(tpr|fpr|macro_f1|auroc|precision_at_1pct|tpr_at_fpr_[15]pct)(\.point)?", rf"(v1|v2)\.{p}\.(tpr|fpr|macro_f1)(\.width)?",
+    pipe = "(" + "|".join(map(re.escape, T.ORDER)) + ")"
+    allowed = [rf"(clean|external)\.{pipe}\.{d}\.(tpr|fpr|macro_f1|auroc|precision_at_1pct|tpr_at_fpr_[15]pct)(\.point)?", rf"(v1|v2)\.{p}\.(tpr|fpr|macro_f1)(\.width)?",
                rf"cost\.{p}\.{d}-(none|adv)\.({'|'.join(T.COSTS)})(\.first|\.second|\.verdict)?",
+               rf"pair\.{pipe}-{pipe}\.({'|'.join(T.COSTS)})(\.first|\.second|\.verdict)?", rf"adaptive\.{pipe}\.{d}\.A1\.(10|50|200)(\.after)?",
+               rf"attacked\.{pipe}\.{d}\.(train|heldout_v1|post_freeze|not_decodable)\.({'|'.join(T.FAMILIES)})\.(attacked_detection_rate|conditional_evasion)",
                rf"false_alarms\.{p}\.{d}\.(real_negative\.(enron_clean|ceas_legit)|(hard_negative|lookalike)\.enron_injected)", r"tfidf\.fits(_at_edge)?"]
     known = {**S.fixed_values(), **T.hand_check_values(dict(result=DONE))}
     for f in S.SOURCES.glob("*.md"):
