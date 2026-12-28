@@ -50,7 +50,7 @@ def hand(tmp_path, **result):
     return f
 
 
-DONE = dict(sample=200, errors=3, disputed=12, labels_changed=5, reviewers=1, flagged=344, flagged_not_read=317)
+DONE = dict(sample=200, errors=3, disputed=12, labels_changed=5, reviewers=1, flagged=344, flagged_not_read=317, inserted=97, inserted_not_fitting=18)
 
 
 def test_cells_and_bounds():

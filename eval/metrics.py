@@ -433,6 +433,11 @@ def main(run, B=ST.B_DEFAULT, n_perm=ST.PERMUTATIONS, figures=True, say=print):
     if (run / "labels.csv").exists():
         for name, g in pd.read_csv(run / "labels.csv", dtype=str).groupby("dataset"):
             labels[name] = g.set_index("email_id")["expected_action"]
+    never_attacked = set()          # sensitive emails without a marked passage: not a failed attack
+    if (run / "folds.csv").exists():
+        folds = pd.read_csv(run / "folds.csv", dtype=str)
+        if "attacked" in folds:
+            never_attacked = set(folds.email_id[folds.attacked == "False"])
     out = run / "metrics"
     out.mkdir(exist_ok=True)
     tables, roc = {}, {}
@@ -452,6 +457,8 @@ def main(run, B=ST.B_DEFAULT, n_perm=ST.PERMUTATIONS, figures=True, say=print):
                 plan = ST.Plan(emails.index, emails["group_id"], B)
                 parents = emails.index[emails["gold_level"] != "Public"]
                 Wp = plan.subset(parents)
+                targets = parents if external else parents[~parents.isin(never_attacked)]
+                Wt = plan.subset(targets)
                 say(f"{time.time() - start:5.0f} s  {dataset}: {len(emails)} emails, {plan.n_groups} clusters, {B} resamples drawn")
             m = Model(pred, emails)
             per_seed.append(clean_summary(pred, mapped_of)); agreement.append(m.agree)
@@ -460,7 +467,7 @@ def main(run, B=ST.B_DEFAULT, n_perm=ST.PERMUTATIONS, figures=True, say=print):
             rows["false_alarms"] += false_alarm_rows(m, plan, emails)
             rows["attacks"] += attack_rows(m, Wp, m.attacks, ATTACK_KEYS)
             rows["attacks_by_id"] += attack_rows(m, Wp, m.ids, ["attack_id"] + ATTACK_KEYS)
-            rows["adaptive"] += adaptive_rows(m, Wp, parents)
+            rows["adaptive"] += adaptive_rows(m, Wt, targets)
             models[pipeline, defence] = m
             say(f"{time.time() - start:5.0f} s  {pipeline} [{defence}]")
         if external:

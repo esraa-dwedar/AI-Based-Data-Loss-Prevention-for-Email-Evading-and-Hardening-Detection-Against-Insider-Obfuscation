@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 V2 = ROOT / "data/v2"
 sys.path.insert(0, str(V2 / "build"))
 import dataset as DS                                   # noqa: E402
+import apply_fixes as AF                               # noqa: E402
 import detectors as D                                  # noqa: E402
 import dlp_data as V1                                  # noqa: E402
 import external as X                                   # noqa: E402
@@ -43,7 +44,7 @@ def test_label_rule_is_the_one_of_v1(t):
 
 
 def test_labels_follow_from_spans_and_kind(df):
-    for r in df.itertuples():
+    for r in df[df.label_note != AF.NOTE].itertuples():
         cats = {s["category"] for s in json.loads(r.spans)}
         level = "Internal" if r.kind == "partial" else None
         assert R.label(cats, r.is_external, level) == (r.categories, r.sensitivity_level, r.expected_action), r.email_id
@@ -207,6 +208,57 @@ def test_external_contact_details_only_count_beside_an_id_number():
 def test_external_file_is_what_the_script_builds(external):
     built, _, _ = X.build()
     assert list(built.body) == list(external.body) and list(built.spans) == list(external.spans) and list(built.categories) == list(external.categories)
+
+
+# ------------------------------------------------------------------ hand check
+@pytest.fixture(scope="module")
+def filled():
+    return AF.xlsx.read(V2 / "hand_check/sheet.xlsx")
+
+
+def test_fix_file_and_summary_come_from_the_filled_sheet(filled):
+    sample, sub = (json.loads((V2 / "hand_check" / f).read_text()) for f in ("sample.json", "subsample.json"))
+    chosen = set(sub["200"])
+    read = AF.check(filled, chosen | AF.RA.disputed(filled, chosen))
+    fixes = json.loads(AF.FIXES.read_text())
+    assert fixes == dict(read=sorted(read.email_id), corrections=AF.corrections(read)) and len(read) == 212
+    r = json.loads(AF.SUMMARY.read_text())["result"]
+    assert r == json.loads(json.dumps(AF.result(read, chosen, sample["flagged"])))
+    assert r["sample"] == 200 and r["disputed"] == 12 and r["reviewers"] == 1 and r["kappa"] is None
+    assert not chosen & {f["email_id"] for f in fixes["corrections"]} or r["errors"] > 0          # an error among the 200 is counted
+
+
+def test_only_the_corrected_labels_changed(df):
+    fixes = json.loads(AF.FIXES.read_text())
+    assert set(df.email_id[df.hand_checked.astype(str) == "True"]) == set(fixes["read"])
+    fixed = df[df.label_note == AF.NOTE].set_index("email_id")
+    assert set(fixed.index) == {f["email_id"] for f in fixes["corrections"]}
+    for f in fixes["corrections"]:
+        r = fixed.loc[f["email_id"]]
+        assert (r.categories, r.sensitivity_level, r.expected_action) == R.label(f["new"].split("|"), r.is_external)
+        assert r.spans == "[]" and r.kind == "sensitive" and not DS.can_be_attacked(fixed).any()
+
+
+def test_a_wrong_random_label_counts_as_an_error_and_a_gap_is_refused(filled):
+    sub = json.loads((V2 / "hand_check/subsample.json").read_text())["200"]
+    i = filled.index[filled.email_id == sub[0]][0]
+    wrong = filled.copy()
+    wrong.loc[i, ["label_ok", "correct_categories"]] = ["False", "FINANCIAL|CREDENTIAL"]
+    read = wrong[wrong.label_ok != ""]
+    r = AF.result(read, set(sub), [])
+    assert r["errors"] == 1 and r["error_rate"]["rate"] == 1 / 200 and AF.corrections(read)[0]["new"] in ("CREDENTIAL|FINANCIAL", "BUSINESS_CONFIDENTIAL")
+    wrong.loc[i, "label_ok"] = ""
+    with pytest.raises(SystemExit, match="1 rows are not filled"):
+        AF.check(wrong, set(read.email_id))
+
+
+def test_readme_gives_the_result_of_the_hand_check():
+    r, text = json.loads(AF.SUMMARY.read_text())["result"], " ".join((V2 / "README.md").read_text(encoding="utf-8").split())
+    e = r["error_rate"]
+    for part in ("There was one reviewer", f"{r['errors']} wrong labels in the {r['sample']} random emails",
+                 f"{e['rate']:.1%} (Wilson 95% interval {e['low']:.1%} to {e['high']:.1%})", f"All {r['labels_changed']} disputed labels were changed",
+                 f"In {r['inserted_not_fitting']} of the {r['inserted']} random emails with inserted text"):
+        assert part in text, part
 
 
 # ------------------------------------------------------------------ manifest

@@ -92,7 +92,10 @@ def summarise(sheet):
 
 
 def write_summary(sheet):
-    (OUT / "summary.json").write_text(json.dumps(summarise(sheet), indent=1) + "\n")
+    path = OUT / "summary.json"
+    old = json.loads(path.read_text()) if path.exists() else {}
+    kept = {"result": old["result"]} if "result" in old else {}                  # written by apply_fixes.py
+    path.write_text(json.dumps(dict(summarise(sheet), **kept), indent=1) + "\n")
 
 
 def main():

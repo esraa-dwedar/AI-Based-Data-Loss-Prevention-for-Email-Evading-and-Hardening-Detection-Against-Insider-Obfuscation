@@ -147,7 +147,7 @@ class Unit:
         self.run, self.pipeline, self.defence = run, pipeline, defence
         self.fold, self.seed, self.train, self.val = fold, seed, train, val
         self.clean, self.attacked = clean, attacked
-        self.sensitive = clean[DS.is_sensitive(clean)]
+        self.sensitive = clean[DS.can_be_attacked(clean)]
         # an untrainable pipeline gives the same result for every seed: compute once, report for each
         self.key_seed = seed if pipeline.trainable else None
         self.base = [run.data_sha, pipeline.name, defence.name, fold, self.key_seed, run.code["model"],
@@ -334,7 +334,7 @@ class Run:
             log.warning("no pipeline left after --only-gpu/--no-gpu")
 
         data["fold"] = DS.assign_folds(data)
-        data[["email_id", "group_id", "kind", "fold"]].to_csv(self.out / "folds.csv", index=False)
+        data.assign(attacked=DS.can_be_attacked(data))[["email_id", "group_id", "kind", "fold", "attacked"]].to_csv(self.out / "folds.csv", index=False)
         pd.concat([d.assign(dataset=Path(p).stem)[["dataset", "email_id", "expected_action"]]
                    for d, p in ((data, self.args.data), (external, self.args.external))
                    if d is not None and "expected_action" in d]
@@ -343,7 +343,7 @@ class Run:
         if missing:
             raise SystemExit(f"--folds: the data has no fold {sorted(missing)}")
         if self.folds:
-            attacked = self.attacked_rows(data[DS.is_sensitive(data)])
+            attacked = self.attacked_rows(data[DS.can_be_attacked(data)])
             fold_of = data.set_index("email_id")["fold"]
             for k in self.folds:
                 test = data[data["fold"] == k].reset_index(drop=True)

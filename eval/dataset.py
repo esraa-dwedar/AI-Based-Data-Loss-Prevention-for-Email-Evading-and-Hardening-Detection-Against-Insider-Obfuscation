@@ -68,6 +68,11 @@ def is_sensitive(df) -> pd.Series:
     return df["sensitivity_level"] != "Public"
 
 
+def can_be_attacked(df) -> pd.Series:
+    """Sensitive, and with a marked passage: without one nobody can check that the secret survived the attack."""
+    return is_sensitive(df) & (df["spans"] != "[]")
+
+
 def assign_folds(df, n_folds=N_FOLDS, seed=FOLD_SEED) -> pd.Series:
     """The `fold` column if there is one, otherwise grouped folds stratified by kind."""
     if "fold" in df:

@@ -34,20 +34,26 @@ checksums and seeds are in `MANIFEST.json`.
 
 ## Hand check
 
-In progress. **Only a random 200 emails and 12 more emails with a disputed label are checked by hand.** The 200 were drawn
-with a fixed seed before any was read and in proportion to each kind. One person reads all of them and a second person
-reads 60 of the 200. The label error rate comes from the 200 only and is an estimate for the whole set.
+**Only a random 200 emails and 12 more emails with a disputed label were checked by hand.** The 200 were drawn with a
+fixed seed before any was read and in proportion to each kind. **There was one reviewer.** A second sheet with 60 of the 200
+was not filled, so we cannot report agreement between reviewers (kappa). The label error rate comes from the 200 only and is
+an estimate for the whole set.
+
+Result: 0 wrong labels in the 200 random emails, an error rate of 0.0% (Wilson 95% interval 0.0% to 1.9%). All 12 disputed
+labels were changed to BUSINESS_CONFIDENTIAL (`build/label_fixes.json`). The reviewer gave categories, not passages, so these
+12 emails have no spans; the evaluation does not attack them and the tagger is not trained on them. In 18 of the 99 random
+emails with inserted text, the reviewer found that the text did not fit the rest of the email.
 
 A search with detectors and keywords, and the review for private details, flagged 344 emails. Their proposed labels were
-made with an AI assistant. 15 of them are in the random 200. The 12 disputed ones are labelled NON_SENSITIVE although their
-proposed label is BUSINESS_CONFIDENTIAL. The first person decides their label, and they count in no error rate.
+made with an AI assistant. 15 of them are in the random 200. The 12 disputed ones were labelled NON_SENSITIVE although their
+proposed label was BUSINESS_CONFIDENTIAL. The reviewer decided their label, and they count in no error rate.
 The other 317 were left out of the hand check, and so were the spot checks first planned for some of them:
 
 - 36 emails with masked private details, now labelled as containing sensitive data.
 - 281 emails with the proposed label NON_SENSITIVE, which is also their label in the data.
 
 An AI pre-screen was used only to order the rows in a separate reading copy. It chose none of the 200 and is in no
-reported number. Every label judgement in the hand check is made by a person.
+reported number. Every label judgement in the hand check was made by the reviewer.
 
 ## What the external set covers
 
@@ -71,4 +77,5 @@ reported number. Every label judgement in the hand check is made by a person.
 ## Rebuild
 
 Run in `build/`: `enron.py`, `ceas.py`, `scenarios.py`, `propose.py`, `render.py`, `hand_check.py`, `reading_aid.py`,
+`apply_fixes.py` (after the sheet is filled) and `render.py` again, then
 `external.py`, `manifest.py`. Downloads go to `raw/`, which is not in the repository.

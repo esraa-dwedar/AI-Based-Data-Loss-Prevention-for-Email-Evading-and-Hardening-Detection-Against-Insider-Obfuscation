@@ -40,7 +40,9 @@ scenarios was {{data.similarity_new_max}}.
 {{hand_check.agreement}} The number of wrong labels was {{hand_check.errors}}, an estimated label error rate of
 {{hand_check.error_rate}} (Wilson 95% interval). A further {{hand_check.disputed}} emails with a disputed label were also read,
 but they do not count in this rate because they were not drawn at random. In total, {{hand_check.labels_changed}} labels were
-changed. Of the {{hand_check.flagged}} emails marked by our searches, {{hand_check.flagged_not_read}} kept their label
+changed; these emails are now sensitive but have no marked passage, so we did not attack them. In
+{{hand_check.inserted_not_fitting}} of the {{hand_check.inserted}} random emails with inserted text, the reviewer found that
+the text did not fit the rest of the email. Of the {{hand_check.flagged}} emails marked by our searches, {{hand_check.flagged_not_read}} kept their label
 without being read in this check. An AI pre-screen was used only to order the rows of a reading copy; a person made every
 judgement.
 

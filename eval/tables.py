@@ -448,13 +448,14 @@ def hand_check_values(summary):
     every hand-check number stays a marked placeholder. Keys of `result`:
       sample, errors            random emails read, and wrong labels among them: the error rate and its Wilson interval
       disputed, labels_changed  disputed emails read (outside the error rate), and all labels changed
+      inserted, inserted_not_fitting  random emails with inserted text, and those where the text does not fit the email
       flagged, flagged_not_read emails that the screen or the privacy review flagged, and those of them nobody read
       reviewers, kappa, kappa_rows   the last two only with a second reviewer"""
     r = summary.get("result")
     if not r:
         return {}
     low, high = ST.wilson_ci(r["errors"], r["sample"])
-    out = {f"hand_check.{k}": f"{r[k]:,}" for k in ("sample", "errors", "disputed", "labels_changed", "reviewers", "flagged", "flagged_not_read")}
+    out = {f"hand_check.{k}": f"{r[k]:,}" for k in ("sample", "errors", "disputed", "labels_changed", "reviewers", "flagged", "flagged_not_read", "inserted", "inserted_not_fitting")}
     out["hand_check.error_rate"] = "{:.3f} [{}, {}]".format(r["errors"] / r["sample"], *bounds(low, high))
     if r["reviewers"] > 1:
         out["hand_check.kappa"] = f"{r['kappa']:.2f} on {r['kappa_rows']} emails"

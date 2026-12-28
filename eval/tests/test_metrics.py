@@ -211,6 +211,17 @@ def test_adaptive_attack_on_one_seed_only(run_folder):
     assert list(one.success) == list(both.success) and list(one.n_attacked) == list(both.n_attacked)       # the seeds are equal here
 
 
+def test_sensitive_emails_that_were_never_attacked_are_not_failed_attacks(run_folder):
+    before = X.main(run_folder, B=50, n_perm=20, figures=False, say=lambda s: None)["adaptive"]
+    import predict as P
+    clean = pd.concat([P.read_records(f) for f in (run_folder / "predictions").glob("learned__none__s42__*")])
+    clean = clean[clean.attack_id == "clean"]
+    out = clean.email_id[clean.gold_level != "Public"].iloc[:5]
+    pd.DataFrame(dict(email_id=clean.email_id, attacked=~clean.email_id.isin(out))).to_csv(run_folder / "folds.csv", index=False)
+    after = X.main(run_folder, B=50, n_perm=20, figures=False, say=lambda s: None)["adaptive"]
+    assert (after.n_attacked <= before.n_attacked).all() and (after.n_attacked < before.n_attacked).any()
+
+
 def test_incomplete_folds_are_refused(run_folder):
     (run_folder / "predictions/learned__adv__s13__f2.parquet").unlink()
     with pytest.raises(ValueError, match="every fold is needed"):
