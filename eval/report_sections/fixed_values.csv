@@ -83,3 +83,5 @@ set.t_high,0.98
 set.t_low,0.02
 set.tagger_seed,42
 set.words,25 to 350
+tfidf.fits,18
+tfidf.fits_at_edge,0

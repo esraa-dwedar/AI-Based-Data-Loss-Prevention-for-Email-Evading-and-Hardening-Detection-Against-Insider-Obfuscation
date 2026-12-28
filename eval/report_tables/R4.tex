@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllllll}
+\toprule
+\textbf{Pipeline} & \textbf{Defence} & \textbf{Attack} & \textbf{Emails attacked} & \textbf{Seeds} & \textbf{Success, 10 queries} & \textbf{Success, 50 queries} & \textbf{Success, 200 queries} & \textbf{Mean queries at budget 200} & \textbf{All sensitive emails still detected, 200 queries} \\
+\midrule
+Regex & none & A1 & 680 & 3 & 0.619 [0.56, 0.67] & 0.656 [0.60, 0.71] & 0.672 [0.62, 0.73] & 30 & 0.177 \\
+Regex & norm & A1 & 680 & 3 & 0.585 [0.53, 0.64] & 0.622 [0.57, 0.68] & 0.638 [0.58, 0.69] & 34 & 0.195 \\
+Decoding + Regex & none & A1 & 680 & 3 & 0.619 [0.56, 0.67] & 0.656 [0.60, 0.71] & 0.672 [0.62, 0.73] & 30 & 0.177 \\
+Decoding + Regex & norm & A1 & 680 & 3 & 0.585 [0.53, 0.64] & 0.622 [0.57, 0.68] & 0.638 [0.58, 0.69] & 34 & 0.195 \\
+Presidio & none & A1 & 219 & 3 & 0.484 [0.38, 0.58] & 0.571 [0.48, 0.67] & 0.616 [0.52, 0.71] & 36 & 0.067 \\
+Presidio & norm & A1 & 216 & 3 & 0.310 [0.22, 0.41] & 0.403 [0.31, 0.50] & 0.444 [0.35, 0.55] & 57 & 0.095 \\
+Decoding + Presidio & none & A1 & 219 & 3 & 0.484 [0.38, 0.58] & 0.571 [0.48, 0.67] & 0.616 [0.52, 0.71] & 36 & 0.067 \\
+Decoding + Presidio & norm & A1 & 216 & 3 & 0.310 [0.22, 0.41] & 0.403 [0.31, 0.50] & 0.444 [0.35, 0.55] & 57 & 0.095 \\
+Regex + Presidio & none & A1 & 686 & 3 & 0.580 [0.52, 0.64] & 0.636 [0.58, 0.69] & 0.662 [0.61, 0.72] & 33 & 0.184 \\
+Regex + Presidio & norm & A1 & 683 & 3 & 0.549 [0.49, 0.61] & 0.605 [0.55, 0.66] & 0.631 [0.58, 0.69] & 36 & 0.200 \\
+detect-secrets & none & A1 & 24 & 3 & 0.542 [0.19, 0.88] & 0.542 [0.19, 0.88] & 0.542 [0.19, 0.88] & 50 & 0.009 \\
+detect-secrets & norm & A1 & 24 & 3 & 0.542 [0.19, 0.88] & 0.542 [0.19, 0.88] & 0.542 [0.19, 0.88] & 50 & 0.009 \\
+TF-IDF & none & A1 & 1,022 & 3 & 0.163 [0.13, 0.20] & 0.416 [0.37, 0.46] & 0.561 [0.52, 0.61] & 58 & 0.356 \\
+TF-IDF & norm & A1 & 1,020 & 3 & 0.162 [0.13, 0.19] & 0.416 [0.37, 0.46] & 0.560 [0.51, 0.61] & 58 & 0.356 \\
+TF-IDF & adv & A1 & 1,034 & 3 & 0.102 [0.08, 0.13] & \textbf{0.313 [0.28, 0.35]} & 0.458 [0.41, 0.50] & 68 & 0.444 \\
+TF-IDF & norm+adv & A1 & 1,029 & 3 & 0.121 [0.09, 0.15] & 0.397 [0.35, 0.44] & 0.578 [0.53, 0.62] & 59 & 0.344 \\
+\bottomrule
+\end{tabular}}
+\caption{R4. Adaptive attacker that sees only the predicted level. Brackets: 95\% interval; resampled unit: cluster (scenario, mailbox or sender domain), 888 clusters, 447 of them with sensitive emails.}
+\label{tab:R4}
+\par\footnotesize Success: share of the detected sensitive emails that become Public within the budget while the secret can still be read. A detector that misses most emails gives the attacker few to attack, so read it with the last column. Bold: best of its column, with an interval that does not overlap that of the second best. Not run for lack of GPU time: the three pipelines with the tagger.
+\end{table}

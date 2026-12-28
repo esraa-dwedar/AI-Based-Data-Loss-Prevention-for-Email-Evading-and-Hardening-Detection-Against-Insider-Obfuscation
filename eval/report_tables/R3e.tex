@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Pipeline} & \textbf{Defence} & \textbf{Attacks held out} & \textbf{Attacks post\_freeze} \\
+\midrule
+Regex & none & 0.221 & 0.249 \\
+Regex & norm & 0.425 & 0.330 \\
+Decoding + Regex & none & 0.221 & 0.249 \\
+Decoding + Regex & norm & 0.425 & 0.330 \\
+Presidio & none & 0.097 & 0.095 \\
+Presidio & norm & 0.144 & 0.109 \\
+Decoding + Presidio & none & 0.097 & 0.095 \\
+Decoding + Presidio & norm & 0.144 & 0.109 \\
+Regex + Presidio & none & 0.229 & 0.251 \\
+Regex + Presidio & norm & 0.427 & 0.336 \\
+detect-secrets & none & 0.004 & 0.005 \\
+detect-secrets & norm & 0.013 & 0.009 \\
+TF-IDF & none & 0.625 & 0.587 \\
+TF-IDF & norm & 0.764 & 0.698 \\
+TF-IDF & adv & 0.692 & 0.729 \\
+TF-IDF & norm+adv & 0.772 & 0.737 \\
+RoBERTa tagger & none & 0.452 & 0.371 \\
+RoBERTa tagger & adv & 0.948 & 0.897 \\
+RoBERTa tagger & norm+adv & 0.836 & 0.812 \\
+Regex + tagger & none & 0.476 & 0.412 \\
+Regex + tagger & adv & 0.958 & 0.929 \\
+Regex + tagger & norm+adv & 0.853 & 0.852 \\
+Regex + tagger + TF-IDF & none & 0.730 & 0.672 \\
+Regex + tagger + TF-IDF & adv & 0.979 & 0.974 \\
+Regex + tagger + TF-IDF & norm+adv & 0.915 & 0.930 \\
+\bottomrule
+\end{tabular}}
+\caption{R3e. Attacked detection rate over all readable attacks of a group.}
+\label{tab:R3e}
+\par\footnotesize The differences between the rows, with intervals and tests, are in Tables R1c, R5 and R5b. RoBERTa tagger, Regex + tagger, Regex + tagger + TF-IDF: one training seed, so the interval does not cover the variation between training runs. Not run for lack of GPU time: the three pipelines with the tagger with `norm` alone.
+\end{table}

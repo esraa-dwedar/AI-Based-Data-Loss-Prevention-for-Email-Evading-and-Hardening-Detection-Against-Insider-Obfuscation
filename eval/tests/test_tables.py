@@ -148,6 +148,40 @@ def test_one_tagger_seed_is_allowed_and_said_under_the_table():
     assert "one training seed" in " ".join(with_tagger.notes) and not without.notes
 
 
+def test_what_was_not_run_is_allowed_only_if_decided_and_is_said_under_the_table():
+    models = [(p, d) for p in T.TAGGERS for d in T.DEFENCES if d != "norm"]
+    cv = pd.DataFrame(models, columns=["pipeline", "defence"]).assign(n_seeds=1)
+    t = dict(clean_cv=cv, external=cv[cv.defence == "none"], attacks=cv, adaptive=pd.DataFrame(dict(pipeline=["regex"], defence="none")))
+    config = dict(pipelines={}, defences_frozen=dict(status="same"))
+    assert T.state(config, t, True) == []
+    assert any("Missing: tagger [adv]" in n for n in T.state(config, {**t, "clean_cv": cv[(cv.pipeline != "tagger") | (cv.defence != "adv")]}, True))
+    def note(name, tables):
+        x = T.Table(name, "t", [{"x": "1"}])
+        T.not_run_note(x, tables)
+        return " ".join(x.notes)
+    assert "tagger with `norm` alone" in note("R5", t) and "`norm`, `adv` and `norm+adv`" in note("R6", t) and "GPU time" in note("R4", t)
+    assert not note("R1", t) and not note("R8", t)
+    every = pd.concat([cv, cv.assign(defence="norm")])
+    assert not any(note(n, dict(clean_cv=every, external=every, adaptive=every)) for n in ("R4", "R5", "R6"))
+    assert not note("R5", dict(clean_cv=cv.assign(pipeline="tfidf")))
+
+
+def test_repeat_training(run, tmp_path):
+    f = next((run / "predictions").glob("tfidf__none__s42__f0*"))
+    (run / "predictions/repeat").mkdir()
+    d = pd.read_parquet(f)
+    normal = (d.attack_id == "clean") & (d.gold_level == "Public")
+    d.assign(pred_action=d.pred_action.mask(normal, "Block")).to_parquet(run / "predictions/repeat" / f.name)
+    got = X.repeat_training(run).set_index("group")
+    assert got.loc["clean_normal", "repeat"] == 1 and got.loc["clean_normal", "agree"] == pytest.approx(got.loc["clean_normal", "first"])
+    assert got.loc["clean_sensitive", "agree"] == 1 and got.loc["clean_sensitive", "n"] == ((d.attack_id == "clean") & (d.gold_level != "Public")).sum()
+    table = T.r9(dict(repeat_training=got.reset_index()))[0]
+    assert {r["Second training"] for r in table.rows if r["Metric"] == "False-alarm rate"} == {"1.000"}
+    d.iloc[1:].to_parquet(run / "predictions/repeat" / f.name)
+    with pytest.raises(ValueError, match="same emails"):
+        X.repeat_training(run)
+
+
 def test_stale_data_and_stale_metrics_are_refused(run, tmp_path):
     f = next((run / "predictions").glob("*.parquet"))
     import os
@@ -191,7 +225,8 @@ def test_placeholders_have_names_that_a_full_run_gives():
                rf"cost\.{p}\.{d}-(none|adv)\.({'|'.join(T.COSTS)})(\.first|\.second|\.verdict)?",
                rf"pair\.{pipe}-{pipe}\.({'|'.join(T.COSTS)})(\.first|\.second|\.verdict)?", rf"adaptive\.{pipe}\.{d}\.A1\.(10|50|200)(\.after)?",
                rf"attacked\.{pipe}\.{d}\.(train|heldout_v1|post_freeze|not_decodable)\.({'|'.join(T.FAMILIES)})\.(attacked_detection_rate|conditional_evasion)",
-               rf"false_alarms\.{p}\.{d}\.(real_negative\.(enron_clean|ceas_legit)|(hard_negative|lookalike)\.enron_injected)", r"tfidf\.fits(_at_edge)?"]
+               rf"false_alarms\.{p}\.{d}\.(real_negative\.(enron_clean|ceas_legit)|(hard_negative|lookalike)\.enron_injected)", r"tfidf\.fits(_at_edge)?",
+               rf"repeat\.{pipe}\.({'|'.join(T.REPEATED)})\.(first|repeat|agree)"]
     known = {**S.fixed_values(), **T.hand_check_values(dict(result=DONE))}
     for f in S.SOURCES.glob("*.md"):
         for name in S.PLACEHOLDER.findall(S.COMMENT.sub("", f.read_text())):

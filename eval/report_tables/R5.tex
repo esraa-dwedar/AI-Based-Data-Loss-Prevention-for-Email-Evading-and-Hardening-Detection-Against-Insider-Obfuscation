@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllllllllll}
+\toprule
+\textbf{Pipeline} & \textbf{Difference} & \textbf{Detection rate} & \textbf{p, detection rate} & \textbf{False-alarm rate} & \textbf{p, false-alarm rate} & \textbf{Macro-F1} & \textbf{p, macro-F1} & \textbf{Precision at 1\% prevalence} & \textbf{p, precision at 1\% prevalence} & \textbf{Attacked detection, held out} & \textbf{p, attacked detection, held out} & \textbf{Attacked detection, post\_freeze} & \textbf{p, attacked detection, post\_freeze} \\
+\midrule
+TF-IDF & norm $-$ none & $-$0.002 [$-$0.00, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & $-$0.003 [$-$0.01, $-$0.00] & 0.665 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.139 [+0.12, +0.16]* & 0.008 & +0.111 [+0.10, +0.12]* & 0.008 \\
+TF-IDF & adv $-$ none & +0.010 [$-$0.01, +0.03] & 1.000 & +0.020 [+0.01, +0.03]* & 0.008 & $-$0.042 [$-$0.06, $-$0.03]* & 0.008 & $-$0.015 [$-$0.03, $-$0.01]* & 0.010 & +0.068 [+0.05, +0.08]* & 0.008 & +0.142 [+0.12, +0.16]* & 0.008 \\
+TF-IDF & norm+adv $-$ none & +0.006 [$-$0.01, +0.02] & 1.000 & +0.013 [+0.00, +0.02] & 0.077 & $-$0.024 [$-$0.04, $-$0.01]* & 0.008 & $-$0.010 [$-$0.02, $-$0.00] & 0.101 & +0.147 [+0.13, +0.17]* & 0.008 & +0.150 [+0.13, +0.17]* & 0.008 \\
+TF-IDF & norm+adv $-$ adv & $-$0.004 [$-$0.02, +0.01] & 1.000 & $-$0.007 [$-$0.02, +0.00] & 1.000 & +0.018 [+0.01, +0.03]* & 0.008 & +0.005 [$-$0.00, +0.01] & 1.000 & +0.079 [+0.06, +0.10]* & 0.008 & +0.008 [$-$0.00, +0.02] & 1.000 \\
+RoBERTa tagger & adv $-$ none & +0.002 [$-$0.02, +0.02] & 1.000 & $-$0.006 [$-$0.02, +0.01] & 1.000 & +0.016 [$-$0.01, +0.04] & 1.000 & +0.022 [$-$0.02, +0.07] & 1.000 & +0.496 [+0.47, +0.52]* & 0.008 & +0.527 [+0.51, +0.55]* & 0.008 \\
+RoBERTa tagger & norm+adv $-$ none & $-$0.024 [$-$0.04, $-$0.00] & 0.768 & $-$0.016 [$-$0.03, $-$0.01] & 0.094 & +0.003 [$-$0.02, +0.03] & 1.000 & +0.070 [+0.02, +0.14] & 0.139 & +0.384 [+0.36, +0.41]* & 0.008 & +0.441 [+0.42, +0.46]* & 0.008 \\
+RoBERTa tagger & norm+adv $-$ adv & $-$0.025 [$-$0.05, $-$0.01] & 0.273 & $-$0.010 [$-$0.02, +0.00] & 1.000 & $-$0.013 [$-$0.03, +0.01] & 1.000 & +0.048 [$-$0.01, +0.12] & 1.000 & $-$0.112 [$-$0.13, $-$0.09]* & 0.008 & $-$0.086 [$-$0.10, $-$0.07]* & 0.008 \\
+Regex + tagger & adv $-$ none & +0.002 [$-$0.01, +0.02] & 1.000 & $-$0.004 [$-$0.02, +0.01] & 1.000 & +0.017 [$-$0.00, +0.04] & 1.000 & +0.002 [$-$0.00, +0.01] & 1.000 & +0.482 [+0.46, +0.51]* & 0.008 & +0.516 [+0.50, +0.53]* & 0.008 \\
+Regex + tagger & norm+adv $-$ none & $-$0.017 [$-$0.03, +0.00] & 1.000 & $-$0.014 [$-$0.03, $-$0.00] & 0.193 & +0.006 [$-$0.02, +0.03] & 1.000 & +0.006 [+0.00, +0.01] & 0.637 & +0.376 [+0.35, +0.40]* & 0.008 & +0.440 [+0.42, +0.46]* & 0.008 \\
+Regex + tagger & norm+adv $-$ adv & $-$0.019 [$-$0.04, $-$0.00] & 0.828 & $-$0.010 [$-$0.02, +0.00] & 1.000 & $-$0.011 [$-$0.03, +0.01] & 1.000 & +0.004 [$-$0.00, +0.01] & 1.000 & $-$0.105 [$-$0.12, $-$0.09]* & 0.008 & $-$0.077 [$-$0.09, $-$0.06]* & 0.008 \\
+Regex + tagger + TF-IDF & adv $-$ none & $-$0.001 [$-$0.01, +0.01] & 1.000 & +0.016 [+0.00, +0.03] & 0.285 & $-$0.020 [$-$0.04, $-$0.00] & 0.158 & $-$0.003 [$-$0.01, $-$0.00] & 0.273 & +0.249 [+0.23, +0.27]* & 0.008 & +0.301 [+0.28, +0.32]* & 0.008 \\
+Regex + tagger + TF-IDF & norm+adv $-$ none & $-$0.006 [$-$0.02, +0.01] & 1.000 & +0.002 [$-$0.01, +0.01] & 1.000 & $-$0.007 [$-$0.02, +0.01] & 1.000 & $-$0.001 [$-$0.00, +0.00] & 1.000 & +0.185 [+0.17, +0.20]* & 0.008 & +0.258 [+0.24, +0.28]* & 0.008 \\
+Regex + tagger + TF-IDF & norm+adv $-$ adv & $-$0.005 [$-$0.01, +0.00] & 1.000 & $-$0.014 [$-$0.03, $-$0.00] & 0.273 & +0.013 [+0.00, +0.03] & 0.323 & +0.003 [+0.00, +0.01] & 0.396 & $-$0.064 [$-$0.08, $-$0.05]* & 0.008 & $-$0.044 [$-$0.05, $-$0.03]* & 0.008 \\
+\bottomrule
+\end{tabular}}
+\caption{R5. Cost and gain of hardening, trained pipelines. Brackets: 95\% interval; resampled unit: cluster (scenario, mailbox or sender domain), 888 clusters.}
+\label{tab:R5}
+\par\footnotesize Paired differences, first minus second. p: permutation test that swaps whole clusters, two-sided, with Holm's correction over all rows and metrics of this table. * p $<$ 0.05. RoBERTa tagger, Regex + tagger, Regex + tagger + TF-IDF: one training seed, so the interval does not cover the variation between training runs. Not run for lack of GPU time: the three pipelines with the tagger with `norm` alone.
+\end{table}

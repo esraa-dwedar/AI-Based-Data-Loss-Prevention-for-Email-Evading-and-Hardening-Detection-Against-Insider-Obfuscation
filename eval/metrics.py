@@ -224,6 +224,28 @@ def model_files(run):
     return out
 
 
+def repeat_training(run):
+    """The same model trained twice with the same seed: predictions/repeat/<file> beside predictions/<file>. GPU training is
+    not exactly repeatable, and this is the only measure of it when a model has one seed. Point values, no intervals."""
+    rows = []
+    for f in sorted((Path(run) / "predictions/repeat").glob("*.parquet")):
+        a, b = (read_columns(x, NEEDED).set_index("email_id") for x in (f.parent.parent / f.name, f))
+        if set(a.index) != set(b.index) or not a.index.is_unique or not b.index.is_unique:
+            raise ValueError(f"{f.name}: the two trainings were not tested on the same emails")
+        b = b.loc[a.index]
+        clean, sensitive = a["attack_id"] == "clean", a["gold_level"] != "Public"
+        readable = ~clean & (a["human_decodable"].astype(str) == "True")
+        groups = {"clean_sensitive": clean & sensitive, "clean_normal": clean & ~sensitive,
+                  **{s: readable & (a["attack_split"] == s) for s in ("train", "heldout_v1", "post_freeze")}}
+        for name, g in groups.items():
+            if g.any():
+                hit = lambda d: (d["pred_action"] != "Allow") if name == "clean_normal" else (d["pred_level"] != "Public")
+                x, y = hit(a)[g], hit(b)[g]
+                rows.append(dict(zip(MODEL + ["fold", "seed"], a.iloc[0][MODEL + ["fold", "seed"]])) |
+                            dict(group=name, n=int(g.sum()), first=x.mean(), repeat=y.mean(), agree=(x == y).mean()))
+    return pd.DataFrame(rows)
+
+
 class Model:
     """Everything the tables need from one model, as small count tables aligned to the emails of the dataset."""
     def __init__(self, pred, emails):
@@ -485,6 +507,7 @@ def main(run, B=ST.B_DEFAULT, n_perm=ST.PERMUTATIONS, figures=True, say=print):
         say(f"{time.time() - start:5.0f} s  comparisons ({n_perm} permutations)")
     tables["clean_by_seed"] = pd.concat(per_seed, ignore_index=True)
     tables["score_agreement"] = pd.concat(agreement, ignore_index=True)
+    tables["repeat_training"] = repeat_training(run)
     tables = {k: v for k, v in tables.items() if len(v)}
     for name, table in tables.items():
         table.to_csv(out / f"{name}.csv", index=False, float_format="%.6g")

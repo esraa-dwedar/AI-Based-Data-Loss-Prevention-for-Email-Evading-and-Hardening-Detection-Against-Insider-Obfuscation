@@ -1,0 +1,8 @@
+Hand check,Result
+Randomly drawn emails read,200
+Wrong labels among them,0
+Label error rate,"0.000 [0.00, 0.02]"
+"Emails with a disputed label read, outside the error rate",12
+Labels changed,12
+Reviewers,1
+Cohen's kappa,"not available, one reviewer"

@@ -66,4 +66,7 @@ Written by `eval/metrics.py` from `predictions/`, `labels.csv` and `config.json`
 | `p`, `p_holm` | Two-sided permutation test that swaps whole clusters, and Holm's correction over all rows of the table. |
 | `significant` | `p_holm` < 0.05. |
 
+**`repeat_training.csv`**: models trained a second time with the same seed, compared email by email (`n` emails of one fold).
+`first` and `repeat` are the detection rates (the false-alarm rate for `clean_normal`), `agree` the share of emails with the same outcome.
+
 **`clean_by_seed.csv`**: the clean metrics of every seed, without intervals. **`score_agreement.csv`**: how often score >= threshold says the same as a level above Public.

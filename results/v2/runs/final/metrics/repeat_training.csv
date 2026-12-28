@@ -1,0 +1,11 @@
+dataset,pipeline,defence,fold,seed,group,n,first,repeat,agree
+dlp_v2,regex+tagger,none,0,42,clean_sensitive,254,0.917323,0.925197,0.96063
+dlp_v2,regex+tagger,none,0,42,clean_normal,448,0.129464,0.138393,0.982143
+dlp_v2,regex+tagger,none,0,42,train,1726,0.614716,0.581692,0.924102
+dlp_v2,regex+tagger,none,0,42,heldout_v1,885,0.490395,0.475706,0.924294
+dlp_v2,regex+tagger,none,0,42,post_freeze,1290,0.410078,0.389147,0.951163
+dlp_v2,tagger,none,0,42,clean_sensitive,254,0.901575,0.897638,0.948819
+dlp_v2,tagger,none,0,42,clean_normal,448,0.0357143,0.0446429,0.982143
+dlp_v2,tagger,none,0,42,train,1726,0.561414,0.524334,0.91657
+dlp_v2,tagger,none,0,42,heldout_v1,885,0.464407,0.444068,0.914124
+dlp_v2,tagger,none,0,42,post_freeze,1290,0.363566,0.327907,0.928682

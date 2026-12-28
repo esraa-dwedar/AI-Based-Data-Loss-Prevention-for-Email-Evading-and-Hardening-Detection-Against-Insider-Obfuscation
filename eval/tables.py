@@ -42,7 +42,12 @@ KINDS = {("sensitive", "enron_injected"): "Sensitive, inserted text", ("partial"
          ("hard_negative", "enron_injected"): "Hard negative, inserted text", ("lookalike", "enron_injected"): "Look-alike, inserted text",
          ("real_negative", "enron_clean"): "Normal, real Enron email", ("real_negative", "ceas_legit"): "Normal, real CEAS email"}
 NEEDED = ["clean_cv", "false_alarms_by_source"]
-OPTIONAL = ["attacks", "attacks_by_id", "adaptive", "hardening_cost", "hardening_cost_untrained", "pairwise_pipelines", "external"]
+OPTIONAL = ["attacks", "attacks_by_id", "adaptive", "hardening_cost", "hardening_cost_untrained", "pairwise_pipelines", "external", "repeat_training"]
+TAGGERS = ("tagger", "regex+tagger", "regex+tagger+tfidf")
+LEFT_OUT = {(p, "norm") for p in TAGGERS}          # decided on 28 December 2026: not run for lack of GPU time
+REPEATED = {"clean_sensitive": ("Detection rate", "Clean sensitive emails"), "clean_normal": ("False-alarm rate", "Clean normal emails"),
+            "train": ("Attacked detection rate", "Attacks that adversarial training may use"), "heldout_v1": ("Attacked detection rate", "Attacks held out"),
+            "post_freeze": ("Attacked detection rate", "Attacks post_freeze")}
 
 
 # ----------------------------------------------------------------------------- cells
@@ -339,6 +344,17 @@ V1_NAMES = {"Regex": "regex", "Presidio": "presidio", "TF-IDF+LR": "tfidf", "RoB
 V1_METRICS = {"detection_rate": ("tpr", "Detection rate"), "false_alarm_rate": ("fpr", "False-alarm rate"), "macro_f1": ("macro_f1", "Macro-F1")}
 
 
+def r9(t):
+    if "repeat_training" not in t:
+        return []
+    d = t["repeat_training"].sort_values("pipeline", key=lambda s: s.map({p: i for i, p in enumerate(ORDER)}), kind="stable")
+    rows = [{**model_cells(r), "Metric": REPEATED[r.group][0], "Emails of fold": r.fold, "Group": REPEATED[r.group][1], "Number of emails": f"{r.n:,}",
+             "First training": f"{r['first']:.3f}", "Second training": f"{r['repeat']:.3f}", "Same outcome": f"{r['agree']:.3f}"} for _, r in d.iterrows()]
+    return [Table("R9", "The same model trained twice with the same seed", rows, [
+        "GPU training is not exactly repeatable. All other tables use the first training. One fold only, so this shows that the variation "
+        "exists, not how large it is on average."], sampled=False)]
+
+
 def v1_rows(t):
     """v1's published clean results (its test split, no defence) and the same pipelines on v2."""
     v1 = pd.read_csv(V1_FILE)
@@ -446,6 +462,9 @@ def values(t):
             out[name] = "{} [{}, {}], corrected p {}{}".format(signed(r.difference), *bounds(r.ci_low, r.ci_high, signed=True), "" if p.startswith("<") else "= ", p)
             out[f"{name}.verdict"] = "significant" if r.significant else "not significant"
             out[f"{name}.first"], out[f"{name}.second"] = f"{r['first']:.3f}", f"{r['second']:.3f}"
+    for _, r in t.get("repeat_training", pd.DataFrame()).iterrows():
+        for k in ("first", "repeat", "agree"):
+            out[f"repeat.{r.pipeline}.{r.group}.{k}"] = f"{r[k]:.3f}"
     for r in v1_rows(t).itertuples():
         k = {m[1]: m[0] for m in V1_METRICS.values()}[r.metric]
         for v in ("v1", "v2"):
@@ -538,7 +557,8 @@ def state(config, t, hand):
         notes.append("PROVISIONAL: the hand check of the labels is not applied to this data.")
     have = set(zip(t["clean_cv"].pipeline, t["clean_cv"].defence))
     want = {(p, d) for p, s in config["pipelines"].items() for d in (DEFENCES if s.get("trainable") else DEFENCES[:2])}
-    want |= {(p, d) for p in ("tagger", "regex+tagger", "regex+tagger+tfidf") for d in DEFENCES}
+    want |= {(p, d) for p in TAGGERS for d in DEFENCES}
+    want -= LEFT_OUT
     if want - have:
         notes.append("Missing: " + ", ".join(f"{p} [{d}]" for p, d in sorted(want - have)) + ".")
     for name, what in (("attacks", "attacks"), ("adaptive", "the adaptive attack"), ("external", "the external set")):
@@ -559,6 +579,24 @@ def seed_note(table, t):
     shown = [p for p in one if any(row.get("Pipeline") == p for row in table.rows)]
     if shown:
         table.notes.append(f"{', '.join(shown)}: one training seed, so the interval does not cover the variation between training runs.")
+
+
+def not_run_note(table, t):
+    """Under every table where a reader could look for results that were left out for lack of GPU time."""
+    ran = lambda name: {(p, d) for p, d in zip(t[name].pipeline, t[name].defence)} if name in t else set()
+    names = lambda ds: " and ".join(filter(None, [", ".join(f"`{d}`" for d in ds[:-1]), f"`{ds[-1]}`"]))
+    if not ran("clean_cv") & {(p, "none") for p in TAGGERS}:
+        return
+    missing = lambda name: [d for d in DEFENCES if not any((p, d) in ran(name) for p in TAGGERS)]
+    left = None
+    if table.name in ("R1b", "R2", "R3a", "R3b", "R3c", "R3d", "R3e", "R5") and missing("clean_cv"):
+        left = f"the three pipelines with the tagger with {names(missing('clean_cv'))} alone"
+    elif table.name == "R6" and "external" in t and missing("external"):
+        left = f"the three pipelines with the tagger with {names(missing('external'))}"
+    elif table.name == "R4" and missing("adaptive"):
+        left = "the three pipelines with the tagger"
+    if left:
+        table.notes.append(f"Not run for lack of GPU time: {left}.")
 
 
 def write(tables, folder, notes, source):
@@ -599,7 +637,7 @@ def main(run, out=None, hand_file=ROOT / "data/v2/hand_check/summary.json", say=
     data, external = load_data(config["data"]), load_data(config.get("external"))
     hand = hand_check_values(json.loads(Path(hand_file).read_text())) if Path(hand_file).exists() else {}
     comparison = v1_rows(t)
-    tables = [*r1(t), *r1c(t), *r2(t), *r3(t), *r3e(t), *r4(t), *r5(t), *r6(t), *r7(data, external, hand), v1_table(comparison)]
+    tables = [*r1(t), *r1c(t), *r2(t), *r3(t), *r3e(t), *r4(t), *r5(t), *r6(t), *r7(data, external, hand), v1_table(comparison), *r9(t)]
     sensitive = data[data.sensitivity_level != "Public"].group_id.nunique()
     for x in tables:
         n = f"cluster (scenario, mailbox or sender domain), {data.group_id.nunique():,} clusters"
@@ -611,6 +649,7 @@ def main(run, out=None, hand_file=ROOT / "data/v2/hand_check/summary.json", say=
             n = f"template in v1, cluster in v2 ({data.group_id.nunique():,} clusters)"
         x.caption = caption(x, n)
         seed_note(x, t)
+        not_run_note(x, t)
 
     notes = state(config, t, hand)
     out = Path(out) if out else run / "export" if notes else HERE

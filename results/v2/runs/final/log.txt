@@ -1,0 +1,763 @@
+2026-12-28 13:48:53 INFO run final: 3507 emails, 888 clusters | pipelines ['regex', 'presidio', 'tfidf', 'regex+presidio', 'decode+regex', 'decode+presidio', 'detect_secrets'] | defences ['none', 'norm', 'adv', 'norm+adv'] | 22 attacks, 1 adaptive | seeds [42, 13, 7]
+2026-12-28 13:48:53 INFO detectors: detectors/registry.py
+2026-12-28 13:48:53 INFO defences: defences/registry.py
+2026-12-28 13:48:53 INFO attacks: attacks/registry.py
+2026-12-28 13:48:53 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 13:48:53 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 13:48:53 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 13:48:53 INFO fold 0 seed 42 regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO (cached) tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.22, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 13:48:53 INFO fold 0 seed 42 tfidf [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 regex+presidio [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 decode+regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 decode+presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 detect_secrets [none]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 tfidf [norm]: 6065 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:53 INFO fold 0 seed 42 regex+presidio [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 42 decode+regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 42 decode+presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 42 detect_secrets [norm]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO (cached) tfidf: 9492 rows, C=4, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 13:48:54 INFO fold 0 seed 42 tfidf [adv]: 6058 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:54 INFO (cached) tfidf: 9422 rows, C=4, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:48:54 INFO fold 0 seed 42 tfidf [norm+adv]: 6063 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 tfidf [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 regex+presidio [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 decode+regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 decode+presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 detect_secrets [none]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 tfidf [norm]: 6065 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 regex+presidio [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:54 INFO fold 0 seed 13 decode+regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 13 decode+presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 13 detect_secrets [norm]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 13 tfidf [adv]: 6058 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:55 INFO fold 0 seed 13 tfidf [norm+adv]: 6063 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 tfidf [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 regex+presidio [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 decode+regex [none]: 6057 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 decode+presidio [none]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 detect_secrets [none]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 tfidf [norm]: 6065 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 regex+presidio [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:55 INFO fold 0 seed 7 decode+regex [norm]: 6059 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 0 seed 7 decode+presidio [norm]: 6066 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 0 seed 7 detect_secrets [norm]: 6083 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 0 seed 7 tfidf [adv]: 6058 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:56 INFO fold 0 seed 7 tfidf [norm+adv]: 6063 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1: 2386 training, 419 inner validation, 702 test, 4837 attacked emails
+2026-12-28 13:48:56 INFO fold 1 seed 42 regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1 seed 42 presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO (cached) tfidf: 2805 rows, C=8, thresholds {'CREDENTIAL': 0.24, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 13:48:56 INFO fold 1 seed 42 tfidf [none]: 6254 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1 seed 42 regex+presidio [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1 seed 42 decode+regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1 seed 42 decode+presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:56 INFO fold 1 seed 42 detect_secrets [none]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 tfidf [norm]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 regex+presidio [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 decode+regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 decode+presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 42 detect_secrets [norm]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO (cached) tfidf: 9377 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:48:57 INFO fold 1 seed 42 tfidf [adv]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:57 INFO (cached) tfidf: 9307 rows, C=8, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.2, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 13:48:57 INFO fold 1 seed 42 tfidf [norm+adv]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 tfidf [none]: 6254 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 regex+presidio [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 decode+regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:57 INFO fold 1 seed 13 decode+presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 detect_secrets [none]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 tfidf [norm]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 regex+presidio [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 decode+regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 decode+presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 detect_secrets [norm]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 13 tfidf [adv]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:58 INFO fold 1 seed 13 tfidf [norm+adv]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 tfidf [none]: 6254 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 regex+presidio [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 decode+regex [none]: 6243 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:58 INFO fold 1 seed 7 decode+presidio [none]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 detect_secrets [none]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 tfidf [norm]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 regex+presidio [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 decode+regex [norm]: 6245 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 decode+presidio [norm]: 6262 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 detect_secrets [norm]: 6295 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 1 seed 7 tfidf [adv]: 6255 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO (cached) norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 13:48:59 INFO fold 1 seed 7 tfidf [norm+adv]: 6253 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 2: 2382 training, 423 inner validation, 702 test, 4529 attacked emails
+2026-12-28 13:48:59 INFO fold 2 seed 42 regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 2 seed 42 presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO (cached) tfidf: 2805 rows, C=64, thresholds {'CREDENTIAL': 0.12, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.18, 'BUSINESS_CONFIDENTIAL': 0.12}
+2026-12-28 13:48:59 INFO fold 2 seed 42 tfidf [none]: 5959 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 2 seed 42 regex+presidio [none]: 5951 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 2 seed 42 decode+regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:48:59 INFO fold 2 seed 42 decode+presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 detect_secrets [none]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 tfidf [norm]: 5958 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 regex+presidio [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 decode+regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 decode+presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 42 detect_secrets [norm]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO (cached) tfidf: 9416 rows, C=8, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.2, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 13:49:00 INFO fold 2 seed 42 tfidf [adv]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:00 INFO (cached) tfidf: 9344 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:49:00 INFO fold 2 seed 42 tfidf [norm+adv]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 13 regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 13 presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 13 tfidf [none]: 5959 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 13 regex+presidio [none]: 5951 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:00 INFO fold 2 seed 13 decode+regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 decode+presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 detect_secrets [none]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 tfidf [norm]: 5958 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 regex+presidio [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 decode+regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 decode+presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 detect_secrets [norm]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 13 tfidf [adv]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:01 INFO fold 2 seed 13 tfidf [norm+adv]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 tfidf [none]: 5959 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 regex+presidio [none]: 5951 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 decode+regex [none]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:01 INFO fold 2 seed 7 decode+presidio [none]: 5964 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 detect_secrets [none]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 tfidf [norm]: 5958 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 regex+presidio [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 decode+regex [norm]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 decode+presidio [norm]: 5969 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 detect_secrets [norm]: 5990 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 2 seed 7 tfidf [adv]: 5952 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:02 INFO fold 2 seed 7 tfidf [norm+adv]: 5954 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 3: 2356 training, 449 inner validation, 702 test, 4754 attacked emails
+2026-12-28 13:49:02 INFO fold 3 seed 42 regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 3 seed 42 presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO (cached) tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.3, 'PERSONAL_ID': 0.22, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 13:49:02 INFO fold 3 seed 42 tfidf [none]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 3 seed 42 regex+presidio [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 3 seed 42 decode+regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:02 INFO fold 3 seed 42 decode+presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 detect_secrets [none]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 tfidf [norm]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 regex+presidio [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 decode+regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 decode+presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 42 detect_secrets [norm]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO (cached) tfidf: 9342 rows, C=4, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 13:49:03 INFO fold 3 seed 42 tfidf [adv]: 6180 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO (cached) norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 13:49:03 INFO (cached) tfidf: 9281 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.32, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 13:49:03 INFO fold 3 seed 42 tfidf [norm+adv]: 6185 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 13 regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 13 presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 13 tfidf [none]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 13 regex+presidio [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:03 INFO fold 3 seed 13 decode+regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 decode+presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 detect_secrets [none]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 tfidf [norm]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 regex+presidio [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 decode+regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 decode+presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 detect_secrets [norm]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 13 tfidf [adv]: 6180 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO (cached) norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 13:49:04 INFO fold 3 seed 13 tfidf [norm+adv]: 6185 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 7 regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 7 presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 7 tfidf [none]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 7 regex+presidio [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:04 INFO fold 3 seed 7 decode+regex [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 decode+presidio [none]: 6197 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 detect_secrets [none]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 tfidf [norm]: 6186 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 regex+presidio [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 decode+regex [norm]: 6196 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 decode+presidio [norm]: 6201 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 detect_secrets [norm]: 6203 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 3 seed 7 tfidf [adv]: 6180 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO (cached) norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 13:49:05 INFO fold 3 seed 7 tfidf [norm+adv]: 6185 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 4: 2384 training, 424 inner validation, 699 test, 4769 attacked emails
+2026-12-28 13:49:05 INFO fold 4 seed 42 regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 4 seed 42 presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO (cached) tfidf: 2808 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:49:05 INFO fold 4 seed 42 tfidf [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 4 seed 42 regex+presidio [none]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:05 INFO fold 4 seed 42 decode+regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 decode+presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 detect_secrets [none]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 tfidf [norm]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 regex+presidio [norm]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 decode+regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 decode+presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 42 detect_secrets [norm]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO (cached) tfidf: 9401 rows, C=8, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 13:49:06 INFO fold 4 seed 42 tfidf [adv]: 6188 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO (cached) norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 13:49:06 INFO (cached) tfidf: 9338 rows, C=2, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.28, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:49:06 INFO fold 4 seed 42 tfidf [norm+adv]: 6189 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 13 regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 13 presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 13 tfidf [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:06 INFO fold 4 seed 13 regex+presidio [none]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 decode+regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 decode+presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 detect_secrets [none]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 tfidf [norm]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 regex+presidio [norm]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 decode+regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 decode+presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 detect_secrets [norm]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 13 tfidf [adv]: 6188 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO (cached) norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 13:49:07 INFO fold 4 seed 13 tfidf [norm+adv]: 6189 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 7 regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 7 presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 7 tfidf [none]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 7 regex+presidio [none]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:07 INFO fold 4 seed 7 decode+regex [none]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 decode+presidio [none]: 6206 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 detect_secrets [none]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 tfidf [norm]: 6190 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 regex+presidio [norm]: 6199 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 decode+regex [norm]: 6198 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 decode+presidio [norm]: 6210 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 detect_secrets [norm]: 6221 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO fold 4 seed 7 tfidf [adv]: 6188 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO (cached) norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 13:49:08 INFO fold 4 seed 7 tfidf [norm+adv]: 6189 records, 0 parts computed, 24 from cache, 0 s
+2026-12-28 13:49:08 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-28 13:49:08 INFO external seed 42 regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO (cached) tfidf: 3507 rows, C=64, thresholds {'CREDENTIAL': 0.1, 'FINANCIAL': 0.18, 'PERSONAL_ID': 0.18, 'BUSINESS_CONFIDENTIAL': 0.14}
+2026-12-28 13:49:08 INFO external seed 42 tfidf [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 regex+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 decode+regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 decode+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 detect_secrets [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 tfidf [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 regex+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 decode+regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 decode+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 42 detect_secrets [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO (cached) tfidf: 11839 rows, C=4, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.28, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 13:49:08 INFO external seed 42 tfidf [adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:08 INFO (cached) tfidf: 11767 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.32, 'PERSONAL_ID': 0.32, 'BUSINESS_CONFIDENTIAL': 0.24}
+2026-12-28 13:49:08 INFO external seed 42 tfidf [norm+adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 tfidf [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 regex+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 decode+regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 decode+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 detect_secrets [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:08 INFO external seed 13 presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 tfidf [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 regex+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 decode+regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 decode+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 detect_secrets [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 13 tfidf [adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:09 INFO external seed 13 tfidf [norm+adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 tfidf [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 regex+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 decode+regex [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 decode+presidio [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 detect_secrets [none]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 tfidf [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 regex+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 decode+regex [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 decode+presidio [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 detect_secrets [norm]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO external seed 7 tfidf [adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO (cached) norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 13:49:09 INFO external seed 7 tfidf [norm+adv]: 2000 records, 0 parts computed, 1 from cache, 0 s
+2026-12-28 13:49:09 INFO done: python eval/metrics.py results/v2/runs/final
+--- log of the GPU part (norm, started 2026-12-28T15:24:38+00:00)
+2026-12-28 10:44:07 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['none'] | 22 attacks, 0 adaptive | seeds [42, 13, 7]
+2026-12-28 10:44:07 INFO detectors: detectors/registry.py
+2026-12-28 10:44:07 INFO defences: defences/registry.py
+2026-12-28 10:44:07 INFO attacks: attacks/registry.py
+2026-12-28 10:44:16 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 10:44:16 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 10:44:16 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 10:44:23 INFO tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 10:44:23 INFO   built tagger [none] in 7 s
+2026-12-28 10:46:01 INFO fold 0 seed 42 tagger [none]: 5327 records, 20 parts computed, 1 from cache, 105 s
+2026-12-28 10:46:01 INFO   built regex+tagger [none] in 0 s
+2026-12-28 10:47:01 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['none'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 10:47:01 INFO detectors: detectors/registry.py
+2026-12-28 10:47:01 INFO defences: defences/registry.py
+2026-12-28 10:47:01 INFO attacks: attacks/registry.py
+2026-12-28 10:47:01 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 10:47:01 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 10:47:02 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 10:47:02 INFO (cached) tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 10:47:02 INFO fold 0 seed 42 tagger [none]: 5327 records, 0 parts computed, 21 from cache, 0 s
+2026-12-28 10:47:08 INFO tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 10:47:08 INFO   built regex+tagger [none] in 5 s
+2026-12-28 10:48:29 INFO fold 0 seed 42 regex+tagger [none]: 5327 records, 16 parts computed, 5 from cache, 87 s
+2026-12-28 10:51:02 INFO tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.22, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 10:51:02 INFO   built regex+tagger+tfidf [none] in 153 s
+2026-12-28 10:53:18 INFO fold 0 seed 42 regex+tagger+tfidf [none]: 5327 records, 21 parts computed, 0 from cache, 289 s
+2026-12-28 10:53:18 INFO fold 1: 2386 training, 419 inner validation, 702 test, 4837 attacked emails
+2026-12-28 10:53:22 INFO tagger: training on cuda: 2735 windows, batch 16 = 1 x 16
+2026-12-28 10:54:12 INFO tagger: epoch 1: loss 0.431 | val span-F1 0.560 (P 0.756 R 0.444) | val email macro-F1 0.538
+2026-12-28 10:55:03 INFO tagger: epoch 2: loss 0.038 | val span-F1 0.760 (P 0.826 R 0.704) | val email macro-F1 0.770
+2026-12-28 10:55:54 INFO tagger: epoch 3: loss 0.011 | val span-F1 0.780 (P 0.798 R 0.762) | val email macro-F1 0.810
+2026-12-28 10:56:44 INFO tagger: epoch 4: loss 0.003 | val span-F1 0.828 (P 0.814 R 0.843) | val email macro-F1 0.855
+2026-12-28 10:57:34 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.799 (P 0.805 R 0.794) | val email macro-F1 0.818
+2026-12-28 10:58:24 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.825 (P 0.856 R 0.796) | val email macro-F1 0.838
+2026-12-28 10:59:13 INFO tagger: epoch 7: loss 0.001 | val span-F1 0.840 (P 0.872 R 0.809) | val email macro-F1 0.831
+2026-12-28 11:00:03 INFO tagger: epoch 8: loss 0.001 | val span-F1 0.814 (P 0.822 R 0.807) | val email macro-F1 0.833
+2026-12-28 11:00:10 INFO   built tagger [none] in 411 s
+2026-12-28 11:02:02 INFO fold 1 seed 42 tagger [none]: 5539 records, 21 parts computed, 0 from cache, 524 s
+2026-12-28 11:02:02 INFO   built regex+tagger [none] in 0 s
+2026-12-28 11:04:00 INFO fold 1 seed 42 regex+tagger [none]: 5539 records, 21 parts computed, 0 from cache, 117 s
+2026-12-28 11:06:29 INFO tfidf: 2805 rows, C=8, thresholds {'CREDENTIAL': 0.24, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 11:06:29 INFO   built regex+tagger+tfidf [none] in 149 s
+2026-12-28 11:08:48 INFO fold 1 seed 42 regex+tagger+tfidf [none]: 5539 records, 21 parts computed, 0 from cache, 289 s
+2026-12-28 11:08:49 INFO fold 2: 2382 training, 423 inner validation, 702 test, 4529 attacked emails
+2026-12-28 11:08:52 INFO tagger: training on cuda: 2733 windows, batch 16 = 1 x 16
+2026-12-28 11:09:43 INFO tagger: epoch 1: loss 0.430 | val span-F1 0.638 (P 0.732 R 0.565) | val email macro-F1 0.631
+2026-12-28 11:10:33 INFO tagger: epoch 2: loss 0.036 | val span-F1 0.806 (P 0.813 R 0.799) | val email macro-F1 0.818
+2026-12-28 11:11:24 INFO tagger: epoch 3: loss 0.011 | val span-F1 0.786 (P 0.799 R 0.774) | val email macro-F1 0.850
+2026-12-28 11:12:14 INFO tagger: epoch 4: loss 0.004 | val span-F1 0.791 (P 0.774 R 0.808) | val email macro-F1 0.850
+2026-12-28 11:13:03 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.764 (P 0.692 R 0.854) | val email macro-F1 0.838
+2026-12-28 11:13:03 INFO tagger: early stop
+2026-12-28 11:13:10 INFO   built tagger [none] in 261 s
+2026-12-28 11:14:58 INFO fold 2 seed 42 tagger [none]: 5231 records, 21 parts computed, 0 from cache, 369 s
+2026-12-28 11:14:58 INFO   built regex+tagger [none] in 0 s
+2026-12-28 11:16:49 INFO fold 2 seed 42 regex+tagger [none]: 5231 records, 21 parts computed, 0 from cache, 111 s
+2026-12-28 11:19:18 INFO tfidf: 2805 rows, C=64, thresholds {'CREDENTIAL': 0.12, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.18, 'BUSINESS_CONFIDENTIAL': 0.12}
+2026-12-28 11:19:18 INFO   built regex+tagger+tfidf [none] in 150 s
+2026-12-28 11:21:30 INFO fold 2 seed 42 regex+tagger+tfidf [none]: 5231 records, 21 parts computed, 0 from cache, 282 s
+2026-12-28 11:21:30 INFO fold 3: 2356 training, 449 inner validation, 702 test, 4754 attacked emails
+2026-12-28 11:21:33 INFO tagger: training on cuda: 2721 windows, batch 16 = 1 x 16
+2026-12-28 11:22:23 INFO tagger: epoch 1: loss 0.436 | val span-F1 0.606 (P 0.584 R 0.629) | val email macro-F1 0.644
+2026-12-28 11:23:14 INFO tagger: epoch 2: loss 0.038 | val span-F1 0.777 (P 0.796 R 0.759) | val email macro-F1 0.788
+2026-12-28 11:24:04 INFO tagger: epoch 3: loss 0.012 | val span-F1 0.816 (P 0.787 R 0.848) | val email macro-F1 0.852
+2026-12-28 11:24:54 INFO tagger: epoch 4: loss 0.005 | val span-F1 0.822 (P 0.813 R 0.831) | val email macro-F1 0.845
+2026-12-28 11:25:44 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.817 (P 0.823 R 0.812) | val email macro-F1 0.817
+2026-12-28 11:26:35 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.820 (P 0.822 R 0.819) | val email macro-F1 0.837
+2026-12-28 11:27:24 INFO tagger: epoch 7: loss 0.001 | val span-F1 0.807 (P 0.812 R 0.802) | val email macro-F1 0.819
+2026-12-28 11:27:24 INFO tagger: early stop
+2026-12-28 11:27:36 INFO   built tagger [none] in 366 s
+2026-12-28 11:29:27 INFO fold 3 seed 42 tagger [none]: 5456 records, 21 parts computed, 0 from cache, 477 s
+2026-12-28 11:29:27 INFO   built regex+tagger [none] in 0 s
+2026-12-28 11:31:24 INFO fold 3 seed 42 regex+tagger [none]: 5456 records, 21 parts computed, 0 from cache, 116 s
+2026-12-28 11:33:55 INFO tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.3, 'PERSONAL_ID': 0.22, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 11:33:55 INFO   built regex+tagger+tfidf [none] in 151 s
+2026-12-28 11:36:12 INFO fold 3 seed 42 regex+tagger+tfidf [none]: 5456 records, 21 parts computed, 0 from cache, 288 s
+2026-12-28 11:36:12 INFO fold 4: 2384 training, 424 inner validation, 699 test, 4769 attacked emails
+2026-12-28 11:36:15 INFO tagger: training on cuda: 2748 windows, batch 16 = 1 x 16
+2026-12-28 11:37:05 INFO tagger: epoch 1: loss 0.441 | val span-F1 0.695 (P 0.925 R 0.556) | val email macro-F1 0.669
+2026-12-28 11:37:56 INFO tagger: epoch 2: loss 0.040 | val span-F1 0.798 (P 0.791 R 0.805) | val email macro-F1 0.812
+2026-12-28 11:38:47 INFO tagger: epoch 3: loss 0.013 | val span-F1 0.845 (P 0.949 R 0.761) | val email macro-F1 0.806
+2026-12-28 11:39:37 INFO tagger: epoch 4: loss 0.005 | val span-F1 0.830 (P 0.881 R 0.784) | val email macro-F1 0.827
+2026-12-28 11:40:27 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.812 (P 0.769 R 0.860) | val email macro-F1 0.862
+2026-12-28 11:41:17 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.851 (P 0.888 R 0.817) | val email macro-F1 0.856
+2026-12-28 11:42:07 INFO tagger: epoch 7: loss 0.001 | val span-F1 0.844 (P 0.903 R 0.793) | val email macro-F1 0.827
+2026-12-28 11:42:58 INFO tagger: epoch 8: loss 0.001 | val span-F1 0.832 (P 0.876 R 0.793) | val email macro-F1 0.825
+2026-12-28 11:43:05 INFO   built tagger [none] in 413 s
+2026-12-28 11:44:55 INFO fold 4 seed 42 tagger [none]: 5468 records, 21 parts computed, 0 from cache, 523 s
+2026-12-28 11:44:55 INFO   built regex+tagger [none] in 0 s
+2026-12-28 11:46:50 INFO fold 4 seed 42 regex+tagger [none]: 5468 records, 21 parts computed, 0 from cache, 115 s
+2026-12-28 11:49:19 INFO tfidf: 2808 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 11:49:19 INFO   built regex+tagger+tfidf [none] in 149 s
+2026-12-28 11:51:33 INFO fold 4 seed 42 regex+tagger+tfidf [none]: 5468 records, 21 parts computed, 0 from cache, 283 s
+2026-12-28 11:51:33 INFO done: python eval/metrics.py /content/drive/MyDrive/DLP_v2_runs/final
+2026-12-28 11:51:37 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['adv'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 11:51:37 INFO detectors: detectors/registry.py
+2026-12-28 11:51:37 INFO defences: defences/registry.py
+2026-12-28 11:51:37 INFO attacks: attacks/registry.py
+2026-12-28 11:51:37 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 11:51:37 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 11:51:37 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 11:51:56 INFO tagger: training on cuda: 9512 windows, batch 16 = 1 x 16
+2026-12-28 11:54:46 INFO tagger: epoch 1: loss 0.298 | val span-F1 0.837 (P 0.851 R 0.824) | val email macro-F1 0.824
+2026-12-28 11:57:36 INFO tagger: epoch 2: loss 0.024 | val span-F1 0.809 (P 0.743 R 0.887) | val email macro-F1 0.809
+2026-12-28 12:00:23 INFO tagger: epoch 3: loss 0.005 | val span-F1 0.854 (P 0.825 R 0.885) | val email macro-F1 0.825
+2026-12-28 12:03:11 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.866 (P 0.836 R 0.898) | val email macro-F1 0.838
+2026-12-28 12:05:59 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.887 (P 0.881 R 0.892) | val email macro-F1 0.862
+2026-12-28 12:08:46 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.902 (P 0.914 R 0.890) | val email macro-F1 0.865
+2026-12-28 12:31:00 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['none'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 12:31:01 INFO detectors: detectors/registry.py
+2026-12-28 12:31:01 INFO defences: defences/registry.py
+2026-12-28 12:31:01 INFO attacks: attacks/registry.py
+2026-12-28 12:31:05 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 12:31:05 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 12:31:10 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 12:31:32 INFO (cached) tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 12:31:32 INFO fold 0 seed 42 tagger [none]: 5327 records, 0 parts computed, 21 from cache, 23 s
+2026-12-28 12:31:52 INFO (cached) tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 12:31:52 INFO fold 0 seed 42 regex+tagger [none]: 5327 records, 0 parts computed, 21 from cache, 20 s
+2026-12-28 12:32:10 INFO (cached) tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.22, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 12:32:10 INFO fold 0 seed 42 regex+tagger+tfidf [none]: 5327 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:32:11 INFO fold 1: 2386 training, 419 inner validation, 702 test, 4837 attacked emails
+2026-12-28 12:32:30 INFO (cached) tagger: training on cuda: 2735 windows, batch 16 = 1 x 16
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 1: loss 0.431 | val span-F1 0.560 (P 0.756 R 0.444) | val email macro-F1 0.538
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 2: loss 0.038 | val span-F1 0.760 (P 0.826 R 0.704) | val email macro-F1 0.770
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 3: loss 0.011 | val span-F1 0.780 (P 0.798 R 0.762) | val email macro-F1 0.810
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 4: loss 0.003 | val span-F1 0.828 (P 0.814 R 0.843) | val email macro-F1 0.855
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 5: loss 0.002 | val span-F1 0.799 (P 0.805 R 0.794) | val email macro-F1 0.818
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 6: loss 0.001 | val span-F1 0.825 (P 0.856 R 0.796) | val email macro-F1 0.838
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 7: loss 0.001 | val span-F1 0.840 (P 0.872 R 0.809) | val email macro-F1 0.831
+2026-12-28 12:32:30 INFO (cached) tagger: epoch 8: loss 0.001 | val span-F1 0.814 (P 0.822 R 0.807) | val email macro-F1 0.833
+2026-12-28 12:32:30 INFO fold 1 seed 42 tagger [none]: 5539 records, 0 parts computed, 21 from cache, 19 s
+2026-12-28 12:32:49 INFO fold 1 seed 42 regex+tagger [none]: 5539 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:33:07 INFO (cached) tfidf: 2805 rows, C=8, thresholds {'CREDENTIAL': 0.24, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 12:33:07 INFO fold 1 seed 42 regex+tagger+tfidf [none]: 5539 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:33:08 INFO fold 2: 2382 training, 423 inner validation, 702 test, 4529 attacked emails
+2026-12-28 12:33:26 INFO (cached) tagger: training on cuda: 2733 windows, batch 16 = 1 x 16
+2026-12-28 12:33:26 INFO (cached) tagger: epoch 1: loss 0.430 | val span-F1 0.638 (P 0.732 R 0.565) | val email macro-F1 0.631
+2026-12-28 12:33:26 INFO (cached) tagger: epoch 2: loss 0.036 | val span-F1 0.806 (P 0.813 R 0.799) | val email macro-F1 0.818
+2026-12-28 12:33:26 INFO (cached) tagger: epoch 3: loss 0.011 | val span-F1 0.786 (P 0.799 R 0.774) | val email macro-F1 0.850
+2026-12-28 12:33:26 INFO (cached) tagger: epoch 4: loss 0.004 | val span-F1 0.791 (P 0.774 R 0.808) | val email macro-F1 0.850
+2026-12-28 12:33:26 INFO (cached) tagger: epoch 5: loss 0.002 | val span-F1 0.764 (P 0.692 R 0.854) | val email macro-F1 0.838
+2026-12-28 12:33:26 INFO (cached) tagger: early stop
+2026-12-28 12:33:26 INFO fold 2 seed 42 tagger [none]: 5231 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:33:44 INFO fold 2 seed 42 regex+tagger [none]: 5231 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:34:03 INFO (cached) tfidf: 2805 rows, C=64, thresholds {'CREDENTIAL': 0.12, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.18, 'BUSINESS_CONFIDENTIAL': 0.12}
+2026-12-28 12:34:03 INFO fold 2 seed 42 regex+tagger+tfidf [none]: 5231 records, 0 parts computed, 21 from cache, 19 s
+2026-12-28 12:34:04 INFO fold 3: 2356 training, 449 inner validation, 702 test, 4754 attacked emails
+2026-12-28 12:34:22 INFO (cached) tagger: training on cuda: 2721 windows, batch 16 = 1 x 16
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 1: loss 0.436 | val span-F1 0.606 (P 0.584 R 0.629) | val email macro-F1 0.644
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 2: loss 0.038 | val span-F1 0.777 (P 0.796 R 0.759) | val email macro-F1 0.788
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 3: loss 0.012 | val span-F1 0.816 (P 0.787 R 0.848) | val email macro-F1 0.852
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 4: loss 0.005 | val span-F1 0.822 (P 0.813 R 0.831) | val email macro-F1 0.845
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 5: loss 0.002 | val span-F1 0.817 (P 0.823 R 0.812) | val email macro-F1 0.817
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 6: loss 0.001 | val span-F1 0.820 (P 0.822 R 0.819) | val email macro-F1 0.837
+2026-12-28 12:34:22 INFO (cached) tagger: epoch 7: loss 0.001 | val span-F1 0.807 (P 0.812 R 0.802) | val email macro-F1 0.819
+2026-12-28 12:34:22 INFO (cached) tagger: early stop
+2026-12-28 12:34:22 INFO fold 3 seed 42 tagger [none]: 5456 records, 0 parts computed, 21 from cache, 19 s
+2026-12-28 12:34:40 INFO fold 3 seed 42 regex+tagger [none]: 5456 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:34:58 INFO (cached) tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.3, 'PERSONAL_ID': 0.22, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 12:34:58 INFO fold 3 seed 42 regex+tagger+tfidf [none]: 5456 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:34:59 INFO fold 4: 2384 training, 424 inner validation, 699 test, 4769 attacked emails
+2026-12-28 12:35:26 INFO (cached) tagger: training on cuda: 2748 windows, batch 16 = 1 x 16
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 1: loss 0.441 | val span-F1 0.695 (P 0.925 R 0.556) | val email macro-F1 0.669
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 2: loss 0.040 | val span-F1 0.798 (P 0.791 R 0.805) | val email macro-F1 0.812
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 3: loss 0.013 | val span-F1 0.845 (P 0.949 R 0.761) | val email macro-F1 0.806
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 4: loss 0.005 | val span-F1 0.830 (P 0.881 R 0.784) | val email macro-F1 0.827
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 5: loss 0.002 | val span-F1 0.812 (P 0.769 R 0.860) | val email macro-F1 0.862
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 6: loss 0.001 | val span-F1 0.851 (P 0.888 R 0.817) | val email macro-F1 0.856
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 7: loss 0.001 | val span-F1 0.844 (P 0.903 R 0.793) | val email macro-F1 0.827
+2026-12-28 12:35:26 INFO (cached) tagger: epoch 8: loss 0.001 | val span-F1 0.832 (P 0.876 R 0.793) | val email macro-F1 0.825
+2026-12-28 12:35:26 INFO fold 4 seed 42 tagger [none]: 5468 records, 0 parts computed, 21 from cache, 27 s
+2026-12-28 12:35:44 INFO fold 4 seed 42 regex+tagger [none]: 5468 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:36:02 INFO (cached) tfidf: 2808 rows, C=16, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 12:36:02 INFO fold 4 seed 42 regex+tagger+tfidf [none]: 5468 records, 0 parts computed, 21 from cache, 18 s
+2026-12-28 12:36:02 INFO done: python eval/metrics.py /content/drive/MyDrive/DLP_v2_runs/final
+2026-12-28 12:36:03 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['adv'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 12:36:03 INFO detectors: detectors/registry.py
+2026-12-28 12:36:03 INFO defences: defences/registry.py
+2026-12-28 12:36:03 INFO attacks: attacks/registry.py
+2026-12-28 12:36:03 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 12:36:03 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 12:36:03 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 12:36:35 INFO tagger: training on cuda: 9512 windows, batch 16 = 1 x 16
+2026-12-28 12:38:59 INFO tagger: epoch 1: loss 0.298 | val span-F1 0.816 (P 0.832 R 0.800) | val email macro-F1 0.825
+2026-12-28 12:41:25 INFO tagger: epoch 2: loss 0.024 | val span-F1 0.808 (P 0.774 R 0.847) | val email macro-F1 0.826
+2026-12-28 12:43:50 INFO tagger: epoch 3: loss 0.006 | val span-F1 0.871 (P 0.864 R 0.879) | val email macro-F1 0.872
+2026-12-28 12:46:15 INFO tagger: epoch 4: loss 0.003 | val span-F1 0.863 (P 0.841 R 0.887) | val email macro-F1 0.854
+2026-12-28 12:48:42 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.873 (P 0.861 R 0.884) | val email macro-F1 0.878
+2026-12-28 12:51:06 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.866 (P 0.856 R 0.877) | val email macro-F1 0.850
+2026-12-28 12:53:31 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.863 (P 0.839 R 0.889) | val email macro-F1 0.858
+2026-12-28 12:55:55 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.880 (P 0.871 R 0.889) | val email macro-F1 0.869
+2026-12-28 12:56:06 INFO   built tagger [adv] in 1203 s
+2026-12-28 12:57:46 INFO fold 0 seed 42 tagger [adv]: 5327 records, 21 parts computed, 0 from cache, 1303 s
+2026-12-28 12:57:55 INFO   built regex+tagger [adv] in 9 s
+2026-12-28 12:59:42 INFO fold 0 seed 42 regex+tagger [adv]: 5327 records, 21 parts computed, 0 from cache, 116 s
+2026-12-28 13:08:00 INFO tfidf: 9492 rows, C=4, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 13:08:00 INFO   built regex+tagger+tfidf [adv] in 498 s
+2026-12-28 13:10:12 INFO fold 0 seed 42 regex+tagger+tfidf [adv]: 5327 records, 21 parts computed, 0 from cache, 630 s
+2026-12-28 13:10:12 INFO fold 1: 2386 training, 419 inner validation, 702 test, 4837 attacked emails
+2026-12-28 13:10:28 INFO tagger: training on cuda: 9160 windows, batch 16 = 1 x 16
+2026-12-28 13:12:52 INFO tagger: epoch 1: loss 0.298 | val span-F1 0.810 (P 0.839 R 0.782) | val email macro-F1 0.773
+2026-12-28 13:15:16 INFO tagger: epoch 2: loss 0.023 | val span-F1 0.858 (P 0.828 R 0.890) | val email macro-F1 0.823
+2026-12-28 13:17:40 INFO tagger: epoch 3: loss 0.005 | val span-F1 0.858 (P 0.829 R 0.888) | val email macro-F1 0.817
+2026-12-28 13:20:03 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.860 (P 0.833 R 0.890) | val email macro-F1 0.832
+2026-12-28 13:22:26 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.847 (P 0.814 R 0.883) | val email macro-F1 0.824
+2026-12-28 13:24:49 INFO tagger: epoch 6: loss 0.000 | val span-F1 0.863 (P 0.849 R 0.877) | val email macro-F1 0.821
+2026-12-28 13:27:13 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.861 (P 0.831 R 0.893) | val email macro-F1 0.847
+2026-12-28 13:29:37 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.872 (P 0.850 R 0.895) | val email macro-F1 0.859
+2026-12-28 13:29:41 INFO   built tagger [adv] in 1168 s
+2026-12-28 13:31:22 INFO fold 1 seed 42 tagger [adv]: 5539 records, 21 parts computed, 0 from cache, 1270 s
+2026-12-28 13:31:29 INFO   built regex+tagger [adv] in 7 s
+2026-12-28 13:33:19 INFO fold 1 seed 42 regex+tagger [adv]: 5539 records, 21 parts computed, 0 from cache, 117 s
+2026-12-28 13:41:23 INFO tfidf: 9377 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 13:41:23 INFO   built regex+tagger+tfidf [adv] in 484 s
+2026-12-28 13:43:40 INFO fold 1 seed 42 regex+tagger+tfidf [adv]: 5539 records, 21 parts computed, 0 from cache, 621 s
+2026-12-28 13:43:40 INFO fold 2: 2382 training, 423 inner validation, 702 test, 4529 attacked emails
+2026-12-28 13:43:56 INFO tagger: training on cuda: 9141 windows, batch 16 = 1 x 16
+2026-12-28 13:46:19 INFO tagger: epoch 1: loss 0.306 | val span-F1 0.814 (P 0.873 R 0.762) | val email macro-F1 0.726
+2026-12-28 13:48:43 INFO tagger: epoch 2: loss 0.026 | val span-F1 0.845 (P 0.811 R 0.882) | val email macro-F1 0.821
+2026-12-28 13:51:06 INFO tagger: epoch 3: loss 0.006 | val span-F1 0.812 (P 0.720 R 0.930) | val email macro-F1 0.840
+2026-12-28 13:53:29 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.879 (P 0.844 R 0.918) | val email macro-F1 0.863
+2026-12-28 13:55:51 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.889 (P 0.857 R 0.924) | val email macro-F1 0.870
+2026-12-28 13:58:13 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.828 (P 0.756 R 0.915) | val email macro-F1 0.847
+2026-12-28 14:00:35 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.886 (P 0.843 R 0.935) | val email macro-F1 0.877
+2026-12-28 14:02:58 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.896 (P 0.860 R 0.936) | val email macro-F1 0.884
+2026-12-28 14:03:11 INFO   built tagger [adv] in 1171 s
+2026-12-28 14:04:47 INFO fold 2 seed 42 tagger [adv]: 5231 records, 21 parts computed, 0 from cache, 1267 s
+2026-12-28 14:04:55 INFO   built regex+tagger [adv] in 8 s
+2026-12-28 14:06:39 INFO fold 2 seed 42 regex+tagger [adv]: 5231 records, 21 parts computed, 0 from cache, 112 s
+2026-12-28 14:14:52 INFO tfidf: 9416 rows, C=8, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.2, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 14:14:52 INFO   built regex+tagger+tfidf [adv] in 493 s
+2026-12-28 14:17:02 INFO fold 2 seed 42 regex+tagger+tfidf [adv]: 5231 records, 21 parts computed, 0 from cache, 623 s
+2026-12-28 14:17:02 INFO fold 3: 2356 training, 449 inner validation, 702 test, 4754 attacked emails
+2026-12-28 14:17:19 INFO tagger: training on cuda: 8972 windows, batch 16 = 1 x 16
+2026-12-28 14:19:43 INFO tagger: epoch 1: loss 0.302 | val span-F1 0.767 (P 0.782 R 0.753) | val email macro-F1 0.729
+2026-12-28 14:22:09 INFO tagger: epoch 2: loss 0.023 | val span-F1 0.834 (P 0.790 R 0.883) | val email macro-F1 0.820
+2026-12-28 14:24:33 INFO tagger: epoch 3: loss 0.006 | val span-F1 0.847 (P 0.781 R 0.924) | val email macro-F1 0.828
+2026-12-28 14:26:58 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.845 (P 0.785 R 0.915) | val email macro-F1 0.821
+2026-12-28 14:29:21 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.850 (P 0.820 R 0.882) | val email macro-F1 0.820
+2026-12-28 14:31:45 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.867 (P 0.821 R 0.919) | val email macro-F1 0.856
+2026-12-28 14:34:08 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.853 (P 0.807 R 0.904) | val email macro-F1 0.837
+2026-12-28 14:36:30 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.854 (P 0.810 R 0.903) | val email macro-F1 0.842
+2026-12-28 14:36:34 INFO   built tagger [adv] in 1172 s
+2026-12-28 14:38:17 INFO fold 3 seed 42 tagger [adv]: 5456 records, 21 parts computed, 0 from cache, 1275 s
+2026-12-28 14:38:24 INFO   built regex+tagger [adv] in 7 s
+2026-12-28 14:40:17 INFO fold 3 seed 42 regex+tagger [adv]: 5456 records, 21 parts computed, 0 from cache, 119 s
+2026-12-28 14:48:35 INFO tfidf: 9342 rows, C=4, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 14:48:35 INFO   built regex+tagger+tfidf [adv] in 498 s
+2026-12-28 14:50:58 INFO fold 3 seed 42 regex+tagger+tfidf [adv]: 5456 records, 21 parts computed, 0 from cache, 642 s
+2026-12-28 14:50:58 INFO fold 4: 2384 training, 424 inner validation, 699 test, 4769 attacked emails
+2026-12-28 14:51:13 INFO tagger: training on cuda: 9160 windows, batch 16 = 1 x 16
+2026-12-28 14:53:37 INFO tagger: epoch 1: loss 0.303 | val span-F1 0.802 (P 0.883 R 0.735) | val email macro-F1 0.678
+2026-12-28 14:56:00 INFO tagger: epoch 2: loss 0.027 | val span-F1 0.814 (P 0.745 R 0.896) | val email macro-F1 0.778
+2026-12-28 14:58:22 INFO tagger: epoch 3: loss 0.007 | val span-F1 0.845 (P 0.805 R 0.889) | val email macro-F1 0.821
+2026-12-28 15:00:45 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.857 (P 0.841 R 0.874) | val email macro-F1 0.797
+2026-12-28 15:03:09 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.867 (P 0.859 R 0.875) | val email macro-F1 0.818
+2026-12-28 15:05:33 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.893 (P 0.873 R 0.915) | val email macro-F1 0.852
+2026-12-28 15:07:57 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.873 (P 0.857 R 0.889) | val email macro-F1 0.814
+2026-12-28 15:10:21 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.876 (P 0.861 R 0.891) | val email macro-F1 0.826
+2026-12-28 15:10:30 INFO   built tagger [adv] in 1171 s
+2026-12-28 15:12:09 INFO fold 4 seed 42 tagger [adv]: 5468 records, 21 parts computed, 0 from cache, 1271 s
+2026-12-28 15:12:18 INFO   built regex+tagger [adv] in 8 s
+2026-12-28 15:14:04 INFO fold 4 seed 42 regex+tagger [adv]: 5468 records, 21 parts computed, 0 from cache, 115 s
+2026-12-28 15:22:07 INFO tfidf: 9401 rows, C=8, thresholds {'CREDENTIAL': 0.16, 'FINANCIAL': 0.2, 'PERSONAL_ID': 0.26, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 15:22:07 INFO   built regex+tagger+tfidf [adv] in 483 s
+2026-12-28 15:24:33 INFO fold 4 seed 42 regex+tagger+tfidf [adv]: 5468 records, 21 parts computed, 0 from cache, 629 s
+2026-12-28 15:24:33 INFO done: python eval/metrics.py /content/drive/MyDrive/DLP_v2_runs/final
+2026-12-28 15:24:38 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['norm'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 15:24:38 INFO detectors: detectors/registry.py
+2026-12-28 15:24:38 INFO defences: defences/registry.py
+2026-12-28 15:24:38 INFO attacks: attacks/registry.py
+2026-12-28 15:24:38 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 15:24:38 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 15:24:39 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 15:24:49 INFO tagger: training on cuda: 2812 windows, batch 16 = 1 x 16
+2026-12-28 15:25:34 INFO tagger: epoch 1: loss 0.429 | val span-F1 0.632 (P 0.717 R 0.565) | val email macro-F1 0.713
+2026-12-28 15:26:18 INFO tagger: epoch 2: loss 0.036 | val span-F1 0.817 (P 0.849 R 0.788) | val email macro-F1 0.845
+2026-12-28 15:27:02 INFO tagger: epoch 3: loss 0.012 | val span-F1 0.838 (P 0.860 R 0.817) | val email macro-F1 0.874
+2026-12-28 15:27:45 INFO tagger: epoch 4: loss 0.005 | val span-F1 0.877 (P 0.895 R 0.860) | val email macro-F1 0.884
+2026-12-28 15:28:29 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.865 (P 0.892 R 0.839) | val email macro-F1 0.874
+2026-12-28 15:29:13 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.858 (P 0.863 R 0.853) | val email macro-F1 0.889
+2026-12-28 15:29:56 INFO tagger: epoch 7: loss 0.001 | val span-F1 0.885 (P 0.911 R 0.861) | val email macro-F1 0.905
+2026-12-28 15:30:40 INFO tagger: epoch 8: loss 0.001 | val span-F1 0.888 (P 0.918 R 0.859) | val email macro-F1 0.907
+2026-12-28 15:30:43 INFO   built tagger [norm] in 365 s
+2026-12-28 15:32:28 INFO fold 0 seed 42 tagger [norm]: 5327 records, 21 parts computed, 0 from cache, 470 s
+2026-12-28 15:32:28 INFO   built regex+tagger [norm] in 0 s
+2026-12-28 15:34:22 INFO fold 0 seed 42 regex+tagger [norm]: 5327 records, 21 parts computed, 0 from cache, 114 s
+--- log of the GPU part (all, started 2026-12-28T18:52:18+00:00)
+2026-12-28 15:58:05 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['none'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 15:58:05 INFO detectors: detectors/registry.py
+2026-12-28 15:58:05 INFO defences: defences/registry.py
+2026-12-28 15:58:05 INFO attacks: attacks/registry.py
+2026-12-28 15:58:16 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 15:58:16 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 15:58:16 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 15:58:22 INFO tagger: loaded roberta_3806964b32806efeded5
+2026-12-28 15:58:22 INFO   built tagger [none] in 6 s
+2026-12-28 15:59:50 INFO fold 0 seed 42 tagger [none]: 5327 records, 20 parts computed, 1 from cache, 94 s
+2026-12-28 15:59:50 INFO   built regex+tagger [none] in 0 s
+2026-12-28 16:01:37 INFO fold 0 seed 42 regex+tagger [none]: 5327 records, 21 parts computed, 0 from cache, 107 s
+2026-12-28 16:04:11 INFO tfidf: 2805 rows, C=16, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.22, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.16}
+2026-12-28 16:04:11 INFO   built regex+tagger+tfidf [none] in 154 s
+2026-12-28 16:08:17 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['norm+adv'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 16:08:17 INFO detectors: detectors/registry.py
+2026-12-28 16:08:17 INFO defences: defences/registry.py
+2026-12-28 16:08:17 INFO attacks: attacks/registry.py
+2026-12-28 16:08:17 WARNING attack M1 : no email to score (0 need judging)
+2026-12-28 16:08:17 WARNING attack M2 : no email to score (0 need judging)
+2026-12-28 16:08:17 INFO fold 0: 2451 training, 354 inner validation, 702 test, 4625 attacked emails
+2026-12-28 16:08:32 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 16:08:44 INFO tagger: training on cuda: 9369 windows, batch 16 = 1 x 16
+2026-12-28 16:11:03 INFO tagger: epoch 1: loss 0.267 | val span-F1 0.790 (P 0.778 R 0.802) | val email macro-F1 0.848
+2026-12-28 16:13:29 INFO tagger: epoch 2: loss 0.018 | val span-F1 0.792 (P 0.754 R 0.834) | val email macro-F1 0.868
+2026-12-28 16:15:56 INFO tagger: epoch 3: loss 0.005 | val span-F1 0.863 (P 0.885 R 0.842) | val email macro-F1 0.881
+2026-12-28 16:18:23 INFO tagger: epoch 4: loss 0.003 | val span-F1 0.836 (P 0.842 R 0.830) | val email macro-F1 0.896
+2026-12-28 16:20:49 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.836 (P 0.866 R 0.809) | val email macro-F1 0.878
+2026-12-28 16:23:15 INFO tagger: epoch 6: loss 0.000 | val span-F1 0.856 (P 0.877 R 0.836) | val email macro-F1 0.890
+2026-12-28 16:23:15 INFO tagger: early stop
+2026-12-28 16:23:25 INFO   built tagger [norm+adv] in 908 s
+2026-12-28 16:25:06 INFO fold 0 seed 42 tagger [norm+adv]: 5327 records, 21 parts computed, 0 from cache, 1009 s
+2026-12-28 16:25:21 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 16:25:21 INFO   built regex+tagger [norm+adv] in 16 s
+2026-12-28 16:27:09 INFO fold 0 seed 42 regex+tagger [norm+adv]: 5327 records, 21 parts computed, 0 from cache, 123 s
+2026-12-28 16:27:24 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 16:35:18 INFO tfidf: 9422 rows, C=4, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 16:35:18 INFO   built regex+tagger+tfidf [norm+adv] in 489 s
+2026-12-28 16:37:29 INFO fold 0 seed 42 regex+tagger+tfidf [norm+adv]: 5327 records, 21 parts computed, 0 from cache, 621 s
+2026-12-28 16:37:29 INFO fold 1: 2386 training, 419 inner validation, 702 test, 4837 attacked emails
+2026-12-28 16:37:45 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 16:37:51 INFO tagger: training on cuda: 9002 windows, batch 16 = 1 x 16
+2026-12-28 16:40:13 INFO tagger: epoch 1: loss 0.273 | val span-F1 0.771 (P 0.819 R 0.728) | val email macro-F1 0.774
+2026-12-28 16:42:38 INFO tagger: epoch 2: loss 0.019 | val span-F1 0.759 (P 0.733 R 0.787) | val email macro-F1 0.799
+2026-12-28 16:45:02 INFO tagger: epoch 3: loss 0.006 | val span-F1 0.793 (P 0.820 R 0.768) | val email macro-F1 0.819
+2026-12-28 16:47:27 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.797 (P 0.798 R 0.797) | val email macro-F1 0.822
+2026-12-28 16:49:52 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.797 (P 0.800 R 0.793) | val email macro-F1 0.835
+2026-12-28 16:52:16 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.807 (P 0.830 R 0.785) | val email macro-F1 0.833
+2026-12-28 16:54:41 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.828 (P 0.841 R 0.816) | val email macro-F1 0.849
+2026-12-28 16:57:07 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.831 (P 0.835 R 0.827) | val email macro-F1 0.849
+2026-12-28 16:57:18 INFO   built tagger [norm+adv] in 1189 s
+2026-12-28 16:59:01 INFO fold 1 seed 42 tagger [norm+adv]: 5539 records, 21 parts computed, 0 from cache, 1291 s
+2026-12-28 16:59:16 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 16:59:16 INFO   built regex+tagger [norm+adv] in 15 s
+2026-12-28 17:01:05 INFO fold 1 seed 42 regex+tagger [norm+adv]: 5539 records, 21 parts computed, 0 from cache, 124 s
+2026-12-28 17:01:20 INFO norm+adv: 70 rows left out of training (span not found after normalising)
+2026-12-28 17:09:19 INFO tfidf: 9307 rows, C=8, thresholds {'CREDENTIAL': 0.18, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.2, 'BUSINESS_CONFIDENTIAL': 0.18}
+2026-12-28 17:09:20 INFO   built regex+tagger+tfidf [norm+adv] in 495 s
+2026-12-28 17:11:33 INFO fold 1 seed 42 regex+tagger+tfidf [norm+adv]: 5539 records, 21 parts computed, 0 from cache, 628 s
+2026-12-28 17:11:33 INFO fold 2: 2382 training, 423 inner validation, 702 test, 4529 attacked emails
+2026-12-28 17:11:48 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 17:11:54 INFO tagger: training on cuda: 8990 windows, batch 16 = 1 x 16
+2026-12-28 17:14:15 INFO tagger: epoch 1: loss 0.276 | val span-F1 0.800 (P 0.845 R 0.759) | val email macro-F1 0.810
+2026-12-28 17:16:39 INFO tagger: epoch 2: loss 0.020 | val span-F1 0.832 (P 0.810 R 0.855) | val email macro-F1 0.843
+2026-12-28 17:19:03 INFO tagger: epoch 3: loss 0.005 | val span-F1 0.846 (P 0.865 R 0.827) | val email macro-F1 0.835
+2026-12-28 17:21:27 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.810 (P 0.829 R 0.791) | val email macro-F1 0.843
+2026-12-28 17:23:51 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.834 (P 0.802 R 0.868) | val email macro-F1 0.863
+2026-12-28 17:26:15 INFO tagger: epoch 6: loss 0.000 | val span-F1 0.851 (P 0.821 R 0.883) | val email macro-F1 0.875
+2026-12-28 17:28:39 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.857 (P 0.830 R 0.886) | val email macro-F1 0.871
+2026-12-28 17:31:04 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.868 (P 0.843 R 0.893) | val email macro-F1 0.880
+2026-12-28 17:31:13 INFO   built tagger [norm+adv] in 1180 s
+2026-12-28 17:32:51 INFO fold 2 seed 42 tagger [norm+adv]: 5231 records, 21 parts computed, 0 from cache, 1278 s
+2026-12-28 17:33:06 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 17:33:06 INFO   built regex+tagger [norm+adv] in 15 s
+2026-12-28 17:34:50 INFO fold 2 seed 42 regex+tagger [norm+adv]: 5231 records, 21 parts computed, 0 from cache, 119 s
+2026-12-28 17:35:05 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 17:43:08 INFO tfidf: 9344 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.24, 'PERSONAL_ID': 0.24, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 17:43:08 INFO   built regex+tagger+tfidf [norm+adv] in 498 s
+2026-12-28 17:45:15 INFO fold 2 seed 42 regex+tagger+tfidf [norm+adv]: 5231 records, 21 parts computed, 0 from cache, 624 s
+2026-12-28 17:45:15 INFO fold 3: 2356 training, 449 inner validation, 702 test, 4754 attacked emails
+2026-12-28 17:45:30 INFO norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 17:45:36 INFO tagger: training on cuda: 8828 windows, batch 16 = 1 x 16
+2026-12-28 17:47:59 INFO tagger: epoch 1: loss 0.278 | val span-F1 0.678 (P 0.652 R 0.707) | val email macro-F1 0.678
+2026-12-28 17:50:24 INFO tagger: epoch 2: loss 0.020 | val span-F1 0.804 (P 0.779 R 0.829) | val email macro-F1 0.825
+2026-12-28 17:52:48 INFO tagger: epoch 3: loss 0.005 | val span-F1 0.827 (P 0.804 R 0.851) | val email macro-F1 0.839
+2026-12-28 17:55:11 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.810 (P 0.792 R 0.828) | val email macro-F1 0.833
+2026-12-28 17:57:35 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.843 (P 0.795 R 0.897) | val email macro-F1 0.864
+2026-12-28 17:59:59 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.820 (P 0.756 R 0.896) | val email macro-F1 0.851
+2026-12-28 18:02:22 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.825 (P 0.757 R 0.907) | val email macro-F1 0.859
+2026-12-28 18:04:45 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.833 (P 0.771 R 0.906) | val email macro-F1 0.867
+2026-12-28 18:04:45 INFO tagger: early stop
+2026-12-28 18:04:52 INFO   built tagger [norm+adv] in 1178 s
+2026-12-28 18:06:34 INFO fold 3 seed 42 tagger [norm+adv]: 5456 records, 21 parts computed, 0 from cache, 1279 s
+2026-12-28 18:06:49 INFO norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 18:06:49 INFO   built regex+tagger [norm+adv] in 15 s
+2026-12-28 18:08:36 INFO fold 3 seed 42 regex+tagger [norm+adv]: 5456 records, 21 parts computed, 0 from cache, 122 s
+2026-12-28 18:08:52 INFO norm+adv: 61 rows left out of training (span not found after normalising)
+2026-12-28 18:16:26 INFO tfidf: 9281 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.32, 'PERSONAL_ID': 0.3, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 18:16:26 INFO   built regex+tagger+tfidf [norm+adv] in 470 s
+2026-12-28 18:18:37 INFO fold 3 seed 42 regex+tagger+tfidf [norm+adv]: 5456 records, 21 parts computed, 0 from cache, 601 s
+2026-12-28 18:18:37 INFO fold 4: 2384 training, 424 inner validation, 699 test, 4769 attacked emails
+2026-12-28 18:18:52 INFO norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 18:18:58 INFO tagger: training on cuda: 9013 windows, batch 16 = 1 x 16
+2026-12-28 18:21:20 INFO tagger: epoch 1: loss 0.279 | val span-F1 0.745 (P 0.794 R 0.703) | val email macro-F1 0.731
+2026-12-28 18:23:45 INFO tagger: epoch 2: loss 0.021 | val span-F1 0.783 (P 0.750 R 0.821) | val email macro-F1 0.805
+2026-12-28 18:26:11 INFO tagger: epoch 3: loss 0.006 | val span-F1 0.774 (P 0.736 R 0.815) | val email macro-F1 0.827
+2026-12-28 18:28:37 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.811 (P 0.789 R 0.835) | val email macro-F1 0.816
+2026-12-28 18:31:02 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.798 (P 0.769 R 0.830) | val email macro-F1 0.818
+2026-12-28 18:33:27 INFO tagger: epoch 6: loss 0.000 | val span-F1 0.789 (P 0.742 R 0.841) | val email macro-F1 0.828
+2026-12-28 18:35:51 INFO tagger: epoch 7: loss 0.000 | val span-F1 0.822 (P 0.842 R 0.803) | val email macro-F1 0.814
+2026-12-28 18:38:16 INFO tagger: epoch 8: loss 0.000 | val span-F1 0.816 (P 0.814 R 0.817) | val email macro-F1 0.825
+2026-12-28 18:38:29 INFO   built tagger [norm+adv] in 1192 s
+2026-12-28 18:40:09 INFO fold 4 seed 42 tagger [norm+adv]: 5468 records, 21 parts computed, 0 from cache, 1293 s
+2026-12-28 18:40:24 INFO norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 18:40:24 INFO   built regex+tagger [norm+adv] in 15 s
+2026-12-28 18:42:11 INFO fold 4 seed 42 regex+tagger [norm+adv]: 5468 records, 21 parts computed, 0 from cache, 122 s
+2026-12-28 18:42:26 INFO norm+adv: 63 rows left out of training (span not found after normalising)
+2026-12-28 18:50:04 INFO tfidf: 9338 rows, C=2, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.28, 'PERSONAL_ID': 0.28, 'BUSINESS_CONFIDENTIAL': 0.22}
+2026-12-28 18:50:04 INFO   built regex+tagger+tfidf [norm+adv] in 473 s
+2026-12-28 18:52:15 INFO fold 4 seed 42 regex+tagger+tfidf [norm+adv]: 5468 records, 21 parts computed, 0 from cache, 604 s
+2026-12-28 18:52:15 INFO done: python eval/metrics.py /content/drive/MyDrive/DLP_v2_runs/final
+2026-12-28 18:52:18 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['none', 'norm', 'adv', 'norm+adv'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 18:52:18 INFO detectors: detectors/registry.py
+2026-12-28 18:52:18 INFO defences: defences/registry.py
+2026-12-28 18:52:18 INFO attacks: attacks/registry.py
+2026-12-28 18:52:18 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-28 18:52:28 INFO tagger: training on cuda: 3405 windows, batch 16 = 1 x 16
+2026-12-28 18:53:22 INFO tagger: epoch 1: loss 0.388 | val span-F1 0.751 (P 0.828 R 0.688) | val email macro-F1 0.781
+2026-12-28 18:54:17 INFO tagger: epoch 2: loss 0.034 | val span-F1 0.862 (P 0.892 R 0.834) | val email macro-F1 0.892
+2026-12-28 18:55:12 INFO tagger: epoch 3: loss 0.009 | val span-F1 0.826 (P 0.844 R 0.810) | val email macro-F1 0.873
+2026-12-28 18:56:07 INFO tagger: epoch 4: loss 0.004 | val span-F1 0.855 (P 0.888 R 0.824) | val email macro-F1 0.879
+2026-12-28 18:57:03 INFO tagger: epoch 5: loss 0.002 | val span-F1 0.854 (P 0.860 R 0.848) | val email macro-F1 0.901
+2026-12-28 18:57:03 INFO tagger: early stop
+2026-12-28 18:57:10 INFO   built tagger [none] in 292 s
+2026-12-28 18:58:28 INFO external seed 42 tagger [none]: 2000 records, 1 parts computed, 0 from cache, 370 s
+2026-12-28 18:58:28 INFO   built regex+tagger [none] in 0 s
+2026-12-28 18:59:51 INFO external seed 42 regex+tagger [none]: 2000 records, 1 parts computed, 0 from cache, 82 s
