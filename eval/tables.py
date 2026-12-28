@@ -502,12 +502,21 @@ def state(config, t, hand):
     for name, what in (("attacks", "attacks"), ("adaptive", "the adaptive attack"), ("external", "the external set")):
         if name not in t:
             notes.append(f"No results for {what}.")
-    seeds = int(t["clean_cv"].n_seeds.min())
-    if seeds < 3:
-        notes.append(f"Only {seeds} of 3 seeds.")
+    for r in t["clean_cv"].drop_duplicates("pipeline").itertuples():
+        lowest, planned = int(t["clean_cv"].n_seeds[t["clean_cv"].pipeline == r.pipeline].min()), 1 if "tagger" in r.pipeline else 3
+        if lowest < planned:
+            notes.append(f"Only {lowest} of {planned} seeds for {r.pipeline}.")
     if config.get("defences_frozen", {}).get("status") != "same":
         notes.append("The defence code is not that of the tag defences-frozen.")
     return notes
+
+
+def seed_note(table, t):
+    """Under every table with a tagger that was trained once only (GPU time): the reader must not take the interval for more."""
+    one = [NAMES.get(p, p) for p in ORDER if "tagger" in p and (t["clean_cv"].n_seeds[t["clean_cv"].pipeline == p] == 1).any()]
+    shown = [p for p in one if any(row.get("Pipeline") == p for row in table.rows)]
+    if shown:
+        table.notes.append(f"{', '.join(shown)}: one training seed, so the interval does not cover the variation between training runs.")
 
 
 def write(tables, folder, notes, source):
@@ -559,6 +568,7 @@ def main(run, out=None, hand_file=ROOT / "data/v2/hand_check/summary.json", say=
         if x.name == "R8":
             n = f"template in v1, cluster in v2 ({data.group_id.nunique():,} clusters)"
         x.caption = caption(x, n)
+        seed_note(x, t)
 
     notes = state(config, t, hand)
     out = Path(out) if out else run / "export" if notes else HERE

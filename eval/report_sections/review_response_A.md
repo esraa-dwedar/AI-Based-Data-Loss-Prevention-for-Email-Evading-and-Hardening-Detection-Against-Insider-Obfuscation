@@ -30,12 +30,12 @@ Its false-alarm rate is **[TO FILL: false_alarms.regex+tagger.none.real_negative
 **[TO FILL: false_alarms.regex+tagger.none.lookalike.enron_injected]** on look-alikes (Table R2). We no longer remove real emails that look
 sensitive. The synthetic everyday emails of v1 were replaced by real ones, so they have no row of their own. One weakness
 remains: at this precision, most alarms would still be false. **Point 7, the cost of hardening.** The review asked for cross-validation of the hardened settings, several seeds, and a direct
-test of `norm+adv` against `adv`. All four settings now run on the same folds with 3 seeds and are compared by
+test of `norm+adv` against `adv`. All four settings now run on the same folds and are compared by
 paired tests (Table R5). For Regex + tagger, adversarial training changed the clean detection rate by
 **[TO FILL: cost.regex+tagger.adv-none.tpr]**, which is **[TO FILL: cost.regex+tagger.adv-none.tpr.verdict]**. On the held-out attacks, `norm+adv`
 differed from `adv` by **[TO FILL: cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1]**, which is
-**[TO FILL: cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1.verdict]**. One weakness remains: the attacked training copies are
-the same for every seed, so the spread over seeds is probably somewhat too small.
+**[TO FILL: cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1.verdict]**. One weakness remains: our GPU time allowed
+only one training seed for the tagger, so the variation between training runs is not measured.
 
 **Statistics.** The review noted that a percentile bootstrap over so few clusters gives intervals that are too narrow, and that
 the TF-IDF settings lay at the edge of their grid. We now use a two-stage cluster bootstrap, a permutation test over whole

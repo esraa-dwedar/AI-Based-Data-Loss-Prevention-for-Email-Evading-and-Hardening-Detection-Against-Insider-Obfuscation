@@ -35,12 +35,12 @@ sensitive. The synthetic everyday emails of v1 were replaced by real ones, so th
 remains: at this precision, most alarms would still be false. <!-- CHECK -->
 
 **Point 7, the cost of hardening.** The review asked for cross-validation of the hardened settings, several seeds, and a direct
-test of `norm+adv` against `adv`. All four settings now run on the same folds with {{set.n_seeds}} seeds and are compared by
+test of `norm+adv` against `adv`. All four settings now run on the same folds and are compared by
 paired tests (Table R5). For Regex + tagger, adversarial training changed the clean detection rate by
 {{cost.regex+tagger.adv-none.tpr}}, which is {{cost.regex+tagger.adv-none.tpr.verdict}}. On the held-out attacks, `norm+adv`
 differed from `adv` by {{cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1}}, which is
-{{cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1.verdict}}. One weakness remains: the attacked training copies are
-the same for every seed, so the spread over seeds is probably somewhat too small.
+{{cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1.verdict}}. One weakness remains: our GPU time allowed
+only one training seed for the tagger, so the variation between training runs is not measured.
 
 **Statistics.** The review noted that a percentile bootstrap over so few clusters gives intervals that are too narrow, and that
 the TF-IDF settings lay at the edge of their grid. We now use a two-stage cluster bootstrap, a permutation test over whole

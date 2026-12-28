@@ -27,6 +27,7 @@ from interfaces import ROOT  # noqa: E402
 OUT = HERE / "report_sections"
 SOURCES = OUT / "templates"
 SEEDS = (42, 13, 7)
+TAGGER_SEED = 42          # the tagger was trained once: GPU time was limited
 DATA = ROOT / "data/v2"
 PLACEHOLDER = re.compile(r"\{\{\s*([^{}\s]+)\s*\}\}")
 COMMENT = re.compile(r"<!--.*?-->\n*", re.S)        # notes to the authors
@@ -46,7 +47,7 @@ def settings():
     import enron
     n = lambda x: f"{x:,}"
     coverage = json.loads((HERE / "coverage.json").read_text())
-    return {"set.folds": n(N_FOLDS), "set.seeds": ", ".join(map(str, SEEDS[:-1])) + f" and {SEEDS[-1]}", "set.n_seeds": n(len(SEEDS)),
+    return {"set.folds": n(N_FOLDS), "set.seeds": ", ".join(map(str, SEEDS[:-1])) + f" and {SEEDS[-1]}", "set.n_seeds": n(len(SEEDS)), "set.tagger_seed": n(TAGGER_SEED),
             "set.inner_share": f"{100 * INNER_VAL_SHARE:.0f}%", "set.resamples": n(ST.B_DEFAULT), "set.permutations": n(ST.PERMUTATIONS),
             "set.C_low": f"{B.C_GRID[0]:.3f}", "set.C_high": n(int(B.C_GRID[-1])), "set.C_steps": n(len(B.C_GRID)),
             "set.t_low": f"{B.THRESHOLD_GRID[0]:.2f}", "set.t_high": f"{B.THRESHOLD_GRID[-1]:.2f}",

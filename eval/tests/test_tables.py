@@ -122,11 +122,23 @@ def test_a_provisional_run_stays_out_of_the_report(run, tmp_path):
     said = []
     T.main(run, hand_file=hand(tmp_path), say=said.append)
     assert (before.stat().st_mtime if before.exists() else None) == stamp
-    assert any("PROVISIONAL" in s for s in said) and any("tagger" in s for s in said) and any("2 of 3 seeds" in s for s in said)
+    assert any("PROVISIONAL" in s for s in said) and any("tagger" in s for s in said) and any("2 of 3 seeds for tfidf" in s for s in said)
     names = {f.name for f in (run / "export/report_figures").iterdir()}
     assert names == {"captions.md", "fig_1_roc.png", "fig_2_operating_points.png", "fig_3_precision_prevalence.png", "fig_4_attacked_detection.png", "fig_5_v1_vs_v2.png"}
     import matplotlib.image as mpl
     assert len({mpl.imread(run / "export/report_figures" / n).shape[1] for n in names if n.endswith("png")}) == 1
+
+
+def test_one_tagger_seed_is_allowed_and_said_under_the_table():
+    cv = pd.DataFrame(dict(pipeline=["regex", "tfidf", "tagger"], defence="none", n_seeds=[3, 3, 1]))
+    t, config = dict(clean_cv=cv), dict(pipelines={})
+    assert not any("seeds" in n for n in T.state(config, t, True))
+    assert any("Only 2 of 3 seeds for tfidf" in n for n in T.state(config, dict(clean_cv=cv.assign(n_seeds=[3, 2, 1])), True))
+    row = lambda p: {"Pipeline": T.NAMES[p], "x": "1"}
+    with_tagger, without = T.Table("R1", "t", [row("regex"), row("tagger")]), T.Table("R1", "t", [row("regex")])
+    for x in (with_tagger, without):
+        T.seed_note(x, t)
+    assert "one training seed" in " ".join(with_tagger.notes) and not without.notes
 
 
 def test_stale_data_and_stale_metrics_are_refused(run, tmp_path):

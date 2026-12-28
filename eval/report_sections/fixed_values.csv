@@ -81,4 +81,5 @@ set.resamples,"5,000"
 set.seeds,"42, 13 and 7"
 set.t_high,0.98
 set.t_low,0.02
+set.tagger_seed,42
 set.words,25 to 350

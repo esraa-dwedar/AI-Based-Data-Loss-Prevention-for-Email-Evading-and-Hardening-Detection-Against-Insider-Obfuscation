@@ -6,14 +6,15 @@
 the three emails made from one scenario, all unmodified Enron emails from one mailbox, or all CEAS emails from one sender
 domain. No cluster is divided between folds, and the Enron emails that carry a scenario come only from mailboxes of the same
 fold. Neither the wording of a scenario nor the author of an email therefore occurs in both training and test data. We computed
-each metric on the predictions of all folds together and averaged it over the seeds.
+each metric on the predictions of all folds together.
 
 **Training and tuning.** All choices were made inside the training folds. About {{set.inner_share}} of the training clusters of
 each kind stopped the training of the RoBERTa tagger early (at most {{set.epochs}} epochs, patience {{set.patience}}). For
 TF-IDF, an inner grouped cross-validation chose the regularisation strength C ({{set.C_low}} to {{set.C_high}}) together with
 one threshold per category ({{set.t_low}} to {{set.t_high}}). This grid was widened on v1 data and then fixed. Regex, Presidio
-and detect-secrets are not trained. We used seeds {{set.seeds}}. They change the initial weights and batch order of the tagger;
-TF-IDF training is deterministic. The attacked training copies are the same for every seed.
+and detect-secrets are not trained. TF-IDF training is deterministic. The training of the tagger depends on
+a random seed. Because our GPU time was limited, we trained the tagger with one seed ({{set.tagger_seed}}) in every fold, so our
+results do not show how much it varies between training runs.
 
 **Defences and attacks.** We compared no defence, input normalisation (`norm`), adversarial training (`adv`), and both
 (`norm+adv`). We report attacks by family in three groups: those that adversarial training may use, those held out from it
@@ -21,7 +22,8 @@ since v1, and new ones (P1 to P4, group `post_freeze`). Attacks that a person ca
 their own table. An attacked email counts only if a program confirmed that the secret can still be read; sensitive
 emails without a marked passage were therefore not attacked. The paraphrase attacks
 M1 and M2 need a judge instead. No judged copies existed for v2, so they are not scored. The adaptive attacker sees only the
-predicted level and may query the detector 10, 50 or 200 times per email.
+predicted level and may query the detector 10, 50 or 200 times per email. For the same reason of GPU time, we did not run it against pipelines
+with the tagger.
 
 The defence code was fixed with the git tag `defences-frozen`, and every run checks it against the tag. The tagged commit dates
 from {{date.frozen}}. The new attacks were committed on {{date.attacks}}, before the tag, but after the last change of the
