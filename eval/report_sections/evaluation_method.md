@@ -21,7 +21,8 @@ their own table. An attacked email counts only if a program confirmed that the s
 emails without a marked passage were therefore not attacked. The paraphrase attacks
 M1 and M2 need a judge instead. No judged copies existed for v2, so they are not scored. The adaptive attacker sees only the
 predicted level and may query the detector 10, 50 or 200 times per email. For lack of GPU time, we did not run it against pipelines
-with the tagger, and we did not run the tagger with `norm` alone or test the hardened tagger on the external set.
+with the tagger, and we did not run the tagger with `norm` alone. The two hardened taggers for the external set were trained on the
+same type of GPU as the others, with the same code and seed, but in a separate session.
 
 The defence code was fixed with the git tag `defences-frozen`, and every run checks it against the tag. The tagged commit dates
 from 25 December 2026. The new attacks were committed on 24 December 2026, before the tag, but after the last change of the

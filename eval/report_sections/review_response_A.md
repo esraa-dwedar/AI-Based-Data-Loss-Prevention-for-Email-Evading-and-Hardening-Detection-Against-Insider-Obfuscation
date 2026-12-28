@@ -39,7 +39,8 @@ differed from `adv` by −0.105 [−0.12, −0.09], corrected p = 0.008, which i
 significant. Normalisation therefore made the
 hardened tagger less robust, not more. One weakness remains: our GPU time allowed only one training seed for the tagger, and
 training one fold again with the same seed gave a slightly different model (Table R9). For lack of GPU time, we also did not run the
-tagger with normalisation alone or test the hardened tagger on the external set.
+tagger with normalisation alone. On the external set, Regex + tagger detected 0.815 [0.79, 0.84] without a defence,
+0.810 [0.78, 0.83] with `adv` and 0.856 [0.83, 0.88] with `norm+adv`; we did not test these differences.
 
 **Statistics.** The review noted that a percentile bootstrap over so few clusters gives intervals that are too narrow, and that
 the TF-IDF settings lay at the edge of their grid. We now use a two-stage cluster bootstrap, a permutation test over whole

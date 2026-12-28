@@ -761,3 +761,43 @@
 2026-12-28 18:58:28 INFO external seed 42 tagger [none]: 2000 records, 1 parts computed, 0 from cache, 370 s
 2026-12-28 18:58:28 INFO   built regex+tagger [none] in 0 s
 2026-12-28 18:59:51 INFO external seed 42 regex+tagger [none]: 2000 records, 1 parts computed, 0 from cache, 82 s
+--- log of the GPU part on Kaggle (external set, adv,norm+adv, started 2026-12-28T20:06:12+00:00)
+2026-12-28 20:06:13 INFO run final: 3507 emails, 888 clusters | pipelines ['tagger', 'regex+tagger', 'regex+tagger+tfidf'] | defences ['adv', 'norm+adv'] | 22 attacks, 0 adaptive | seeds [42]
+2026-12-28 20:06:13 INFO detectors: detectors/registry.py
+2026-12-28 20:06:13 INFO defences: defences/registry.py
+2026-12-28 20:06:13 INFO attacks: attacks/registry.py
+2026-12-28 20:06:13 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-28 20:06:46 INFO tagger: training on cuda: 11487 windows, batch 16 = 1 x 16
+2026-12-28 20:09:42 INFO tagger: epoch 1: loss 0.274 | val span-F1 0.818 (P 0.870 R 0.771) | val email macro-F1 0.806
+2026-12-28 20:12:40 INFO tagger: epoch 2: loss 0.021 | val span-F1 0.792 (P 0.722 R 0.877) | val email macro-F1 0.846
+2026-12-28 20:15:38 INFO tagger: epoch 3: loss 0.004 | val span-F1 0.856 (P 0.833 R 0.880) | val email macro-F1 0.872
+2026-12-28 20:18:37 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.858 (P 0.824 R 0.895) | val email macro-F1 0.861
+2026-12-28 20:21:34 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.855 (P 0.823 R 0.891) | val email macro-F1 0.871
+2026-12-28 20:24:31 INFO tagger: epoch 6: loss 0.001 | val span-F1 0.843 (P 0.797 R 0.894) | val email macro-F1 0.873
+2026-12-28 20:27:28 INFO tagger: epoch 7: loss 0.001 | val span-F1 0.855 (P 0.826 R 0.887) | val email macro-F1 0.874
+2026-12-28 20:27:28 INFO tagger: early stop
+2026-12-28 20:27:28 INFO   built tagger [adv] in 1276 s
+2026-12-28 20:28:41 INFO external seed 42 tagger [adv]: 2000 records, 1 parts computed, 0 from cache, 1348 s
+2026-12-28 20:28:49 INFO   built regex+tagger [adv] in 8 s
+2026-12-28 20:30:04 INFO external seed 42 regex+tagger [adv]: 2000 records, 1 parts computed, 0 from cache, 83 s
+2026-12-28 20:34:49 INFO tfidf: 11839 rows, C=4, thresholds {'CREDENTIAL': 0.22, 'FINANCIAL': 0.26, 'PERSONAL_ID': 0.28, 'BUSINESS_CONFIDENTIAL': 0.2}
+2026-12-28 20:34:49 INFO   built regex+tagger+tfidf [adv] in 284 s
+2026-12-28 20:36:12 INFO external seed 42 regex+tagger+tfidf [adv]: 2000 records, 1 parts computed, 0 from cache, 368 s
+2026-12-28 20:36:27 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 20:36:35 INFO tagger: training on cuda: 11311 windows, batch 16 = 1 x 16
+2026-12-28 20:39:30 INFO tagger: epoch 1: loss 0.249 | val span-F1 0.773 (P 0.769 R 0.777) | val email macro-F1 0.836
+2026-12-28 20:42:25 INFO tagger: epoch 2: loss 0.017 | val span-F1 0.830 (P 0.830 R 0.830) | val email macro-F1 0.866
+2026-12-28 20:45:20 INFO tagger: epoch 3: loss 0.004 | val span-F1 0.805 (P 0.783 R 0.827) | val email macro-F1 0.865
+2026-12-28 20:48:15 INFO tagger: epoch 4: loss 0.002 | val span-F1 0.822 (P 0.791 R 0.855) | val email macro-F1 0.868
+2026-12-28 20:51:10 INFO tagger: epoch 5: loss 0.001 | val span-F1 0.821 (P 0.822 R 0.820) | val email macro-F1 0.853
+2026-12-28 20:51:10 INFO tagger: early stop
+2026-12-28 20:51:10 INFO   built tagger [norm+adv] in 898 s
+2026-12-28 20:52:25 INFO external seed 42 tagger [norm+adv]: 2000 records, 1 parts computed, 0 from cache, 973 s
+2026-12-28 20:52:41 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 20:52:41 INFO   built regex+tagger [norm+adv] in 15 s
+2026-12-28 20:53:59 INFO external seed 42 regex+tagger [norm+adv]: 2000 records, 1 parts computed, 0 from cache, 94 s
+2026-12-28 20:54:15 INFO norm+adv: 72 rows left out of training (span not found after normalising)
+2026-12-28 20:58:47 INFO tfidf: 11767 rows, C=4, thresholds {'CREDENTIAL': 0.2, 'FINANCIAL': 0.32, 'PERSONAL_ID': 0.32, 'BUSINESS_CONFIDENTIAL': 0.24}
+2026-12-28 20:58:47 INFO   built regex+tagger+tfidf [norm+adv] in 288 s
+2026-12-28 21:00:13 INFO external seed 42 regex+tagger+tfidf [norm+adv]: 2000 records, 1 parts computed, 0 from cache, 374 s
+2026-12-28 21:00:13 INFO done: python eval/metrics.py /tmp/dlp/runs/final

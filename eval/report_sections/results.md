@@ -144,22 +144,29 @@ rule-based detectors, normalisation raised the detection rate of Regex on held-o
 ## External test
 
 **The advantage of the trained detectors did not carry over to documents by other authors, where the rules detected more. Regex +
-tagger gave the best balance there.** On the external set, the tagger detected 0.552 [0.52, 0.58] of the sensitive
-documents, TF-IDF 0.400 [0.37, 0.43] and Regex 0.721 [0.69, 0.75] (Table R6). The tagger raised few false alarms
+tagger gave the best balance there.** Without a defence, the tagger detected 0.552 [0.52, 0.58] of the sensitive
+documents of the external set, TF-IDF 0.400 [0.37, 0.43] and Regex 0.721 [0.69, 0.75] (Table R6). The tagger raised few false alarms
 (0.019 [0.01, 0.03]); the rates of TF-IDF and Regex were 0.088 [0.07, 0.11] and
 0.112 [0.09, 0.13]. Regex + tagger detected 0.815 [0.79, 0.84] with a false-alarm rate of
-0.123 [0.10, 0.14], and had the highest macro-F1 (0.688 [0.66, 0.71]), closely followed by Regex + tagger + TF-IDF
+0.123 [0.10, 0.14], and had the highest macro-F1 of the undefended pipelines (0.688 [0.66, 0.71]), closely followed by Regex + tagger + TF-IDF
 (0.678 [0.65, 0.70]). We did not test
 these differences, but the intervals of the detection rates of the tagger, TF-IDF and Regex do not overlap. The trained detectors probably learned the
 wording of our scenarios as well as general signs of sensitive content. Their results on the main set are therefore probably too
 optimistic for text from other sources.
 
-Hardening did not help TF-IDF here: its detection rate was 0.322 [0.29, 0.35] with `norm+adv`. The external set is also
-synthetic, consists of documents rather than emails, and has no confidential business content, so it tests only part of the task.
+The external documents were not attacked, so here the defences can only show their effect on normal text. The tagger detected
+0.496 [0.47, 0.53] with `adv` and 0.649 [0.62, 0.68] with `norm+adv`, with false-alarm rates of
+0.023 [0.01, 0.03] and 0.035 [0.02, 0.05]. Regex + tagger detected 0.810 [0.78, 0.83] and
+0.856 [0.83, 0.88]. The effect of hardening on the tagger was therefore not consistent: its detection rate was lower than without a defence with
+`adv` and higher with `norm+adv`. We do not attribute these changes to the defences: we did not test the differences, each setting
+was trained only once, and repeated training gives different models (Table R9). Even the best of the three taggers detected less than
+Regex. TF-IDF did not gain from hardening: its detection rate was 0.322 [0.29, 0.35] with `norm+adv`.
+
+The external set is also synthetic, consists of documents rather than emails, and has no confidential business content, so it tests only part of the task.
 
 ## Limitations
 
 The scenarios were written by a language model, and the external set is synthetic too, so the results may differ on real leaks. The
 tagger was trained with one seed, and its intervals do not cover the variation between training runs. The paraphrase attacks M1
 and M2 are not scored, and the adaptive attack was not run against the pipelines with the tagger. For lack of GPU time, we also did not run
-the tagger with normalisation alone or test the hardened tagger on the external set.
+the tagger with normalisation alone.

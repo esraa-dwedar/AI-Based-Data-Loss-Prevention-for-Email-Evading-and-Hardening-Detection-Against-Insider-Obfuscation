@@ -1860,6 +1860,36 @@
    "code_hash": "1fd50fc52e52c7781fa5",
    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
    "records": 5468
+  },
+  "regex+tagger+tfidf__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger+tfidf__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "tagger__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "tagger__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
   }
  },
  "earlier_invocations": [
@@ -2126,6 +2156,51 @@
    "packages": {
     "python": "3.13.18",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "spacy": "3.8.18",
+    "presidio-analyzer": "2.2.366",
+    "en-core-web-sm": "3.8.0",
+    "en-core-web-lg": "3.8.0",
+    "detect-secrets": "1.5.0",
+    "pyarrow": "27.0.0",
+    "joblib": "1.6.0"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "adv,norm+adv",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "none",
+    "seeds": "42",
+    "external": "data/v2/external_pii.csv",
+    "out": "/tmp/dlp/runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T20:06:12+00:00",
+   "end": "2026-12-28T21:00:13+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   },
+   "packages": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
     "numpy": "2.4.6",
     "pandas": "3.1.1",
     "scipy": "1.18.1",

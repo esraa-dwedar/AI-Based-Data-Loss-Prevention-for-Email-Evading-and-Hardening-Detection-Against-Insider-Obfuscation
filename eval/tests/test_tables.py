@@ -160,6 +160,7 @@ def test_what_was_not_run_is_allowed_only_if_decided_and_is_said_under_the_table
         T.not_run_note(x, tables)
         return " ".join(x.notes)
     assert "tagger with `norm` alone" in note("R5", t) and "`norm`, `adv` and `norm+adv`" in note("R6", t) and "GPU time" in note("R4", t)
+    assert "tagger with `norm` alone." in note("R6", {**t, "external": cv})
     assert not note("R1", t) and not note("R8", t)
     every = pd.concat([cv, cv.assign(defence="norm")])
     assert not any(note(n, dict(clean_cv=every, external=every, adaptive=every)) for n in ("R4", "R5", "R6"))

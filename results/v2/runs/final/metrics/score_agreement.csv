@@ -59,11 +59,17 @@ external_pii,presidio,none,clean,6000,1
 external_pii,presidio,norm,clean,6000,1
 external_pii,regex+presidio,none,clean,6000,1
 external_pii,regex+presidio,norm,clean,6000,1
+external_pii,regex+tagger+tfidf,adv,clean,2000,1
 external_pii,regex+tagger+tfidf,none,clean,2000,1
+external_pii,regex+tagger+tfidf,norm+adv,clean,2000,1
+external_pii,regex+tagger,adv,clean,2000,1
 external_pii,regex+tagger,none,clean,2000,1
+external_pii,regex+tagger,norm+adv,clean,2000,1
 external_pii,regex,none,clean,6000,1
 external_pii,regex,norm,clean,6000,1
+external_pii,tagger,adv,clean,2000,1
 external_pii,tagger,none,clean,2000,1
+external_pii,tagger,norm+adv,clean,2000,1
 external_pii,tfidf,adv,clean,6000,1
 external_pii,tfidf,none,clean,6000,1
 external_pii,tfidf,norm+adv,clean,6000,1

@@ -590,12 +590,13 @@ def not_run_note(table, t):
     missing = lambda name: [d for d in DEFENCES if not any((p, d) in ran(name) for p in TAGGERS)]
     left = None
     if table.name in ("R1b", "R2", "R3a", "R3b", "R3c", "R3d", "R3e", "R5") and missing("clean_cv"):
-        left = f"the three pipelines with the tagger with {names(missing('clean_cv'))} alone"
+        left = f"the three pipelines with the tagger with {names(missing('clean_cv'))}"
     elif table.name == "R6" and "external" in t and missing("external"):
         left = f"the three pipelines with the tagger with {names(missing('external'))}"
     elif table.name == "R4" and missing("adaptive"):
         left = "the three pipelines with the tagger"
     if left:
+        left += " alone" if left.endswith("with `norm`") else ""
         table.notes.append(f"Not run for lack of GPU time: {left}.")
 
 

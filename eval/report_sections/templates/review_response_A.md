@@ -41,7 +41,8 @@ differed from `adv` by {{cost.regex+tagger.norm+adv-adv.attacked_detection_heldo
 {{cost.regex+tagger.norm+adv-adv.attacked_detection_heldout_v1.verdict}}. Normalisation therefore made the
 hardened tagger less robust, not more. One weakness remains: our GPU time allowed only one training seed for the tagger, and
 training one fold again with the same seed gave a slightly different model (Table R9). For lack of GPU time, we also did not run the
-tagger with normalisation alone or test the hardened tagger on the external set.
+tagger with normalisation alone. On the external set, Regex + tagger detected {{external.regex+tagger.none.tpr}} without a defence,
+{{external.regex+tagger.adv.tpr}} with `adv` and {{external.regex+tagger.norm+adv.tpr}} with `norm+adv`; we did not test these differences.
 
 **Statistics.** The review noted that a percentile bootstrap over so few clusters gives intervals that are too narrow, and that
 the TF-IDF settings lay at the edge of their grid. We now use a two-stage cluster bootstrap, a permutation test over whole
