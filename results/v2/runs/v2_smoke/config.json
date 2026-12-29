@@ -1,0 +1,230 @@
+{
+ "run_id": "v2_smoke",
+ "args": {
+  "data": "data/v2/dlp_v2.csv",
+  "pipelines": "regex,tfidf",
+  "defences": "none,norm",
+  "attacks": "C1,C4,E1,S3",
+  "adaptive": "all",
+  "folds": "0,1,2,3,4",
+  "seeds": "42",
+  "external": "data/v2/external_pii.csv",
+  "out": "results/v2/runs/v2_smoke",
+  "only_gpu": false,
+  "no_gpu": true
+ },
+ "start": "2026-12-24T19:53:15+02:00",
+ "end": "2026-12-24T19:56:10+02:00",
+ "seeds": {
+  "models": [
+   42
+  ],
+  "folds": 0,
+  "attacks": 42
+ },
+ "data": {
+  "path": "data/v2/dlp_v2.csv",
+  "sha256": "315c94f3ab8b0285ae1a5a93ee0b5fea70e7ff6b34c16b4101d885dcd86f2570"
+ },
+ "external": {
+  "path": "data/v2/external_pii.csv",
+  "sha256": "428bb44ba16b40cb956a9abd65412633f4c6cfe4fc484c4d4a5413939f3cbd25"
+ },
+ "git": {
+  "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+  "branch": "nouran/eval-v2",
+  "dirty": true,
+  "dirty_files": [
+   "?? data/.DS_Store",
+   "?? data/v2/.DS_Store"
+  ]
+ },
+ "defences_frozen": {
+  "tag": "defences-frozen",
+  "status": "no tag",
+  "differing_files": []
+ },
+ "registries": {
+  "detectors": {
+   "registry": "eval/builtin.py",
+   "builtin": true,
+   "sha256": "d75059eec9949d39bd8b3c0b5b6371b4c01c6020d655ed37a54ecf2b0d6ae4f1"
+  },
+  "defences": {
+   "registry": "eval/builtin.py",
+   "builtin": true,
+   "sha256": "d75059eec9949d39bd8b3c0b5b6371b4c01c6020d655ed37a54ecf2b0d6ae4f1"
+  },
+  "attacks": {
+   "registry": "eval/builtin.py",
+   "builtin": true,
+   "sha256": "d75059eec9949d39bd8b3c0b5b6371b4c01c6020d655ed37a54ecf2b0d6ae4f1"
+  }
+ },
+ "code_hash": {
+  "model": "a0ff7c70405ad45262d4848c409f815d24d4eaf2e0d8d3c08592e57fe80bb4f8",
+  "attacks": "457ddb10d57cbf01b82feb1dee17116e9a77e8296d321f410e02abc89e2e9e6f"
+ },
+ "packages": {
+  "python": "3.13.9",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": null,
+  "transformers": "5.24.1",
+  "tokenizers": "0.23.3",
+  "spacy": "3.8.18",
+  "presidio-analyzer": "2.2.366",
+  "en-core-web-sm": "3.8.0",
+  "en-core-web-lg": null,
+  "pyarrow": "27.0.0",
+  "joblib": "1.6.0"
+ },
+ "pipelines": {
+  "regex": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "tfidf": {
+   "trainable": true,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  }
+ },
+ "units": {
+  "regex__none__s42__f0.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1944
+  },
+  "tfidf__none__s42__f0.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1944
+  },
+  "regex__norm__s42__f0.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1944
+  },
+  "tfidf__norm__s42__f0.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1944
+  },
+  "regex__none__s42__f1.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1980
+  },
+  "tfidf__none__s42__f1.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1980
+  },
+  "regex__norm__s42__f1.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1980
+  },
+  "tfidf__norm__s42__f1.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1980
+  },
+  "regex__none__s42__f2.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1916
+  },
+  "tfidf__none__s42__f2.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1916
+  },
+  "regex__norm__s42__f2.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1916
+  },
+  "tfidf__norm__s42__f2.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1916
+  },
+  "regex__none__s42__f3.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1957
+  },
+  "tfidf__none__s42__f3.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1957
+  },
+  "regex__norm__s42__f3.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1957
+  },
+  "tfidf__norm__s42__f3.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1957
+  },
+  "regex__none__s42__f4.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1951
+  },
+  "tfidf__none__s42__f4.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1951
+  },
+  "regex__norm__s42__f4.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1951
+  },
+  "tfidf__norm__s42__f4.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 1951
+  },
+  "regex__none__s42__external.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 2000
+  },
+  "tfidf__none__s42__external.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 2000
+  },
+  "regex__norm__s42__external.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 2000
+  },
+  "tfidf__norm__s42__external.parquet": {
+   "code_hash": "a0ff7c70405ad45262d4",
+   "commit": "d7392bf2101ff4675a12e4d05bdbfa014bed5d7e",
+   "records": 2000
+  }
+ },
+ "earlier_invocations": []
+}

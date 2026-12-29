@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllllllllll}
+\toprule
+\textbf{Pipeline} & \textbf{Difference} & \textbf{Detection rate} & \textbf{p, detection rate} & \textbf{False-alarm rate} & \textbf{p, false-alarm rate} & \textbf{Macro-F1} & \textbf{p, macro-F1} & \textbf{Precision at 1\% prevalence} & \textbf{p, precision at 1\% prevalence} & \textbf{Attacked detection, held out} & \textbf{p, attacked detection, held out} & \textbf{Attacked detection, post\_freeze} & \textbf{p, attacked detection, post\_freeze} \\
+\midrule
+Regex & norm $-$ none & +0.000 [+0.00, +0.00] & 1.000 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.000 [$-$0.00, +0.00] & 1.000 & +0.000 [+0.000, +0.001] & 1.000 & +0.204 [+0.18, +0.23]* & 0.004 & +0.081 [+0.07, +0.09]* & 0.004 \\
+Decoding + Regex & norm $-$ none & +0.000 [+0.00, +0.00] & 1.000 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.000 [$-$0.00, +0.00] & 1.000 & +0.000 [+0.000, +0.001] & 1.000 & +0.204 [+0.18, +0.23]* & 0.004 & +0.081 [+0.07, +0.09]* & 0.004 \\
+Presidio & norm $-$ none & $-$0.002 [$-$0.01, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & $-$0.002 [$-$0.01, +0.00] & 1.000 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.046 [+0.03, +0.06]* & 0.004 & +0.014 [+0.01, +0.02]* & 0.004 \\
+Decoding + Presidio & norm $-$ none & $-$0.002 [$-$0.01, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & $-$0.002 [$-$0.01, +0.00] & 1.000 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.046 [+0.03, +0.06]* & 0.004 & +0.014 [+0.01, +0.02]* & 0.004 \\
+Regex + Presidio & norm $-$ none & $-$0.002 [$-$0.01, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & $-$0.002 [$-$0.00, +0.00] & 1.000 & $-$0.000 [$-$0.00, +0.00] & 1.000 & +0.198 [+0.17, +0.22]* & 0.004 & +0.086 [+0.07, +0.10]* & 0.004 \\
+detect-secrets & norm $-$ none & +0.000 [+0.00, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & +0.000 [+0.00, +0.00] & 1.000 & +0.009 [+0.00, +0.02] & 0.224 & +0.004 [+0.00, +0.01] & 1.000 \\
+\bottomrule
+\end{tabular}}
+\caption{R5b. Cost and gain of normalisation, pipelines without training. Brackets: 95\% interval; resampled unit: cluster (scenario, mailbox or sender domain), 888 clusters.}
+\label{tab:R5b}
+\par\footnotesize Paired differences, first minus second. p: permutation test that swaps whole clusters, two-sided, with Holm's correction over all rows and metrics of this table. * p $<$ 0.05.
+\end{table}

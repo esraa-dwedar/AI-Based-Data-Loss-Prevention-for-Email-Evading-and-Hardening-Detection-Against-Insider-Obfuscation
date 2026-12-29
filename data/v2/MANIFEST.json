@@ -1,0 +1,165 @@
+{
+ "build_commit": "484b56fc3a791ee7e49f33d3cda994c8f3fdec7d",
+ "seeds": {
+  "folds_and_sampling": 0,
+  "hand_check": 0,
+  "external": 0
+ },
+ "dlp_v2": {
+  "rows": 3507,
+  "clusters": 888,
+  "kind": {
+   "hard_negative": 276,
+   "lookalike": 207,
+   "partial": 121,
+   "real_negative": 1752,
+   "sensitive": 1151
+  },
+  "source": {
+   "ceas_legit": 300,
+   "enron_clean": 1500,
+   "enron_injected": 1707
+  },
+  "categories": {
+   "BUSINESS_CONFIDENTIAL": 262,
+   "BUSINESS_CONFIDENTIAL|CREDENTIAL": 24,
+   "BUSINESS_CONFIDENTIAL|FINANCIAL": 9,
+   "BUSINESS_CONFIDENTIAL|PERSONAL_ID": 24,
+   "CREDENTIAL": 245,
+   "CREDENTIAL|FINANCIAL": 24,
+   "CREDENTIAL|PERSONAL_ID": 30,
+   "FINANCIAL": 289,
+   "FINANCIAL|PERSONAL_ID": 46,
+   "NON_SENSITIVE": 2235,
+   "PERSONAL_ID": 319
+  },
+  "sensitivity_level": {
+   "Confidential": 521,
+   "Internal": 121,
+   "Public": 2235,
+   "Restricted": 630
+  },
+  "expected_action": {
+   "Allow": 2235,
+   "Allow (logged)": 88,
+   "Block": 252,
+   "Mask": 587,
+   "Warn": 345
+  },
+  "fold": {
+   "0": 702,
+   "1": 702,
+   "2": 702,
+   "3": 702,
+   "4": 699
+  },
+  "scenarios": {
+   "total": 569,
+   "hard_negative": 92,
+   "lookalike": 69,
+   "partial": 40,
+   "sensitive": 368
+  },
+  "sensitive_scenarios": {
+   "BUSINESS_CONFIDENTIAL": 96,
+   "CREDENTIAL": 96,
+   "FINANCIAL": 88,
+   "PERSONAL_ID": 88
+  },
+  "privacy_fixes": {
+   "emails_masked": 36,
+   "emails_replaced": 8
+  }
+ },
+ "external_pii": {
+  "rows": 2000,
+  "clusters": 2000,
+  "kind": {
+   "external": 2000
+  },
+  "source": {
+   "external_pii": 2000
+  },
+  "categories": {
+   "CREDENTIAL": 122,
+   "CREDENTIAL|FINANCIAL": 10,
+   "CREDENTIAL|FINANCIAL|PERSONAL_ID": 1,
+   "CREDENTIAL|PERSONAL_ID": 93,
+   "FINANCIAL": 187,
+   "FINANCIAL|PERSONAL_ID": 123,
+   "NON_SENSITIVE": 1000,
+   "PERSONAL_ID": 464
+  },
+  "sensitivity_level": {
+   "Confidential": 464,
+   "Public": 1000,
+   "Restricted": 536
+  },
+  "expected_action": {
+   "Allow": 1000,
+   "Block": 207,
+   "Mask": 511,
+   "Warn": 282
+  },
+  "fold": {
+   "-1": 2000
+  }
+ },
+ "hand_check": {
+  "status": "done",
+  "random_rows_read": 200,
+  "disputed_rows_read": 12,
+  "flagged": 344,
+  "flagged_not_read": 317
+ },
+ "sha256": {
+  "dlp_v2.csv": "dc0f9ce2cfc96545f77cdd89398157c079f230ba50da14c12fa88e2a5c201950",
+  "external_pii.csv": "428bb44ba16b40cb956a9abd65412633f4c6cfe4fc484c4d4a5413939f3cbd25",
+  "external_mapping.json": "efd4dc7fd22c939156f14b6c27729497ea7e8912d470ab39f4532ec1e7b54dce",
+  "external_summary.json": "74d635fa5149bb22e2309a66d38d593beb17d3ed8499c472d871d0e56c34d37f",
+  "external_LICENSE.txt": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+  "hand_check/sheet.csv": "f8a86b3caaa38ab95915a3b3e8bda91b41e2513d250c3abd760a710bc2eda1f9",
+  "hand_check/sheet_reviewer2.csv": "24aab436ba1f5eca39c593cd212fcf63b706f0bc50a44fa9f679cf364bdbddbb",
+  "hand_check/sample.json": "9f2bfb19fc7f04b03e9104b135666c633c714c0dd8200f86fade84cc2cf36d3d",
+  "hand_check/subsample.json": "767f8214c61b141f83c229d6307560d34c6fefe3c754012780c35a9a8be72653"
+ },
+ "sources": {
+  "enron": {
+   "file": "enron_mail_20150507.tar.gz",
+   "url": "https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz",
+   "bytes": 443254787,
+   "sha256": "b3da1b3fe0369ec3140bb4fbce94702c33b7da810ec15d718b3fadf5cd748ca7",
+   "licence": "None stated. CMU distributes it 'as a resource for researchers' and asks users to respect the privacy of the people in it."
+  },
+  "ceas": {
+   "file": "CEAS_08.csv",
+   "url": "https://zenodo.org/records/8339691/files/CEAS_08.csv?download=1",
+   "bytes": 67902056,
+   "sha256": "22375e7d5f5a8229dbe987914ee9b3705656c590038662a7df6054629b376074",
+   "md5": "1f0d59191eec892a709995d48cd8decb",
+   "licence": "CC BY 4.0 (Zenodo record 8339691)"
+  },
+  "external": {
+   "files": [
+    {
+     "file": "gretel_English_test.parquet",
+     "url": "https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual/resolve/7b844d16738527a04264f50214cb426a4cea0897/data/English_test-00000-of-00001.parquet",
+     "bytes": 2720729,
+     "sha256": "c02b06d3c5b7c375525136d6f74acc52ab8fc07fa863d0aa50734910ec0ef2ad"
+    },
+    {
+     "file": "gretel_English_train.parquet",
+     "url": "https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual/resolve/7b844d16738527a04264f50214cb426a4cea0897/data/English_train-00000-of-00001.parquet",
+     "bytes": 24403359,
+     "sha256": "2858af81ec59d8528f81059facb099ac33e6b47caf2501da3eac113bccfee9c7"
+    }
+   ],
+   "revision": "7b844d16738527a04264f50214cb426a4cea0897",
+   "licence": "Apache 2.0 (copy in external_LICENSE.txt); rows were selected and labels converted by build/external.py"
+  },
+  "not_used": {
+   "name": "ai4privacy/pii-masking-400k",
+   "reason": "Its licence allows academic, non-commercial use, but redistribution and derivative works need written permission, and this repository is public."
+  }
+ }
+}

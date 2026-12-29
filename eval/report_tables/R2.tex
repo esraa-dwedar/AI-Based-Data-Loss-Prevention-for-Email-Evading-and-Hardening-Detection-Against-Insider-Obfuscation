@@ -1,0 +1,38 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+\textbf{Pipeline} & \textbf{Defence} & \textbf{Hard negative, inserted text (n = 276)} & \textbf{Look-alike, inserted text (n = 207)} & \textbf{Normal, real Enron email (n = 1,461)} & \textbf{Normal, real CEAS email (n = 291)} & \textbf{All normal emails (n = 2,235)} & \textbf{False alarms per 1,000} \\
+\midrule
+Regex & none & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.041 [0.03, 0.06] & 0.460 [0.38, 0.54] & 0.098 [0.08, 0.12] & 98 \\
+Regex & norm & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.040 [0.03, 0.06] & 0.460 [0.38, 0.54] & 0.097 [0.08, 0.12] & 97 \\
+Decoding + Regex & none & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.041 [0.03, 0.06] & 0.460 [0.38, 0.54] & 0.098 [0.08, 0.12] & 98 \\
+Decoding + Regex & norm & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.040 [0.03, 0.06] & 0.460 [0.38, 0.54] & 0.097 [0.08, 0.12] & 97 \\
+Presidio & none & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.016 [0.01, 0.03] & 0.454 [0.37, 0.53] & 0.069 [0.05, 0.09] & 69 \\
+Presidio & norm & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.016 [0.01, 0.03] & 0.454 [0.37, 0.53] & 0.069 [0.05, 0.09] & 69 \\
+Decoding + Presidio & none & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.016 [0.01, 0.03] & 0.454 [0.37, 0.53] & 0.069 [0.05, 0.09] & 69 \\
+Decoding + Presidio & norm & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.016 [0.01, 0.03] & 0.454 [0.37, 0.53] & 0.069 [0.05, 0.09] & 69 \\
+Regex + Presidio & none & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.042 [0.03, 0.06] & 0.467 [0.38, 0.55] & 0.099 [0.08, 0.12] & 99 \\
+Regex + Presidio & norm & 0.043 [0.01, 0.09] & 0.058 [0.01, 0.12] & 0.042 [0.03, 0.06] & 0.467 [0.38, 0.55] & 0.099 [0.08, 0.12] & 99 \\
+detect-secrets & none & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.000 [0.000, 0.003]\textsuperscript{\dag} & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.000, 0.002]\textsuperscript{\dag} & 0 \\
+detect-secrets & norm & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.00, 0.02]\textsuperscript{\dag} & 0.000 [0.000, 0.003]\textsuperscript{\dag} & 0.000 [0.00, 0.01]\textsuperscript{\dag} & 0.000 [0.000, 0.002]\textsuperscript{\dag} & 0 \\
+TF-IDF & none & 0.257 [0.19, 0.33] & 0.343 [0.25, 0.44] & 0.028 [0.02, 0.04] & 0.003 [0.00, 0.01] & 0.082 [0.06, 0.10] & 82 \\
+TF-IDF & norm & 0.257 [0.19, 0.33] & 0.343 [0.25, 0.44] & 0.028 [0.02, 0.04] & 0.003 [0.00, 0.01] & 0.082 [0.06, 0.10] & 82 \\
+TF-IDF & adv & 0.286 [0.21, 0.36] & 0.382 [0.29, 0.48] & 0.047 [0.03, 0.06] & 0.007 [0.00, 0.02] & 0.102 [0.08, 0.12] & 102 \\
+TF-IDF & norm+adv & 0.279 [0.21, 0.35] & 0.367 [0.27, 0.47] & 0.039 [0.03, 0.05] & 0.007 [0.00, 0.02] & 0.095 [0.08, 0.12] & 95 \\
+RoBERTa tagger & none & 0.159 [0.09, 0.24] & 0.193 [0.11, 0.28] & 0.005 [0.00, 0.01] & 0.017 [0.00, 0.04] & 0.043 [0.03, 0.06] & 43 \\
+RoBERTa tagger & adv & 0.149 [0.09, 0.22] & 0.169 [0.09, 0.26] & 0.004 [0.00, 0.01] & 0.003 [0.00, 0.01] & 0.037 [0.02, 0.05] & 37 \\
+RoBERTa tagger & norm+adv & 0.098 [0.05, 0.16] & 0.135 [0.06, 0.22] & 0.003 [0.00, 0.01] & 0.007 [0.00, 0.02] & 0.027 [0.02, 0.04] & 27 \\
+Regex + tagger & none & 0.203 [0.13, 0.29] & 0.251 [0.16, 0.35] & 0.042 [0.03, 0.06] & 0.471 [0.39, 0.55] & 0.137 [0.11, 0.17] & 137 \\
+Regex + tagger & adv & 0.192 [0.12, 0.27] & 0.227 [0.14, 0.33] & 0.043 [0.03, 0.06] & 0.460 [0.38, 0.54] & 0.133 [0.11, 0.16] & 133 \\
+Regex + tagger & norm+adv & 0.141 [0.08, 0.21] & 0.193 [0.11, 0.29] & 0.042 [0.03, 0.06] & 0.464 [0.38, 0.54] & 0.123 [0.10, 0.15] & 123 \\
+Regex + tagger + TF-IDF & none & 0.380 [0.30, 0.47] & 0.478 [0.37, 0.58] & 0.070 [0.05, 0.09] & 0.471 [0.39, 0.55] & 0.198 [0.17, 0.23] & 198 \\
+Regex + tagger + TF-IDF & adv & 0.417 [0.33, 0.50] & 0.493 [0.39, 0.59] & 0.087 [0.07, 0.11] & 0.460 [0.38, 0.54] & 0.214 [0.18, 0.25] & 214 \\
+Regex + tagger + TF-IDF & norm+adv & 0.362 [0.28, 0.45] & 0.469 [0.36, 0.57] & 0.079 [0.06, 0.10] & 0.464 [0.38, 0.54] & 0.200 [0.17, 0.23] & 200 \\
+\bottomrule
+\end{tabular}}
+\caption{R2. False-alarm rate by origin of the normal email. Brackets: 95\% interval; resampled unit: cluster (scenario, mailbox or sender domain), 888 clusters.}
+\label{tab:R2}
+\par\footnotesize \textsuperscript{\dag} The rate is exactly 0 or 1, so the bootstrap interval has no width; Wilson's interval is shown. RoBERTa tagger, Regex + tagger, Regex + tagger + TF-IDF: one training seed, so the interval does not cover the variation between training runs. Not run for lack of GPU time: the three pipelines with the tagger with `norm` alone.
+\end{table}

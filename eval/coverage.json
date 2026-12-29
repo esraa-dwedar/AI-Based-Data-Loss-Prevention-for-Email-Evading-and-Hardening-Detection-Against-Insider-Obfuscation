@@ -1,0 +1,16 @@
+{
+ "v2": {
+  "clusters": 300,
+  "size": 8,
+  "two_stage": true,
+  "simulations": 200,
+  "coverage": 0.97
+ },
+ "v1": {
+  "clusters": 8,
+  "size": 18,
+  "two_stage": false,
+  "simulations": 200,
+  "coverage": 0.86
+ }
+}

@@ -1,0 +1,2221 @@
+{
+ "run_id": "final",
+ "args": {
+  "data": "data/v2/dlp_v2.csv",
+  "pipelines": "all",
+  "defences": "all",
+  "attacks": "all",
+  "adaptive": "all",
+  "folds": "0,1,2,3,4",
+  "seeds": "42,13,7",
+  "external": "data/v2/external_pii.csv",
+  "out": "results/v2/runs/final",
+  "only_gpu": false,
+  "no_gpu": true
+ },
+ "start": "2026-12-28T13:48:52+02:00",
+ "end": "2026-12-28T13:49:09+02:00",
+ "seeds": {
+  "models": [
+   42,
+   13,
+   7
+  ],
+  "folds": 0,
+  "attacks": 42
+ },
+ "data": {
+  "path": "data/v2/dlp_v2.csv",
+  "sha256": "dc0f9ce2cfc96545f77cdd89398157c079f230ba50da14c12fa88e2a5c201950"
+ },
+ "external": {
+  "path": "data/v2/external_pii.csv",
+  "sha256": "428bb44ba16b40cb956a9abd65412633f4c6cfe4fc484c4d4a5413939f3cbd25"
+ },
+ "git": {
+  "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+  "branch": "nouran/integration",
+  "dirty": true,
+  "dirty_files": [
+   "?? data/.DS_Store",
+   "?? data/v2/.DS_Store"
+  ]
+ },
+ "defences_frozen": {
+  "tag": "defences-frozen",
+  "status": "same",
+  "differing_files": []
+ },
+ "registries": {
+  "detectors": {
+   "registry": "detectors/registry.py",
+   "builtin": false,
+   "sha256": "1c3cc1d7b253aa9d2058dee733a361a4dfec75f3acad50d9f11bf9f5e48ce402"
+  },
+  "defences": {
+   "registry": "defences/registry.py",
+   "builtin": false,
+   "sha256": "b3d6495a0f5f0285c99357f8cb4d76ab265b53a193ced490420d259d662550b0"
+  },
+  "attacks": {
+   "registry": "attacks/registry.py",
+   "builtin": false,
+   "sha256": "6e1fd4c904d5929bc65fe7785c0e0afcdf1eaf9e845c0c19420dea19270945b1"
+  }
+ },
+ "code_hash": {
+  "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+  "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+ },
+ "packages": {
+  "python": "3.13.9",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": null,
+  "transformers": "5.24.1",
+  "tokenizers": "0.23.3",
+  "spacy": "3.8.18",
+  "presidio-analyzer": "2.2.366",
+  "en-core-web-sm": "3.8.0",
+  "en-core-web-lg": null,
+  "detect-secrets": "1.5.0",
+  "pyarrow": "27.0.0",
+  "joblib": "1.6.0"
+ },
+ "pipelines": {
+  "regex": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "presidio": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "FINANCIAL",
+    "PERSONAL_ID"
+   ]
+  },
+  "tfidf": {
+   "trainable": true,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "regex+presidio": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "decode+regex": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "decode+presidio": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "FINANCIAL",
+    "PERSONAL_ID"
+   ]
+  },
+  "detect_secrets": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL"
+   ]
+  },
+  "tagger": {
+   "trainable": true,
+   "needs_gpu": true,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "regex+tagger": {
+   "trainable": true,
+   "needs_gpu": true,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  },
+  "regex+tagger+tfidf": {
+   "trainable": true,
+   "needs_gpu": true,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID",
+    "BUSINESS_CONFIDENTIAL"
+   ]
+  }
+ },
+ "units": {
+  "regex__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "presidio__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "regex+presidio__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+regex__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+presidio__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "regex__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "presidio__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6065
+  },
+  "regex+presidio__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+regex__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+presidio__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__norm__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "tfidf__adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6058
+  },
+  "tfidf__norm+adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6063
+  },
+  "regex__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "presidio__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "regex+presidio__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+regex__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+presidio__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__none__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "regex__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "presidio__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6065
+  },
+  "regex+presidio__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+regex__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+presidio__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__norm__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "tfidf__adv__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6058
+  },
+  "tfidf__norm+adv__s13__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6063
+  },
+  "regex__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "presidio__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "regex+presidio__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+regex__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6057
+  },
+  "decode+presidio__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__none__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "regex__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "presidio__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "tfidf__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6065
+  },
+  "regex+presidio__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+regex__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6059
+  },
+  "decode+presidio__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6066
+  },
+  "detect_secrets__norm__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6083
+  },
+  "tfidf__adv__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6058
+  },
+  "tfidf__norm+adv__s7__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6063
+  },
+  "regex__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "presidio__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6254
+  },
+  "regex+presidio__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+regex__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+presidio__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "detect_secrets__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "regex__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "presidio__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "tfidf__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex+presidio__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+regex__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+presidio__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "detect_secrets__norm__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "tfidf__adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__norm+adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "presidio__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6254
+  },
+  "regex+presidio__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+regex__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+presidio__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "detect_secrets__none__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "regex__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "presidio__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "tfidf__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex+presidio__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+regex__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+presidio__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "detect_secrets__norm__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "tfidf__adv__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__norm+adv__s13__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "presidio__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6254
+  },
+  "regex+presidio__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+regex__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6243
+  },
+  "decode+presidio__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "detect_secrets__none__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "regex__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "presidio__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "tfidf__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex+presidio__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+regex__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6245
+  },
+  "decode+presidio__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6262
+  },
+  "detect_secrets__norm__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6295
+  },
+  "tfidf__adv__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6255
+  },
+  "tfidf__norm+adv__s7__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6253
+  },
+  "regex__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "presidio__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "tfidf__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5959
+  },
+  "regex+presidio__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5951
+  },
+  "decode+regex__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "decode+presidio__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "detect_secrets__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "regex__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "presidio__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "tfidf__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5958
+  },
+  "regex+presidio__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+regex__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+presidio__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "detect_secrets__norm__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "tfidf__adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "tfidf__norm+adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "regex__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "presidio__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "tfidf__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5959
+  },
+  "regex+presidio__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5951
+  },
+  "decode+regex__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "decode+presidio__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "detect_secrets__none__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "regex__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "presidio__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "tfidf__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5958
+  },
+  "regex+presidio__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+regex__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+presidio__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "detect_secrets__norm__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "tfidf__adv__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "tfidf__norm+adv__s13__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "regex__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "presidio__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "tfidf__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5959
+  },
+  "regex+presidio__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5951
+  },
+  "decode+regex__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "decode+presidio__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5964
+  },
+  "detect_secrets__none__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "regex__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "presidio__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "tfidf__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5958
+  },
+  "regex+presidio__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+regex__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "decode+presidio__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5969
+  },
+  "detect_secrets__norm__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5990
+  },
+  "tfidf__adv__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5952
+  },
+  "tfidf__norm+adv__s7__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 5954
+  },
+  "regex__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "presidio__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "tfidf__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+regex__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+presidio__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "detect_secrets__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "regex__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "presidio__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "tfidf__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+regex__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+presidio__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "detect_secrets__norm__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "tfidf__adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6180
+  },
+  "tfidf__norm+adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6185
+  },
+  "regex__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "presidio__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "tfidf__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+regex__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+presidio__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "detect_secrets__none__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "regex__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "presidio__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "tfidf__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+regex__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+presidio__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "detect_secrets__norm__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "tfidf__adv__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6180
+  },
+  "tfidf__norm+adv__s13__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6185
+  },
+  "regex__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "presidio__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "tfidf__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+regex__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "decode+presidio__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6197
+  },
+  "detect_secrets__none__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "regex__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "presidio__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "tfidf__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6186
+  },
+  "regex+presidio__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+regex__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6196
+  },
+  "decode+presidio__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6201
+  },
+  "detect_secrets__norm__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6203
+  },
+  "tfidf__adv__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6180
+  },
+  "tfidf__norm+adv__s7__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6185
+  },
+  "regex__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "tfidf__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "detect_secrets__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "regex__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "tfidf__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "detect_secrets__norm__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "tfidf__adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6188
+  },
+  "tfidf__norm+adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6189
+  },
+  "regex__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "tfidf__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "detect_secrets__none__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "regex__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "tfidf__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "detect_secrets__norm__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "tfidf__adv__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6188
+  },
+  "tfidf__norm+adv__s13__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6189
+  },
+  "regex__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "tfidf__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6206
+  },
+  "detect_secrets__none__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "regex__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "presidio__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "tfidf__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6190
+  },
+  "regex+presidio__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6199
+  },
+  "decode+regex__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6198
+  },
+  "decode+presidio__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6210
+  },
+  "detect_secrets__norm__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6221
+  },
+  "tfidf__adv__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6188
+  },
+  "tfidf__norm+adv__s7__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 6189
+  },
+  "regex__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__norm__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__none__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__norm__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__adv__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm+adv__s13__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__none__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "presidio__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+presidio__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+regex__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "decode+presidio__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "detect_secrets__norm__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__adv__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "tfidf__norm+adv__s7__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "d97482734ec3ccc131758d63f92e135a197a9b9a",
+   "records": 2000
+  },
+  "regex+tagger+tfidf__adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger+tfidf__adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger+tfidf__adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger+tfidf__adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger+tfidf__adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger+tfidf__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger+tfidf__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger+tfidf__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger+tfidf__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger+tfidf__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger__adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger__adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger__adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger__adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger__adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "tagger__adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "tagger__adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "tagger__adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "tagger__adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "tagger__adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "tagger__none__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "tagger__none__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "tagger__none__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "tagger__none__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "tagger__none__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger+tfidf__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger+tfidf__norm+adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger+tfidf__norm+adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger+tfidf__norm+adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger+tfidf__norm+adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger+tfidf__norm+adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger__norm+adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "regex+tagger__norm+adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "regex+tagger__norm+adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "regex+tagger__norm+adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "regex+tagger__norm+adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "tagger__none__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "tagger__norm+adv__s42__f0.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5327
+  },
+  "tagger__norm+adv__s42__f1.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5539
+  },
+  "tagger__norm+adv__s42__f2.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5231
+  },
+  "tagger__norm+adv__s42__f3.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5456
+  },
+  "tagger__norm+adv__s42__f4.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 5468
+  },
+  "regex+tagger+tfidf__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger+tfidf__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "regex+tagger__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "tagger__adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  },
+  "tagger__norm+adv__s42__external.parquet": {
+   "code_hash": "1fd50fc52e52c7781fa5",
+   "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+   "records": 2000
+  }
+ },
+ "earlier_invocations": [
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "none",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42,13,7",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T10:44:07+00:00",
+   "end": null,
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "none",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T10:47:01+00:00",
+   "end": "2026-12-28T11:51:33+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "adv",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T11:51:37+00:00",
+   "end": null,
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "none",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T12:30:59+00:00",
+   "end": "2026-12-28T12:36:02+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "adv",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T12:36:03+00:00",
+   "end": "2026-12-28T15:24:33+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "norm",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T15:24:38+00:00",
+   "end": null,
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   },
+   "packages": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "spacy": "3.8.18",
+    "presidio-analyzer": "2.2.366",
+    "en-core-web-sm": "3.8.0",
+    "en-core-web-lg": "3.8.0",
+    "detect-secrets": "1.5.0",
+    "pyarrow": "27.0.0",
+    "joblib": "1.6.0"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "none",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T15:58:05+00:00",
+   "end": null,
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "norm+adv",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "0,1,2,3,4",
+    "seeds": "42",
+    "external": null,
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T16:08:17+00:00",
+   "end": "2026-12-28T18:52:15+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "all",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "none",
+    "seeds": "42",
+    "external": "data/v2/external_pii.csv",
+    "out": "/content/drive/MyDrive/DLP_v2_runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T18:52:18+00:00",
+   "end": null,
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "nouran/integration",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   },
+   "packages": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "spacy": "3.8.18",
+    "presidio-analyzer": "2.2.366",
+    "en-core-web-sm": "3.8.0",
+    "en-core-web-lg": "3.8.0",
+    "detect-secrets": "1.5.0",
+    "pyarrow": "27.0.0",
+    "joblib": "1.6.0"
+   }
+  },
+  {
+   "args": {
+    "data": "data/v2/dlp_v2.csv",
+    "pipelines": "all",
+    "defences": "adv,norm+adv",
+    "attacks": "all",
+    "adaptive": "none",
+    "folds": "none",
+    "seeds": "42",
+    "external": "data/v2/external_pii.csv",
+    "out": "/tmp/dlp/runs/final",
+    "only_gpu": true,
+    "no_gpu": false
+   },
+   "start": "2026-12-28T20:06:12+00:00",
+   "end": "2026-12-28T21:00:13+00:00",
+   "git": {
+    "commit": "f2833c2d0be21ee3582e932620ac7c46c18113f3",
+    "branch": "",
+    "dirty": false,
+    "dirty_files": []
+   },
+   "code_hash": {
+    "model": "1fd50fc52e52c7781fa56c43df53f6f4ee9acbed816d2ac5a738f17e17bd4bea",
+    "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+   },
+   "packages": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.24.1",
+    "tokenizers": "0.23.3",
+    "spacy": "3.8.18",
+    "presidio-analyzer": "2.2.366",
+    "en-core-web-sm": "3.8.0",
+    "en-core-web-lg": "3.8.0",
+    "detect-secrets": "1.5.0",
+    "pyarrow": "27.0.0",
+    "joblib": "1.6.0"
+   }
+  }
+ ]
+}

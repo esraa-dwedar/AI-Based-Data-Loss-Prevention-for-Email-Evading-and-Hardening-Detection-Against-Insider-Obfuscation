@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllllll}
+\toprule
+\textbf{Pipeline} & \textbf{Defence} & \textbf{Metric} & \textbf{Emails of fold} & \textbf{Group} & \textbf{Number of emails} & \textbf{First training} & \textbf{Second training} & \textbf{Same outcome} \\
+\midrule
+RoBERTa tagger & none & Detection rate & 0 & Clean sensitive emails & 254 & 0.902 & 0.898 & 0.949 \\
+RoBERTa tagger & none & False-alarm rate & 0 & Clean normal emails & 448 & 0.036 & 0.045 & 0.982 \\
+RoBERTa tagger & none & Attacked detection rate & 0 & Attacks that adversarial training may use & 1,726 & 0.561 & 0.524 & 0.917 \\
+RoBERTa tagger & none & Attacked detection rate & 0 & Attacks held out & 885 & 0.464 & 0.444 & 0.914 \\
+RoBERTa tagger & none & Attacked detection rate & 0 & Attacks post\_freeze & 1,290 & 0.364 & 0.328 & 0.929 \\
+Regex + tagger & none & Detection rate & 0 & Clean sensitive emails & 254 & 0.917 & 0.925 & 0.961 \\
+Regex + tagger & none & False-alarm rate & 0 & Clean normal emails & 448 & 0.129 & 0.138 & 0.982 \\
+Regex + tagger & none & Attacked detection rate & 0 & Attacks that adversarial training may use & 1,726 & 0.615 & 0.582 & 0.924 \\
+Regex + tagger & none & Attacked detection rate & 0 & Attacks held out & 885 & 0.490 & 0.476 & 0.924 \\
+Regex + tagger & none & Attacked detection rate & 0 & Attacks post\_freeze & 1,290 & 0.410 & 0.389 & 0.951 \\
+\bottomrule
+\end{tabular}}
+\caption{R9. The same model trained twice with the same seed.}
+\label{tab:R9}
+\par\footnotesize GPU training is not exactly repeatable. All other tables use the first training. One fold only, so this shows that the variation exists, not how large it is on average. RoBERTa tagger, Regex + tagger: one training seed, so the interval does not cover the variation between training runs.
+\end{table}

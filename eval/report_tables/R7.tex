@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+\textbf{Group} & \textbf{Value} & \textbf{Emails} & \textbf{Clusters} & \textbf{External set} \\
+\midrule
+All &  & 3,507 & 888 & 2,000 \\
+\midrule
+Kind and source & Sensitive, inserted text & 1,104 & 368 & -- \\
+Kind and source & Internal level, inserted text & 120 & 40 & -- \\
+Kind and source & Sensitive, real Enron email & 39 & 30 & -- \\
+Kind and source & Sensitive, real CEAS email & 8 & 8 & -- \\
+Kind and source & Internal level, real CEAS email & 1 & 1 & -- \\
+Kind and source & Hard negative, inserted text & 276 & 92 & -- \\
+Kind and source & Look-alike, inserted text & 207 & 69 & -- \\
+Kind and source & Normal, real Enron email & 1,461 & 124 & -- \\
+Kind and source & Normal, real CEAS email & 291 & 187 & -- \\
+\midrule
+Category & CREDENTIAL & 323 & 109 & 226 \\
+Category & FINANCIAL & 368 & 124 & 321 \\
+Category & PERSONAL\_ID & 419 & 158 & 681 \\
+Category & BUSINESS\_CONFIDENTIAL & 319 & 110 & 0 \\
+Category & NON\_SENSITIVE & 2,235 & 472 & 1,000 \\
+Category & more than one & 157 & 53 & 227 \\
+\midrule
+Level & Public & 2,235 & 472 & 1,000 \\
+Level & Internal & 121 & 41 & 0 \\
+Level & Confidential & 521 & 196 & 464 \\
+Level & Restricted & 630 & 212 & 536 \\
+\bottomrule
+\end{tabular}}
+\caption{R7. The two test sets.}
+\label{tab:R7}
+\par\footnotesize An email with several categories counts in each. A cluster can hold several kinds.
+\end{table}

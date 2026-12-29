@@ -1,0 +1,13 @@
+dataset,pipeline,defence,emails,n,agreement
+dlp_v2,regex,none,attacked,6241,1
+dlp_v2,regex,none,clean,3507,1
+dlp_v2,regex,norm,attacked,6241,1
+dlp_v2,regex,norm,clean,3507,1
+dlp_v2,tfidf,none,attacked,6241,1
+dlp_v2,tfidf,none,clean,3507,1
+dlp_v2,tfidf,norm,attacked,6241,1
+dlp_v2,tfidf,norm,clean,3507,1
+external_pii,regex,none,clean,2000,1
+external_pii,regex,norm,clean,2000,1
+external_pii,tfidf,none,clean,2000,1
+external_pii,tfidf,norm,clean,2000,1
