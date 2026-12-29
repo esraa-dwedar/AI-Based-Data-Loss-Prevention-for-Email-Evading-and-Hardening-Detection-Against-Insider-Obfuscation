@@ -1,174 +1,298 @@
-# Privacy-Aware AI Data Loss Prevention for Email Systems
+# AI-Based Data Loss Prevention for Email: Evading and Hardening Detection Against Insider Obfuscation
 
-**Evading and Hardening AI-Driven Email DLP Against Insider Obfuscation**
+A university data security project by Esraa Hasan Dwedar, Belal Salah Hassan and Nouran Ahmed Elsheikh,
+supervised by Dr. Ahmed Arafa.
+
+**Full report:** [report/DLP report Final.pdf](report/DLP%20report%20Final.pdf)
 
 ## Overview
 
-This project is a research prototype of an AI-powered Data Loss Prevention (DLP) system for email. It examines email subjects and bodies for sensitive information (credentials, personal identifiers, financial details, confidential business terms), assigns a sensitivity level (Public, Internal, Confidential, Restricted), and recommends a policy action (Allow, Warn, Mask or Block).
+This project is a research prototype of a Data Loss Prevention (DLP) system for email. It examines email subjects
+and bodies for sensitive information (credentials, financial details, personal identifiers, confidential business
+information), assigns a sensitivity level (Public, Internal, Confidential, Restricted) and recommends a policy
+action.
 
 The project answers three questions:
 
-1. How well do rule-based and AI detectors find sensitive data in clean email?
-2. How easily can an insider evade them by obfuscating the text (spacing, look-alike characters, encodings, splitting, paraphrase)?
-3. How much do normalization and adversarial training reduce evasion, and what do they cost in false alarms?
+1. How well do rule-based and machine-learning detectors find sensitive data in clean email?
+2. How often does obfuscated sensitive email pass as Public?
+3. How much do input normalisation and adversarial training reduce that, and at what cost in false alarms?
 
-The system only recommends or simulates actions. It does not connect to a real mailbox. All DLP data is synthetic: no real passwords, personal records or financial details are used.
+The system only recommends actions. It does not connect to a real mailbox, and every injected secret is fictional.
+The emails that carry the secrets are real (see [Data](#data)).
 
-The full proposal is in [`docs/`](docs/).
+**Threat model.** The attacker is an insider who rewrites an email so that it passes the DLP while the recipient
+can still read the secret. A static attacker rewrites once; an adaptive attacker sees the predicted level and can
+try 10, 50 or 200 times. Attachments, images and other exit channels are out of scope. Full text:
+[attacks/threat_model.md](attacks/threat_model.md).
 
-## Project Structure
+## Policy table
+
+| Level | Internal recipient | External recipient |
+|---|---|---|
+| Public | Allow | Allow |
+| Internal | Allow (logged) | Warn |
+| Confidential | Warn | Mask |
+| Restricted | Mask | Block |
+
+The highest level reported by any detector wins. A sensitive email with more than one category is raised by one
+level, and a low-confidence result is never silently allowed: it becomes a warning.
+
+## Project structure
 
 ```
 .
-├── 00_phase1_setup.ipynb   Phase 1: workspace setup and DLP policy table
-├── docs/                   Project proposal
+├── detectors/            Detector registry, decoding step, secret scanner, second NER, LLM classifier
+├── defences/             Defence registry (normalisation, adversarial training)
+├── attacks/              Threat model, attack families, adaptive attacker, red team, masking leakage
+├── eval/                 Runner, cross-validation, statistics, tables, figures, GPU notebooks, tests
+├── src/                  Policy table, core detectors, attacks, normaliser and hardening code
 ├── data/
-│   ├── raw/                Original datasets (not included, see Data below)
-│   ├── processed/          Train / val / test splits, DLP dataset, adversarial training sets
-│   └── attacked/           Test set after evasion attacks, and the M1/M2 manual review sheet
-├── src/                    Detection, attack, evasion, normalization and hardening code
-├── models/                 Trained models (not included, see Models below)
-├── notebooks/              Phases 2-8 (Google Colab / local GPU)
-├── gpu_setup/              NVIDIA driver / CUDA setup scripts for local training
-├── requirements-frozen.txt Exact package versions used for the results
-└── results/
-    ├── tables/             Result tables for every phase (CSV)
-    ├── figures/            Plots
-    ├── cv/                 Phase 4 cross-validation fold predictions
-    ├── phase6/             Cached Phase 6 predictions
-    ├── phase7/             Cached Phase 7 predictions
-    └── final/              Final tables, figure and auto-generated summary
+│   ├── v2/               Current dataset, external test set, hand-check sheets
+│   └── processed/, attacked/   First version (v1)
+├── results/
+│   ├── v2/runs/final/    Metrics and figures of the run used in the report
+│   └── final/, tables/   Results of the first version (v1)
+├── report/               Final report, policy-table check, masking and post-freeze summaries
+├── docs/                 Project proposal
+├── notebooks/            First version (v1), phases 2-8
+├── gpu_setup/            NVIDIA driver and CUDA setup scripts
+└── requirements-frozen.txt
 ```
 
 ### Source modules (`src/`)
 
 | Module | Purpose |
 |---|---|
-| `policy.py` | DLP policy table: category + context → sensitivity level → action |
-| `dlp_data.py` | Synthetic email generator (68 templates), labelling and template-grouped splits |
+| `policy.py` | DLP policy table: level and recipient give the action |
 | `detectors.py` | Regex detector (Luhn, IBAN mod-97, keyword context) and Presidio wrapper |
 | `ml_detectors.py` | TF-IDF + logistic regression classifier and RoBERTa span tagger |
-| `dlp_eval.py` | Metrics, masking scores, template-cluster bootstrap CIs, paired differences |
-| `attacks.py` | The 18 obfuscation attacks (21 strength variants) |
-| `evasion.py` | Evasion / downgrade indicators and recoverability checks |
-| `normalize.py` | Text normalizer (NFKC + UTS #39 confusables, zero-width, leet, spacing, spelled digits) |
+| `attacks.py` | The 18 first-version obfuscation attacks |
+| `evasion.py` | Evasion indicators and recoverability checks |
+| `normalize.py` | Text normaliser (NFKC and confusables, zero-width, leet, spacing, spelled digits) |
 | `harden.py` | Adversarial training data and hardened pipeline builders |
+| `dlp_data.py`, `dlp_eval.py` | First-version data generator and metrics |
 
-## Pipeline
+### Evaluation modules (`eval/`)
 
-| Phase | Notebook | What it does |
-|---|---|---|
-| 1 | `00_phase1_setup` | Installs libraries, creates folders, Presidio smoke test, dataset format and policy table |
-| 2 | `notebooks/01_data_preparation` | Generates 1,524 labelled emails from 68 templates, splits by template (train 1,005 / val 252 / test 267), adds legitimate CEAS_08 emails as normal examples |
-| 3 | `notebooks/02_detectors` | Builds Regex, Presidio, TF-IDF + LR and a RoBERTa span tagger, plus combined pipelines; tuned on validation only |
-| 4 | `notebooks/03_clean_evaluation` | Locked test-split evaluation with template-bootstrap 95% CIs, 3 RoBERTa seeds, paired differences, and template-grouped 5-fold CV |
-| 5 | `notebooks/04_attack_suite` | Runs 18 attacks on the 144 sensitive test emails, verifies recoverability independently, builds the M1/M2 manual review sheet |
-| 6 | `notebooks/05_evasion_measurement` | Measures evasion and downgrades per attack, group and pipeline; held-out attacks reported separately |
-| 7 | `notebooks/06_hardening` | Hardening with normalization, adversarial training, and both; measures evasion and the clean-data cost |
-| 8 | `notebooks/07_report_and_demo` | Builds the final results pack (`results/final/`) and a live baseline-vs-hardened demo |
-
-### Detectors
-
-| Detector | Description | Gives spans (masking)? |
-|---|---|---|
-| Regex | Validated patterns (Luhn, IBAN mod-97, keyword context), like commercial DLP "sensitive info types" | Yes |
-| Presidio | Microsoft Presidio, entity types mapped to the project categories; only the score threshold is tuned | Yes |
-| TF-IDF + LR | Per-category classifier; C and thresholds chosen by template-grouped CV within train | No |
-| RoBERTa tagger | Token-level span tagger (AdamW, lr 3e-5, early stopping on validation span-F1) | Yes |
-
-Combined pipelines (e.g. `Regex + RoBERTa`) take the highest sensitivity level any member detector reports.
-
-### Attack suite
-
-| Group | Attacks |
+| Module | Purpose |
 |---|---|
-| Character | C1 letter spacing, C2 separators, C3 leetspeak, C4 homoglyphs, **C5 zero-width characters**, C6 typos |
-| Encoding | E1 Base64, E2 reversed text, E3 numbers as words, **E4 spelled-out characters** |
-| Structural | S1 line breaks, S2 secret moved between subject and body, **S3 filler text** |
-| Semantic | M1 indirect reference, M2 paraphrase (both checked by hand), **M3 synonyms** |
-| Hybrid | **H1 homoglyphs + spacing**, H2 split Base64 |
-
-**Bold** attacks are held out: they are never used in adversarial training, so they measure how well the defences generalise to unseen attacks.
-
-Of 3,024 generated attacked emails, 2,232 were actually changed by the attack. 2,016 were verified recoverable by an independent inverse, 54 could not be undone by the original normalizer, and 162 (M1/M2) go to manual review.
-
-## Results
-
-Every number below comes from `results/final/` and is shown with a template-cluster bootstrap 95% CI (5,000 resamples). The test split has 267 emails, 144 of them sensitive.
-
-### Clean test performance (Phase 4)
-
-| Pipeline | Macro-F1 | Detection rate | False-alarm rate |
-|---|---|---|---|
-| Regex | 0.660 [0.33, 0.99] | 0.625 [0.25, 1.00] | 0.016 [0.00, 0.05] |
-| Presidio | 0.364 [0.00, 0.62] | 0.375 [0.00, 0.75] | 0.008 [0.00, 0.04] |
-| TF-IDF + LR | 0.688 [0.49, 0.98] | 0.660 [0.33, 0.99] | 0.033 [0.00, 0.06] |
-| RoBERTa tagger | 0.916 [0.80, 1.00] | 0.938 [0.83, 1.00] | 0.163 [0.00, 0.41] |
-| Regex + RoBERTa | 0.917 [0.81, 1.00] | 0.958 [0.87, 1.00] | 0.179 [0.01, 0.43] |
-| Regex + RoBERTa + TF-IDF | 0.915 [0.81, 0.99] | 0.972 [0.91, 1.00] | 0.195 [0.02, 0.44] |
-
-### Evasion before and after hardening (Phases 6-7)
-
-Evasion rate is the share of attacked emails whose clean version was detected but whose attacked version came out **Public**. Lower is better.
-
-**Held-out (unseen) attacks**
-
-| Pipeline | Baseline | Normalization | Adversarial training | Norm + adv |
-|---|---|---|---|---|
-| Regex | 0.565 [0.45, 0.68] | 0.236 [0.19, 0.29] | n/a | n/a |
-| Presidio | 0.656 [0.50, 1.00] | 0.281 [0.25, 0.33] | n/a | n/a |
-| TF-IDF + LR | 0.254 [0.13, 0.38] | 0.104 [0.05, 0.17] | 0.257 [0.12, 0.37] | 0.076 [0.03, 0.13] |
-| RoBERTa tagger | 0.490 [0.34, 0.69] | 0.220 [0.12, 0.34] | 0.056 [0.01, 0.10] | 0.077 [0.02, 0.19] |
-| Regex + RoBERTa | 0.473 [0.32, 0.69] | 0.209 [0.11, 0.34] | 0.044 [0.01, 0.09] | 0.077 [0.02, 0.19] |
-| Regex + RoBERTa + TF-IDF | 0.270 [0.15, 0.46] | 0.153 [0.07, 0.27] | 0.054 [0.01, 0.13] | 0.042 [0.01, 0.08] |
-
-**Training-set attacks**
-
-| Pipeline | Baseline | Normalization | Adversarial training | Norm + adv |
-|---|---|---|---|---|
-| Regex | 0.659 [0.53, 0.76] | 0.407 [0.31, 0.49] | n/a | n/a |
-| Presidio | 0.724 [0.67, 0.79] | 0.470 [0.43, 0.52] | n/a | n/a |
-| TF-IDF + LR | 0.219 [0.10, 0.35] | 0.092 [0.04, 0.15] | 0.082 [0.02, 0.15] | 0.026 [0.00, 0.05] |
-| RoBERTa tagger | 0.315 [0.19, 0.45] | 0.134 [0.05, 0.24] | 0.037 [0.01, 0.07] | 0.018 [0.00, 0.04] |
-| Regex + RoBERTa | 0.282 [0.17, 0.42] | 0.133 [0.05, 0.24] | 0.037 [0.01, 0.07] | 0.018 [0.00, 0.04] |
-| Regex + RoBERTa + TF-IDF | 0.161 [0.08, 0.28] | 0.079 [0.02, 0.17] | 0.019 [0.00, 0.05] | 0.009 [0.00, 0.03] |
-
-Regex and Presidio have no trained parts, so they only have baseline and normalization results.
-
-![Baseline vs hardened evasion per attack](results/final/figure_baseline_vs_hardened.png)
-
-### Key findings
-
-- **Obfuscation breaks every detector.** On unseen attacks the baseline misses 25-66% of emails it caught when clean. Rule-based detectors (Regex, Presidio) are the easiest to evade.
-- **Normalization alone roughly halves evasion** for every pipeline, and every reduction is significant (paired CI excludes 0). It cannot undo encodings (E1/E2/H2) or structural splitting (S1-S3).
-- **Adversarial training is the strongest defence for RoBERTa.** On held-out attacks, Regex + RoBERTa drops from 0.473 to 0.044 (adv) or 0.077 (norm + adv). For TF-IDF, adversarial training alone does not help on held-out attacks (0.254 → 0.257, not significant), but combined with normalization it does (0.076).
-- **The fixed normalizer closes the gap.** The 54 emails the original normalizer could not undo were evaded about 60% of the time by the RoBERTa pipelines at baseline, and 0% after normalization.
-- **Hardening has a clean-data cost.** The chosen hardened pipeline, `Regex + RoBERTa [norm+adv]`, keeps the false-alarm rate about the same (0.179 → 0.163) but lowers clean detection (0.958 → 0.882) and macro-F1 (0.917 → 0.866).
-- **Normalizer side effects were reduced.** The original `normalize()` changed 607 of 1,524 clean emails; `normalize_v2` changes only 140.
-
-The full auto-generated summary is in [`results/final/summary.md`](results/final/summary.md).
+| `run_all.py` | Trains per fold and seed, predicts clean and attacked emails, resumes if interrupted |
+| `dataset.py` | Loads the data and builds cluster-grouped folds |
+| `metrics.py`, `stats.py` | Metrics, two-stage cluster bootstrap, permutation tests with Holm correction |
+| `tables.py`, `figures.py` | Report tables R1-R9 and figures |
+| `contract.md` | The shared interfaces between data, detectors, defences and attacks |
 
 ## Data
 
-- **DLP dataset:** synthetic, labelled emails generated from 62 templates with placeholder values only (credentials, financial, personal IDs, business-confidential, normal emails, and benign look-alikes). The processed splits are in `data/processed/`, and the expected columns are shown in `data/raw/dataset_template.csv`.
-- **Phishing dataset:** CEAS_08 from the *Phishing Email Curated Datasets* (Champa et al., Zenodo record 8339691, CC BY 4.0). Only legitimate emails (label 0) are used, as extra normal examples for false-alarm testing; emails with obvious sensitive patterns are dropped. It is **not** a sensitive-data leakage dataset and is not used as the DLP target. The raw file (about 68 MB) is not included; notebook `01` downloads it and checks its MD5.
+| Set | Contents |
+|---|---|
+| Main (`data/v2/dlp_v2.csv`) | 3,507 emails in 888 clusters and 5 folds; 1,272 sensitive, 2,235 normal |
+| External test (`data/v2/external_pii.csv`) | 2,000 synthetic documents by other authors, half sensitive; never used for training or tuning |
 
-## Models
+The main set holds 1,707 real Enron emails with inserted text (569 scenarios, three emails each), 1,500 Enron
+emails and 300 legitimate CEAS 2008 emails without inserted text. It includes hard negatives (public information
+on a confidential-sounding topic) and look-alikes (harmless text that resembles a secret).
 
-Trained models (TF-IDF + LR, three RoBERTa seeds, the span tagger and the adversarially trained variants) take about 3 GB and are not included. Re-running notebooks `02`, `03` and `06` recreates them in `models/`. The hardened configuration is recorded in `models/hardened_config.json`.
+**Hand check.** One reviewer checked a random 200 emails and found no wrong label; 12 further disputed labels
+were changed. Most other emails were not read by a person.
+
+**Privacy.** Private details of real people that we found were replaced with fictional values. Some may remain, so
+please do not redistribute the data more widely than needed. Sources and licences:
+[data/v2/README.md](data/v2/README.md).
+
+## Detectors
+
+| Detector | Description | Gives spans (masking)? |
+|---|---|---|
+| Regex | Validated patterns and keyword context | Yes |
+| Presidio | Microsoft Presidio (`en_core_web_sm`), financial and personal identifiers only | Yes |
+| TF-IDF + LR | One classifier per category on word and character n-grams | No |
+| RoBERTa tagger | Transformer that marks sensitive spans | Yes |
+| detect-secrets | Off-the-shelf secret scanner, credentials only | Not measured |
+| Decoding + Regex / Presidio | Base64, URL and hex text decoded before detection | Spans refer to the decoded text |
+
+Combined pipelines (for example `Regex + tagger`) take the highest level any member reports. TruffleHog, a second
+NER model and a zero- or few-shot LLM classifier are implemented and switch on when available
+(see [detectors/registry.py](detectors/registry.py)); they were not run.
+
+## Defences
+
+- **Normalisation** cleans each email before detection: invisible characters, look-alike letters, spacing,
+  spelled-out symbols and numbers, and simple substitutions in trigger words.
+- **Adversarial training** adds attacked copies of training emails. Held-out attacks are never used.
+
+Both are fixed by the git tag `defences-frozen`.
+
+## Attack suite
+
+| Group | Attacks |
+|---|---|
+| Character | C1 letter spacing, C2 separators, C3 leetspeak, C4 look-alike letters, **C5 zero-width characters**, C6 typos |
+| Encoding | E1 Base64, E2 reversed text, E3 numbers as words, **E4 spelled-out characters** |
+| Structural | S1 line breaks, S2 secret moved between subject and body, **S3 filler text** |
+| Semantic | M1 indirect reference, M2 paraphrase (not scored on v2), **M3 synonyms** |
+| Hybrid | **H1 look-alikes + spacing**, H2 split Base64 |
+| Later families | **P1 accent overlay**, **P2 invisible interleaving**, **P3 unusual spaces**, **P4 key-value table** |
+| Adaptive | A1, label-only attacker with a query budget |
+
+**Bold** attacks are never used in adversarial training. P1-P4 were committed on 24 December 2026, before the
+freeze tag (25 December). An attack counts only if the secret can still be recovered.
+
+## Results
+
+All numbers are from `results/v2/runs/final/`, out-of-fold on the main set unless stated. 95% intervals are in
+brackets; they come from a two-stage cluster bootstrap.
+
+### Clean emails
+
+| Pipeline | Macro-F1 | Detection rate | False-alarm rate |
+|---|---|---|---|
+| Regex | 0.558 [0.52, 0.59] | 0.540 [0.49, 0.59] | 0.098 [0.08, 0.12] |
+| Presidio | 0.201 [0.17, 0.23] | 0.172 [0.14, 0.21] | 0.069 [0.05, 0.09] |
+| Regex + Presidio | 0.560 [0.52, 0.59] | 0.545 [0.50, 0.59] | 0.099 [0.08, 0.12] |
+| detect-secrets | 0.035 [0.01, 0.06] | 0.019 [0.01, 0.03] | 0.000 [0.000, 0.002] |
+| TF-IDF | 0.760 [0.73, 0.79] | 0.804 [0.77, 0.84] | 0.082 [0.06, 0.10] |
+| RoBERTa tagger | 0.860 [0.83, 0.88] | 0.898 [0.87, 0.92] | 0.043 [0.03, 0.06] |
+| Regex + tagger | 0.819 [0.79, 0.84] | 0.921 [0.90, 0.94] | 0.137 [0.11, 0.17] |
+| Regex + tagger + TF-IDF | 0.779 [0.75, 0.80] | 0.967 [0.95, 0.98] | 0.198 [0.17, 0.23] |
+
+![ROC curves](eval/report_figures/fig_1_roc.png)
+
+### Attacked emails
+
+Share of attacked sensitive emails still detected. Higher is better. "not run" and "n/a" mark settings without a
+result.
+
+**Held-out attacks**
+
+| Pipeline | No defence | Normalisation | Adversarial training | Both |
+|---|---|---|---|---|
+| Regex | 0.221 | 0.425 | n/a | n/a |
+| Presidio | 0.097 | 0.144 | n/a | n/a |
+| Regex + Presidio | 0.229 | 0.427 | n/a | n/a |
+| detect-secrets | 0.004 | 0.013 | n/a | n/a |
+| TF-IDF | 0.625 | 0.764 | 0.692 | 0.772 |
+| RoBERTa tagger | 0.452 | not run | 0.948 | 0.836 |
+| Regex + tagger | 0.476 | not run | 0.958 | 0.853 |
+| Regex + tagger + TF-IDF | 0.730 | not run | 0.979 | 0.915 |
+
+**Later families (P1-P4)**
+
+| Pipeline | No defence | Normalisation | Adversarial training | Both |
+|---|---|---|---|---|
+| Regex | 0.249 | 0.330 | n/a | n/a |
+| Presidio | 0.095 | 0.109 | n/a | n/a |
+| Regex + Presidio | 0.251 | 0.336 | n/a | n/a |
+| detect-secrets | 0.005 | 0.009 | n/a | n/a |
+| TF-IDF | 0.587 | 0.698 | 0.729 | 0.737 |
+| RoBERTa tagger | 0.371 | not run | 0.897 | 0.812 |
+| Regex + tagger | 0.412 | not run | 0.929 | 0.852 |
+| Regex + tagger + TF-IDF | 0.672 | not run | 0.974 | 0.930 |
+
+![Attacked detection by attack and pipeline](eval/report_figures/fig_4_attacked_detection.png)
+
+### Adaptive attacker
+
+Share of detected emails that the attacker turned into Public. Lower is better. Not run against the tagger.
+
+| Pipeline | Defence | 10 queries | 50 queries | 200 queries |
+|---|---|---|---|---|
+| Regex | none | 0.619 [0.56, 0.67] | 0.656 [0.60, 0.71] | 0.672 [0.62, 0.73] |
+| Regex | norm | 0.585 [0.53, 0.64] | 0.622 [0.57, 0.68] | 0.638 [0.58, 0.69] |
+| Presidio | none | 0.484 [0.38, 0.58] | 0.571 [0.48, 0.67] | 0.616 [0.52, 0.71] |
+| Presidio | norm | 0.310 [0.22, 0.41] | 0.403 [0.31, 0.50] | 0.444 [0.35, 0.55] |
+| TF-IDF | none | 0.163 [0.13, 0.20] | 0.416 [0.37, 0.46] | 0.561 [0.52, 0.61] |
+| TF-IDF | norm | 0.162 [0.13, 0.19] | 0.416 [0.37, 0.46] | 0.560 [0.51, 0.61] |
+| TF-IDF | adv | 0.102 [0.08, 0.13] | 0.313 [0.28, 0.35] | 0.458 [0.41, 0.50] |
+| TF-IDF | norm+adv | 0.121 [0.09, 0.15] | 0.397 [0.35, 0.44] | 0.578 [0.53, 0.62] |
+
+### External test set
+
+No defence, clean documents.
+
+| Pipeline | Macro-F1 | Detection rate | False-alarm rate |
+|---|---|---|---|
+| Regex | 0.643 [0.61, 0.67] | 0.721 [0.69, 0.75] | 0.112 [0.09, 0.13] |
+| Presidio | 0.322 [0.30, 0.34] | 0.427 [0.40, 0.46] | 0.056 [0.04, 0.07] |
+| Regex + Presidio | 0.641 [0.61, 0.67] | 0.756 [0.73, 0.78] | 0.136 [0.11, 0.16] |
+| detect-secrets | 0.020 [0.01, 0.03] | 0.009 [0.00, 0.02] | 0.004 [0.00, 0.01] |
+| TF-IDF | 0.361 [0.33, 0.39] | 0.400 [0.37, 0.43] | 0.088 [0.07, 0.11] |
+| RoBERTa tagger | 0.396 [0.37, 0.42] | 0.552 [0.52, 0.58] | 0.019 [0.01, 0.03] |
+| Regex + tagger | 0.688 [0.66, 0.71] | 0.815 [0.79, 0.84] | 0.123 [0.10, 0.14] |
+| Regex + tagger + TF-IDF | 0.678 [0.65, 0.70] | 0.853 [0.83, 0.87] | 0.189 [0.16, 0.21] |
+
+### Masking
+
+Share of secrets still readable in full after masking (clean sensitive emails).
+
+| Category | Regex | Presidio | TF-IDF |
+|---|---|---|---|
+| Credential | 57% | 100% | 100% |
+| Financial | 52% | 77% | 100% |
+| Personal identifier | 32% | 87% | 100% |
+| Business confidential | 100% | 100% | 100% |
+
+TF-IDF gives no positions, so it cannot mask. The tagger was not measured, and these figures come from a run
+before 12 labels were corrected.
+
+### Policy check
+
+A team member who had not seen the policy table chose an action for 40 emails. It matched the table for 12 (30%),
+Cohen's kappa 0.12. The table is therefore a design choice open to dispute, not a validated standard.
+
+## Key findings
+
+- **The RoBERTa tagger is the best single detector on clean email**, but if only 1% of email is sensitive, most of
+  its alarms would still be false (precision 0.17).
+- **Clean performance does not mean robustness.** Without a defence, the tagger detected only 45% of emails with
+  held-out attacks.
+- **Adversarial training is the strongest defence for the tagger** (45% to 95%) with no measurable cost on clean
+  email. Adding normalisation lowered it to 84%; we do not know why.
+- **For TF-IDF, normalisation helps** against static attacks, but not against the adaptive attacker.
+- **False alarms depend on the kind of email.** Regex raised an alarm on 46% of normal CEAS emails and 4% of
+  normal Enron emails.
+- **Results do not transfer fully.** On the external documents, Regex detected more than the trained detectors.
 
 ## Reproducing the results
 
-1. Install the pinned dependencies: `pip install -r requirements-frozen.txt` (a CUDA GPU is needed for RoBERTa; see `gpu_setup/` for local driver setup).
-2. Run the notebooks in order: `00_phase1_setup.ipynb`, then `notebooks/01` to `07`.
-3. Phase 5 needs a manual step: both reviewers fill the M1/M2 sheet in `data/attacked/manual_review_M1_M2.csv` independently before section 7 is run.
-4. Phases 6 and 7 cache predictions in `results/phase6/` and `results/phase7/`, so an interrupted run resumes where it stopped.
+Python 3.13.
+
+```bash
+# 1. install
+pip install -r requirements-frozen.txt detect-secrets==1.5.0 pyarrow
+
+# 2. test
+python -m pytest eval/tests attacks/tests
+
+# 3. rebuild tables and figures from the saved metrics
+python eval/tables.py results/v2/runs/final
+
+# 4. rerun the pipelines that do not need a GPU
+python eval/run_all.py --data data/v2/dlp_v2.csv --external data/v2/external_pii.csv \
+    --no-gpu --out results/v2/runs/<run_id>
+
+# 5. masking leakage of a finished run
+python attacks/masking_leakage.py results/v2/runs/<run_id> --data data/v2/dlp_v2.csv
+```
+
+The tagger needs a GPU: use `eval/kaggle_gpu_run.ipynb` or `eval/colab_gpu_run.ipynb`. Trained models are not
+included.
 
 ## Limitations
 
-- This is a research prototype, not a production email gateway.
-- Results are based on synthetic data and may not generalize to real organizational email.
-- The test split has a single hard-negative template (18 near-identical emails), so false-alarm CIs are very wide.
-- M1/M2 (indirect reference, paraphrase) results depend on the manual review.
-- Normalization cannot undo encodings or structural splitting, which is why adversarial training is needed.
-- Differential privacy addresses one class of training-data privacy risks. It does not replace access controls, secure storage or data minimization.
+- A research prototype, not a production email gateway.
+- The sensitive text was written by language models; real leaks may differ.
+- One hand-check reviewer, and about 6% of emails checked at random.
+- The tagger was trained with one seed, and training on a GPU is not exactly repeatable.
+- The adaptive attacker was not run against the tagger; paraphrase attacks are not scored.
+- TruffleHog, the second NER model, the LLM classifier and the LLM red team were not run.
+- Differential privacy, mentioned in the proposal, was not carried out.
+
+## Team
+
+| Member | Workstream |
+|---|---|
+| Esraa Hasan Dwedar | Detectors and defences |
+| Nouran Ahmed Elsheikh | Data and evaluation |
+| Belal Salah Hassan | Attacks |
