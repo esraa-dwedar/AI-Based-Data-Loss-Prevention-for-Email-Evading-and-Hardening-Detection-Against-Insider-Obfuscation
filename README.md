@@ -287,12 +287,4 @@ included.
 - The tagger was trained with one seed, and training on a GPU is not exactly repeatable.
 - The adaptive attacker was not run against the tagger; paraphrase attacks are not scored.
 - TruffleHog, the second NER model, the LLM classifier and the LLM red team were not run.
-- Differential privacy, mentioned in the proposal, was not carried out.
 
-## Team
-
-| Member | Workstream |
-|---|---|
-| Esraa Hasan Dwedar | Detectors and defences |
-| Nouran Ahmed Elsheikh | Data and evaluation |
-| Belal Salah Hassan | Attacks |
