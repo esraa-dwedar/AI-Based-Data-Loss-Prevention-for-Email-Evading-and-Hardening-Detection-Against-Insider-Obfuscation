@@ -1,0 +1,159 @@
+{
+ "run_id": "extra_gliner",
+ "args": {
+  "data": "data/v2/dlp_v2.csv",
+  "pipelines": "gliner_pii",
+  "defences": "none,norm",
+  "attacks": "C5,E4,S3,M3,H1,P1,P2,P3,P4",
+  "adaptive": "none",
+  "folds": "0,1,2,3,4",
+  "seeds": "42",
+  "external": "data/v2/external_pii.csv",
+  "out": "/tmp/dlp/repo/results/v2/runs/extra_gliner",
+  "only_gpu": false,
+  "no_gpu": false
+ },
+ "start": "2026-12-30T03:47:25+00:00",
+ "end": "2026-12-30T04:04:21+00:00",
+ "seeds": {
+  "models": [
+   42
+  ],
+  "folds": 0,
+  "attacks": 42
+ },
+ "data": {
+  "path": "data/v2/dlp_v2.csv",
+  "sha256": "dc0f9ce2cfc96545f77cdd89398157c079f230ba50da14c12fa88e2a5c201950"
+ },
+ "external": {
+  "path": "data/v2/external_pii.csv",
+  "sha256": "428bb44ba16b40cb956a9abd65412633f4c6cfe4fc484c4d4a5413939f3cbd25"
+ },
+ "git": {
+  "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+  "branch": "",
+  "dirty": true,
+  "dirty_files": [
+   "M detectors/second_ner.py"
+  ]
+ },
+ "defences_frozen": {
+  "tag": "defences-frozen",
+  "status": "same",
+  "differing_files": []
+ },
+ "registries": {
+  "detectors": {
+   "registry": "detectors/registry.py",
+   "builtin": false,
+   "sha256": "1c3cc1d7b253aa9d2058dee733a361a4dfec75f3acad50d9f11bf9f5e48ce402"
+  },
+  "defences": {
+   "registry": "defences/registry.py",
+   "builtin": false,
+   "sha256": "b3d6495a0f5f0285c99357f8cb4d76ab265b53a193ced490420d259d662550b0"
+  },
+  "attacks": {
+   "registry": "attacks/registry.py",
+   "builtin": false,
+   "sha256": "6e1fd4c904d5929bc65fe7785c0e0afcdf1eaf9e845c0c19420dea19270945b1"
+  }
+ },
+ "code_hash": {
+  "model": "56189df54626e36052876d11e8fcc3d52cbd34b806700013423e8523b70c2395",
+  "attacks": "8b8197cf9c13562d67fec61ca7acfd87ad236236c6a37a4bb69027d8cdeb235f"
+ },
+ "packages": {
+  "python": "3.13.16",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.9.1",
+  "torch": "2.14.1+cu126",
+  "transformers": "5.24.1",
+  "tokenizers": "0.23.3",
+  "spacy": "3.8.18",
+  "presidio-analyzer": "2.2.366",
+  "en-core-web-sm": "3.8.0",
+  "en-core-web-lg": "3.8.0",
+  "detect-secrets": "1.5.0",
+  "pyarrow": "27.0.0",
+  "joblib": "1.6.0"
+ },
+ "pipelines": {
+  "gliner_pii": {
+   "trainable": false,
+   "needs_gpu": false,
+   "mapped_categories": [
+    "CREDENTIAL",
+    "FINANCIAL",
+    "PERSONAL_ID"
+   ]
+  }
+ },
+ "units": {
+  "gliner_pii__none__s42__f0.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2877
+  },
+  "gliner_pii__norm__s42__f0.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2877
+  },
+  "gliner_pii__none__s42__f1.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2986
+  },
+  "gliner_pii__norm__s42__f1.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2986
+  },
+  "gliner_pii__none__s42__f2.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2835
+  },
+  "gliner_pii__norm__s42__f2.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2835
+  },
+  "gliner_pii__none__s42__f3.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2950
+  },
+  "gliner_pii__norm__s42__f3.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2950
+  },
+  "gliner_pii__none__s42__f4.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2971
+  },
+  "gliner_pii__norm__s42__f4.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2971
+  },
+  "gliner_pii__none__s42__external.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2000
+  },
+  "gliner_pii__norm__s42__external.parquet": {
+   "code_hash": "56189df54626e3605287",
+   "commit": "49bf20cc6f70d09bbb432b11f196c11ee4de279a",
+   "records": 2000
+  }
+ },
+ "earlier_invocations": []
+}

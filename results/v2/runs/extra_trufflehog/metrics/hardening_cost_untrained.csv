@@ -1,0 +1,7 @@
+dataset,pipeline,defence,minus,metric,first,second,difference,ci_low,ci_high,p,p_holm,significant
+dlp_v2,trufflehog,norm,none,tpr,0.00707547,0.00707547,0,0,0,1,1,False
+dlp_v2,trufflehog,norm,none,fpr,0,0,0,0,0,1,1,False
+dlp_v2,trufflehog,norm,none,macro_f1,0.0135542,0.0135542,0,0,0,1,1,False
+dlp_v2,trufflehog,norm,none,precision_at_1pct,1,1,0,0,0,1,1,False
+dlp_v2,trufflehog,norm,none,attacked_detection_heldout_v1,0.00452386,0.000452386,0.00407148,0.000449332,0.00885568,0.0627937,0.376762,False
+dlp_v2,trufflehog,norm,none,attacked_detection_post_freeze,0.00313854,0.00179345,0.00134509,0.000148498,0.00291873,0.0627937,0.376762,False

@@ -1,0 +1,35 @@
+2026-12-30 03:41:30 INFO run extra_trufflehog: 3507 emails, 888 clusters | pipelines ['trufflehog'] | defences ['none', 'norm'] | 9 attacks, 0 adaptive | seeds [42]
+2026-12-30 03:41:30 INFO detectors: detectors/registry.py
+2026-12-30 03:41:30 INFO defences: defences/registry.py
+2026-12-30 03:41:30 INFO attacks: attacks/registry.py
+2026-12-30 03:41:30 INFO fold 0: 2451 training, 354 inner validation, 702 test, 2175 attacked emails
+2026-12-30 03:41:30 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:41:58 INFO fold 0 seed 42 trufflehog [none]: 2877 records, 10 parts computed, 0 from cache, 28 s
+2026-12-30 03:41:58 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:42:30 INFO fold 0 seed 42 trufflehog [norm]: 2877 records, 10 parts computed, 0 from cache, 31 s
+2026-12-30 03:42:30 INFO fold 1: 2386 training, 419 inner validation, 702 test, 2284 attacked emails
+2026-12-30 03:42:30 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:42:59 INFO fold 1 seed 42 trufflehog [none]: 2986 records, 10 parts computed, 0 from cache, 29 s
+2026-12-30 03:42:59 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:43:32 INFO fold 1 seed 42 trufflehog [norm]: 2986 records, 10 parts computed, 0 from cache, 33 s
+2026-12-30 03:43:32 INFO fold 2: 2382 training, 423 inner validation, 702 test, 2133 attacked emails
+2026-12-30 03:43:32 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:43:59 INFO fold 2 seed 42 trufflehog [none]: 2835 records, 10 parts computed, 0 from cache, 27 s
+2026-12-30 03:43:59 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:44:30 INFO fold 2 seed 42 trufflehog [norm]: 2835 records, 10 parts computed, 0 from cache, 31 s
+2026-12-30 03:44:30 INFO fold 3: 2356 training, 449 inner validation, 702 test, 2248 attacked emails
+2026-12-30 03:44:30 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:44:59 INFO fold 3 seed 42 trufflehog [none]: 2950 records, 10 parts computed, 0 from cache, 29 s
+2026-12-30 03:44:59 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:45:31 INFO fold 3 seed 42 trufflehog [norm]: 2950 records, 10 parts computed, 0 from cache, 32 s
+2026-12-30 03:45:31 INFO fold 4: 2384 training, 424 inner validation, 699 test, 2272 attacked emails
+2026-12-30 03:45:31 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:45:59 INFO fold 4 seed 42 trufflehog [none]: 2971 records, 10 parts computed, 0 from cache, 28 s
+2026-12-30 03:45:59 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:46:31 INFO fold 4 seed 42 trufflehog [norm]: 2971 records, 10 parts computed, 0 from cache, 32 s
+2026-12-30 03:46:31 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-30 03:46:31 INFO   built trufflehog [none] in 0 s
+2026-12-30 03:46:50 INFO external seed 42 trufflehog [none]: 2000 records, 1 parts computed, 0 from cache, 19 s
+2026-12-30 03:46:50 INFO   built trufflehog [norm] in 0 s
+2026-12-30 03:47:13 INFO external seed 42 trufflehog [norm]: 2000 records, 1 parts computed, 0 from cache, 24 s
+2026-12-30 03:47:13 INFO done: python eval/metrics.py /tmp/dlp/repo/results/v2/runs/extra_trufflehog

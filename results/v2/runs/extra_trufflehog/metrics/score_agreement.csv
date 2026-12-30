@@ -1,0 +1,7 @@
+dataset,pipeline,defence,emails,n,agreement
+dlp_v2,trufflehog,none,attacked,11112,1
+dlp_v2,trufflehog,none,clean,3507,1
+dlp_v2,trufflehog,norm,attacked,11112,1
+dlp_v2,trufflehog,norm,clean,3507,1
+external_pii,trufflehog,none,clean,2000,1
+external_pii,trufflehog,norm,clean,2000,1

@@ -1,0 +1,7 @@
+dataset,pipeline,defence,minus,metric,first,second,difference,ci_low,ci_high,p,p_holm,significant
+dlp_v2,gliner_pii,norm,none,tpr,0.580975,0.587264,-0.00628931,-0.0138897,-0.000787386,0.0619938,0.185981,False
+dlp_v2,gliner_pii,norm,none,fpr,0.183445,0.182998,0.000447427,0,0.00194842,1,1,False
+dlp_v2,gliner_pii,norm,none,macro_f1,0.457205,0.457181,2.40617e-05,-0.0036144,0.00345411,1,1,False
+dlp_v2,gliner_pii,norm,none,precision_at_1pct,0.0309985,0.0313977,-0.000399242,-0.000840575,-7.46811e-05,0.0306969,0.122788,False
+dlp_v2,gliner_pii,norm,none,attacked_detection_heldout_v1,0.545804,0.339742,0.206062,0.183514,0.229119,9.999e-05,0.00059994,True
+dlp_v2,gliner_pii,norm,none,attacked_detection_post_freeze,0.448812,0.362128,0.0866836,0.0730263,0.0998544,9.999e-05,0.00059994,True

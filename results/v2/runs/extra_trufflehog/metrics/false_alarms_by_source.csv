@@ -1,0 +1,9 @@
+dataset,pipeline,defence,kind,source,n,n_clusters,fpr,fpr_low,fpr_high,n_false_alarms,wilson_low,wilson_high,fpr_level,fpr_level_low,fpr_level_high
+dlp_v2,trufflehog,none,hard_negative,enron_injected,276,92,0,0,0,0,8.67362e-19,0.0137273,0,0,0
+dlp_v2,trufflehog,none,lookalike,enron_injected,207,69,0,0,0,0,0,0.0182197,0,0,0
+dlp_v2,trufflehog,none,real_negative,ceas_legit,291,187,0,0,0,0,8.67362e-19,0.0130289,0,0,0
+dlp_v2,trufflehog,none,real_negative,enron_clean,1461,124,0,0,0,0,0,0.00262244,0,0,0
+dlp_v2,trufflehog,norm,hard_negative,enron_injected,276,92,0,0,0,0,8.67362e-19,0.0137273,0,0,0
+dlp_v2,trufflehog,norm,lookalike,enron_injected,207,69,0,0,0,0,0,0.0182197,0,0,0
+dlp_v2,trufflehog,norm,real_negative,ceas_legit,291,187,0,0,0,0,8.67362e-19,0.0130289,0,0,0
+dlp_v2,trufflehog,norm,real_negative,enron_clean,1461,124,0,0,0,0,0,0.00262244,0,0,0

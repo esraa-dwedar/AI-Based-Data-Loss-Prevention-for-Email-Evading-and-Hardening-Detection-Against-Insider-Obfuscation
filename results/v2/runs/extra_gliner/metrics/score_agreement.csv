@@ -1,0 +1,7 @@
+dataset,pipeline,defence,emails,n,agreement
+dlp_v2,gliner_pii,none,attacked,11112,1
+dlp_v2,gliner_pii,none,clean,3507,1
+dlp_v2,gliner_pii,norm,attacked,11112,1
+dlp_v2,gliner_pii,norm,clean,3507,1
+external_pii,gliner_pii,none,clean,2000,1
+external_pii,gliner_pii,norm,clean,2000,1

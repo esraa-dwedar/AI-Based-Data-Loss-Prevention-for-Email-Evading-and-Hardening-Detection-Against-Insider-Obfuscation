@@ -1,0 +1,5 @@
+dataset,pipeline,defence,seed,n_sensitive,n_normal,n_clusters,tpr,fpr,fpr_level,macro_f1,macro_f1_mapped,precision_at_1pct,precision_at_5pct,precision_at_10pct,false_alarms_per_1000,action_accuracy
+dlp_v2,trufflehog,none,42,1272,2235,888,0.00707547,0,0,0.0135542,0.0542169,1,1,1,0,0.639863
+dlp_v2,trufflehog,norm,42,1272,2235,888,0.00707547,0,0,0.0135542,0.0542169,1,1,1,0,0.639863
+external_pii,trufflehog,none,42,1000,1000,2000,0,0,0,0,0,,,,0,0.5
+external_pii,trufflehog,norm,42,1000,1000,2000,0,0,0,0,0,,,,0,0.5

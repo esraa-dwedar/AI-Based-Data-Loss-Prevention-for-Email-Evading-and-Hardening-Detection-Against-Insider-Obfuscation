@@ -1,0 +1,35 @@
+2026-12-30 03:47:25 INFO run extra_gliner: 3507 emails, 888 clusters | pipelines ['gliner_pii'] | defences ['none', 'norm'] | 9 attacks, 0 adaptive | seeds [42]
+2026-12-30 03:47:25 INFO detectors: detectors/registry.py
+2026-12-30 03:47:25 INFO defences: defences/registry.py
+2026-12-30 03:47:25 INFO attacks: attacks/registry.py
+2026-12-30 03:47:25 INFO fold 0: 2451 training, 354 inner validation, 702 test, 2175 attacked emails
+2026-12-30 03:47:38 INFO   built gliner_pii [none] in 13 s
+2026-12-30 03:49:33 INFO fold 0 seed 42 gliner_pii [none]: 2877 records, 10 parts computed, 0 from cache, 128 s
+2026-12-30 03:49:33 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 03:50:15 INFO fold 0 seed 42 gliner_pii [norm]: 2877 records, 10 parts computed, 0 from cache, 42 s
+2026-12-30 03:50:15 INFO fold 1: 2386 training, 419 inner validation, 702 test, 2284 attacked emails
+2026-12-30 03:50:15 INFO   built gliner_pii [none] in 0 s
+2026-12-30 03:52:19 INFO fold 1 seed 42 gliner_pii [none]: 2986 records, 10 parts computed, 0 from cache, 123 s
+2026-12-30 03:52:19 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 03:53:05 INFO fold 1 seed 42 gliner_pii [norm]: 2986 records, 10 parts computed, 0 from cache, 47 s
+2026-12-30 03:53:06 INFO fold 2: 2382 training, 423 inner validation, 702 test, 2133 attacked emails
+2026-12-30 03:53:06 INFO   built gliner_pii [none] in 0 s
+2026-12-30 03:55:04 INFO fold 2 seed 42 gliner_pii [none]: 2835 records, 10 parts computed, 0 from cache, 119 s
+2026-12-30 03:55:04 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 03:55:48 INFO fold 2 seed 42 gliner_pii [norm]: 2835 records, 10 parts computed, 0 from cache, 44 s
+2026-12-30 03:55:48 INFO fold 3: 2356 training, 449 inner validation, 702 test, 2248 attacked emails
+2026-12-30 03:55:48 INFO   built gliner_pii [none] in 0 s
+2026-12-30 03:57:50 INFO fold 3 seed 42 gliner_pii [none]: 2950 records, 10 parts computed, 0 from cache, 121 s
+2026-12-30 03:57:50 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 03:58:35 INFO fold 3 seed 42 gliner_pii [norm]: 2950 records, 10 parts computed, 0 from cache, 45 s
+2026-12-30 03:58:35 INFO fold 4: 2384 training, 424 inner validation, 699 test, 2272 attacked emails
+2026-12-30 03:58:35 INFO   built gliner_pii [none] in 0 s
+2026-12-30 04:00:38 INFO fold 4 seed 42 gliner_pii [none]: 2971 records, 10 parts computed, 0 from cache, 123 s
+2026-12-30 04:00:38 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 04:01:23 INFO fold 4 seed 42 gliner_pii [norm]: 2971 records, 10 parts computed, 0 from cache, 46 s
+2026-12-30 04:01:23 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-30 04:01:24 INFO   built gliner_pii [none] in 0 s
+2026-12-30 04:04:04 INFO external seed 42 gliner_pii [none]: 2000 records, 1 parts computed, 0 from cache, 161 s
+2026-12-30 04:04:04 INFO   built gliner_pii [norm] in 0 s
+2026-12-30 04:04:21 INFO external seed 42 gliner_pii [norm]: 2000 records, 1 parts computed, 0 from cache, 16 s
+2026-12-30 04:04:21 INFO done: python eval/metrics.py /tmp/dlp/repo/results/v2/runs/extra_gliner
