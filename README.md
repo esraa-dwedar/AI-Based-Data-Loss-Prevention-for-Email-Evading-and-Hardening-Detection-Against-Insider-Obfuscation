@@ -110,11 +110,13 @@ please do not redistribute the data more widely than needed. Sources and licence
 | TF-IDF + LR | One classifier per category on word and character n-grams | No |
 | RoBERTa tagger | Transformer that marks sensitive spans | Yes |
 | detect-secrets | Off-the-shelf secret scanner, credentials only | Not measured |
+| TruffleHog | Off-the-shelf secret scanner, credentials only, without online verification | Not measured |
+| GLiNER | Second named-entity model (`gliner_multi_pii-v1`), no business-confidential category | Not measured |
 | Decoding + Regex / Presidio | Base64, URL and hex text decoded before detection | Spans refer to the decoded text |
 
-Combined pipelines (for example `Regex + tagger`) take the highest level any member reports. TruffleHog, a second
-NER model and a zero- or few-shot LLM classifier are implemented and switch on when available
-(see [detectors/registry.py](detectors/registry.py)); they were not run.
+Combined pipelines (for example `Regex + tagger`) take the highest level any member reports. A zero- or few-shot LLM
+classifier is implemented and switches on when available (see [detectors/registry.py](detectors/registry.py)); it was
+not run.
 
 ## Defences
 
@@ -141,7 +143,8 @@ freeze tag (25 December). An attack counts only if the secret can still be recov
 
 ## Results
 
-All numbers are from `results/v2/runs/final/`, out-of-fold on the main set unless stated. 95% intervals are in
+All numbers are from `results/v2/runs/final/` (TruffleHog and GLiNER from
+[the extra runs](results/v2/runs/EXTRA_BASELINES.md)), out-of-fold on the main set unless stated. 95% intervals are in
 brackets; they come from a two-stage cluster bootstrap.
 
 ### Clean emails
@@ -152,6 +155,8 @@ brackets; they come from a two-stage cluster bootstrap.
 | Presidio | 0.201 [0.17, 0.23] | 0.172 [0.14, 0.21] | 0.069 [0.05, 0.09] |
 | Regex + Presidio | 0.560 [0.52, 0.59] | 0.545 [0.50, 0.59] | 0.099 [0.08, 0.12] |
 | detect-secrets | 0.035 [0.01, 0.06] | 0.019 [0.01, 0.03] | 0.000 [0.000, 0.002] |
+| TruffleHog | 0.014 [0.00, 0.03] | 0.007 [0.00, 0.02] | 0.000 |
+| GLiNER | 0.457 [0.42, 0.49] | 0.587 [0.54, 0.63] | 0.183 [0.16, 0.21] |
 | TF-IDF | 0.760 [0.73, 0.79] | 0.804 [0.77, 0.84] | 0.082 [0.06, 0.10] |
 | RoBERTa tagger | 0.860 [0.83, 0.88] | 0.898 [0.87, 0.92] | 0.043 [0.03, 0.06] |
 | Regex + tagger | 0.819 [0.79, 0.84] | 0.921 [0.90, 0.94] | 0.137 [0.11, 0.17] |
@@ -172,6 +177,8 @@ result.
 | Presidio | 0.097 | 0.144 | n/a | n/a |
 | Regex + Presidio | 0.229 | 0.427 | n/a | n/a |
 | detect-secrets | 0.004 | 0.013 | n/a | n/a |
+| TruffleHog | 0.000 | 0.005 | n/a | n/a |
+| GLiNER | 0.340 | 0.546 | n/a | n/a |
 | TF-IDF | 0.625 | 0.764 | 0.692 | 0.772 |
 | RoBERTa tagger | 0.452 | not run | 0.948 | 0.836 |
 | Regex + tagger | 0.476 | not run | 0.958 | 0.853 |
@@ -185,6 +192,8 @@ result.
 | Presidio | 0.095 | 0.109 | n/a | n/a |
 | Regex + Presidio | 0.251 | 0.336 | n/a | n/a |
 | detect-secrets | 0.005 | 0.009 | n/a | n/a |
+| TruffleHog | 0.002 | 0.003 | n/a | n/a |
+| GLiNER | 0.362 | 0.449 | n/a | n/a |
 | TF-IDF | 0.587 | 0.698 | 0.729 | 0.737 |
 | RoBERTa tagger | 0.371 | not run | 0.897 | 0.812 |
 | Regex + tagger | 0.412 | not run | 0.929 | 0.852 |
@@ -217,6 +226,8 @@ No defence, clean documents.
 | Presidio | 0.322 [0.30, 0.34] | 0.427 [0.40, 0.46] | 0.056 [0.04, 0.07] |
 | Regex + Presidio | 0.641 [0.61, 0.67] | 0.756 [0.73, 0.78] | 0.136 [0.11, 0.16] |
 | detect-secrets | 0.020 [0.01, 0.03] | 0.009 [0.00, 0.02] | 0.004 [0.00, 0.01] |
+| TruffleHog | 0.000 | 0.000 | 0.000 |
+| GLiNER | 0.684 [0.66, 0.71] | 0.745 [0.72, 0.77] | 0.078 [0.06, 0.10] |
 | TF-IDF | 0.361 [0.33, 0.39] | 0.400 [0.37, 0.43] | 0.088 [0.07, 0.11] |
 | RoBERTa tagger | 0.396 [0.37, 0.42] | 0.552 [0.52, 0.58] | 0.019 [0.01, 0.03] |
 | Regex + tagger | 0.688 [0.66, 0.71] | 0.815 [0.79, 0.84] | 0.123 [0.10, 0.14] |
@@ -286,5 +297,5 @@ included.
 - One hand-check reviewer, and about 6% of emails checked at random.
 - The tagger was trained with one seed, and training on a GPU is not exactly repeatable.
 - The adaptive attacker was not run against the tagger; paraphrase attacks are not scored.
-- TruffleHog, the second NER model, the LLM classifier and the LLM red team were not run.
+- The LLM classifier and the LLM red team were not run. TruffleHog and GLiNER were not run against the adaptive attacker.
 
