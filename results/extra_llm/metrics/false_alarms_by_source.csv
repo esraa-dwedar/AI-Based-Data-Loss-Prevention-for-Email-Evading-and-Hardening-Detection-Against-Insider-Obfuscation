@@ -1,0 +1,9 @@
+dataset,pipeline,defence,kind,source,n,n_clusters,fpr,fpr_low,fpr_high,n_false_alarms,wilson_low,wilson_high,fpr_level,fpr_level_low,fpr_level_high
+dlp_v2,llm_few_shot,none,hard_negative,enron_injected,276,92,0.0724638,0.03663,0.113555,20,0.0473958,0.10927,0.0724638,0.03663,0.113555
+dlp_v2,llm_few_shot,none,lookalike,enron_injected,207,69,0.0821256,0.0338164,0.139922,17,0.0519055,0.127573,0.0821256,0.0338164,0.139922
+dlp_v2,llm_few_shot,none,real_negative,ceas_legit,291,187,0.0584192,0.0313562,0.09058,17,0.0367906,0.0915546,0.0584192,0.0313562,0.09058
+dlp_v2,llm_few_shot,none,real_negative,enron_clean,1461,124,0.0773443,0.0530006,0.106102,113,0.0647278,0.0921775,0.0773443,0.0530006,0.106102
+dlp_v2,llm_zero_shot,none,hard_negative,enron_injected,276,92,0.326087,0.254628,0.4,90,0.273499,0.38345,0.26087,0.195646,0.329588
+dlp_v2,llm_zero_shot,none,lookalike,enron_injected,207,69,0.391304,0.303797,0.482762,81,0.327379,0.459191,0.285024,0.202381,0.369394
+dlp_v2,llm_zero_shot,none,real_negative,ceas_legit,291,187,0.333333,0.270368,0.399294,97,0.281653,0.389357,0.319588,0.258333,0.383766
+dlp_v2,llm_zero_shot,none,real_negative,enron_clean,1461,124,0.277892,0.23344,0.323831,406,0.255527,0.301422,0.238877,0.19492,0.284731

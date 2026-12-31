@@ -1,0 +1,5 @@
+dataset,pipeline,defence,seed,n_sensitive,n_normal,n_clusters,tpr,fpr,fpr_level,macro_f1,macro_f1_mapped,precision_at_1pct,precision_at_5pct,precision_at_10pct,false_alarms_per_1000,action_accuracy
+dlp_v2,llm_few_shot,none,42,1272,2235,888,0.179245,0.0747204,0.0747204,0.0874367,0.0874367,0.0236579,0.112103,0.210449,74.7204,0.63416
+dlp_v2,llm_zero_shot,none,42,1272,2235,888,0.423742,0.301566,0.256376,0.186173,0.186173,0.0139947,0.068862,0.135043,301.566,0.539778
+external_pii,llm_few_shot,none,42,1000,1000,2000,0.62,0.301,0.296,0.366055,0.366055,0.020382,0.0978072,0.186242,301,0.563
+external_pii,llm_zero_shot,none,42,1000,1000,2000,0.576,0.36,0.332,0.36757,0.36757,0.0159046,0.0776699,0.150943,360,0.4865

@@ -1,0 +1,35 @@
+2026-12-30 16:32:11 INFO run extra_llm: 3507 emails, 888 clusters | pipelines ['llm_zero_shot', 'llm_few_shot'] | defences ['none'] | 0 attacks, 0 adaptive | seeds [42]
+2026-12-30 16:32:11 INFO detectors: detectors/registry.py
+2026-12-30 16:32:11 INFO defences: defences/registry.py
+2026-12-30 16:32:11 INFO attacks: attacks/registry.py
+2026-12-30 16:32:11 INFO fold 0: 2451 training, 354 inner validation, 702 test, 0 attacked emails
+2026-12-30 16:32:53 INFO   built llm_zero_shot [none] in 41 s
+2026-12-30 16:45:20 INFO fold 0 seed 42 llm_zero_shot [none]: 702 records, 1 parts computed, 0 from cache, 789 s
+2026-12-30 16:45:20 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 17:03:24 INFO fold 0 seed 42 llm_few_shot [none]: 702 records, 1 parts computed, 0 from cache, 1084 s
+2026-12-30 17:03:24 INFO fold 1: 2386 training, 419 inner validation, 702 test, 0 attacked emails
+2026-12-30 17:03:24 INFO   built llm_zero_shot [none] in 0 s
+2026-12-30 17:15:48 INFO fold 1 seed 42 llm_zero_shot [none]: 702 records, 1 parts computed, 0 from cache, 745 s
+2026-12-30 17:15:48 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 17:34:30 INFO fold 1 seed 42 llm_few_shot [none]: 702 records, 1 parts computed, 0 from cache, 1122 s
+2026-12-30 17:34:30 INFO fold 2: 2382 training, 423 inner validation, 702 test, 0 attacked emails
+2026-12-30 17:34:30 INFO   built llm_zero_shot [none] in 0 s
+2026-12-30 17:46:49 INFO fold 2 seed 42 llm_zero_shot [none]: 702 records, 1 parts computed, 0 from cache, 739 s
+2026-12-30 17:46:49 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 18:05:04 INFO fold 2 seed 42 llm_few_shot [none]: 702 records, 1 parts computed, 0 from cache, 1095 s
+2026-12-30 18:05:04 INFO fold 3: 2356 training, 449 inner validation, 702 test, 0 attacked emails
+2026-12-30 18:05:04 INFO   built llm_zero_shot [none] in 0 s
+2026-12-30 18:16:55 INFO fold 3 seed 42 llm_zero_shot [none]: 702 records, 1 parts computed, 0 from cache, 711 s
+2026-12-30 18:16:55 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 18:35:45 INFO fold 3 seed 42 llm_few_shot [none]: 702 records, 1 parts computed, 0 from cache, 1130 s
+2026-12-30 18:35:45 INFO fold 4: 2384 training, 424 inner validation, 699 test, 0 attacked emails
+2026-12-30 18:35:45 INFO   built llm_zero_shot [none] in 0 s
+2026-12-30 18:48:14 INFO fold 4 seed 42 llm_zero_shot [none]: 699 records, 1 parts computed, 0 from cache, 749 s
+2026-12-30 18:48:14 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 19:05:26 INFO fold 4 seed 42 llm_few_shot [none]: 699 records, 1 parts computed, 0 from cache, 1032 s
+2026-12-30 19:05:26 INFO external: 2970 training, 537 inner validation, 2000 test, 0 attacked emails
+2026-12-30 19:05:26 INFO   built llm_zero_shot [none] in 0 s
+2026-12-30 19:45:36 INFO external seed 42 llm_zero_shot [none]: 2000 records, 1 parts computed, 0 from cache, 2410 s
+2026-12-30 19:45:36 INFO   built llm_few_shot [none] in 0 s
+2026-12-30 20:51:06 INFO external seed 42 llm_few_shot [none]: 2000 records, 1 parts computed, 0 from cache, 3930 s
+2026-12-30 20:51:06 INFO done: python eval/metrics.py /tmp/dlp/repo/results/v2/runs/extra_llm

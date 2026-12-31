@@ -1,0 +1,5 @@
+dataset,pipeline,minus,metric,first,second,difference,ci_low,ci_high,p,p_holm,significant
+dlp_v2,llm_few_shot,llm_zero_shot,tpr,0.179245,0.423742,-0.244497,-0.287139,-0.202666,9.999e-05,0.00039996,True
+dlp_v2,llm_few_shot,llm_zero_shot,fpr,0.0747204,0.301566,-0.226846,-0.25978,-0.194747,9.999e-05,0.00039996,True
+dlp_v2,llm_few_shot,llm_zero_shot,macro_f1,0.0874367,0.186173,-0.0987365,-0.129718,-0.067419,9.999e-05,0.00039996,True
+dlp_v2,llm_few_shot,llm_zero_shot,precision_at_1pct,0.0236579,0.0139947,0.00966318,0.00387023,0.0174252,9.999e-05,0.00039996,True
